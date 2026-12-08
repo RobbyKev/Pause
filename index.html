@@ -331,6 +331,7 @@ console.log('Firebase Pause: verbunden ✓');
     <div class="start-card" onclick="goTab('visuell')"><div class="start-card-icon">🌈</div><div class="start-card-label">Visuell</div><div class="start-card-sub">Spirograph & mehr</div></div>
     <div class="start-card" onclick="goTab('spiele')"><div class="start-card-icon">🎮</div><div class="start-card-label">Spiele</div><div class="start-card-sub">Tetris, 2048 & mehr</div></div>
     <div class="start-card" onclick="goTab('entscheider')"><div class="start-card-icon">🎲</div><div class="start-card-label">Entscheider</div><div class="start-card-sub">Finger-Chooser & mehr</div></div>
+    <div class="start-card" onclick="goTab('tischgames')"><div class="start-card-icon">🎳</div><div class="start-card-label">TischGames</div><div class="start-card-sub">Gemeinsam am Tisch</div></div>
     <div class="start-card" onclick="goTab('skills')"><div class="start-card-icon">🧩</div><div class="start-card-label">Skills</div><div class="start-card-sub">DBT-Techniken</div></div>
     <div class="start-card" onclick="goTab('karten')"><div class="start-card-icon">🃏</div><div class="start-card-label">Karten</div><div class="start-card-sub">Tarot · Lenormand · Kipper</div></div>
     <div class="start-card" onclick="goTab('horoskop')"><div class="start-card-icon">⭐</div><div class="start-card-label">Sterne</div><div class="start-card-sub">Tages-Horoskop</div></div>
@@ -554,6 +555,17 @@ console.log('Firebase Pause: verbunden ✓');
     <button class="back-btn" onclick="showStart()">← Start</button>
   </div>
 </div>
+<div class="screen" id="screen-tischgames" style="padding:0;gap:0;">
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;padding:2rem;">
+    <div style="text-align:center;">
+      <div style="font-size:3rem;margin-bottom:0.5rem;">🎳</div>
+      <div style="font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--text);">TischGames</div>
+      <div style="font-size:0.78rem;color:var(--muted);margin-top:0.35rem;">Wortflasche, Mäxchen & mehr – ein Handy für alle</div>
+    </div>
+    <button class="btn btn-p" onclick="openSubFrame('tischgames.html')" style="max-width:220px;">🎳 TischGames öffnen</button>
+    <button class="back-btn" onclick="showStart()">← Start</button>
+  </div>
+</div>
 <div class="screen" id="screen-skills" style="padding:0;gap:0;">
   <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;padding:2rem;">
     <div style="text-align:center;">
@@ -770,7 +782,7 @@ console.log('Firebase Pause: verbunden ✓');
 
 <!-- Generic Sub-Frame Overlay -->
 <div id="subFrameWrap" style="display:none;position:fixed;inset:0;z-index:1000;background:var(--bg);flex-direction:column;">
-  <iframe id="subFrame" src="" style="border:none;width:100%;height:100%;flex:1;" allowfullscreen></iframe>
+  <iframe id="subFrame" src="" style="border:none;width:100%;height:100%;flex:1;" allow="accelerometer; gyroscope; autoplay" allowfullscreen></iframe>
 </div>
 <div class="toast" id="toast"></div>
 <script>
