@@ -9,8 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#12121f;--card:#1b1b2c;--card2:#24243a;--line:rgba(255,255,255,.08);
-  --txt:#ececf4;--mut:#9a9ab3;--acc:#8b9cff;
+  --bg:#12121f;--card:#1c1c2e;--card2:#242438;--line:rgba(255,255,255,.07);
+  --txt:#f1f0f5;--mut:#9898b8;--mut2:#6b6b8a;--acc:#8b9cff;
   --tq:#3cc7b8;--ye:#f2c14e;--bl:#4f8df5;--neg:#ff7b7b;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -22,20 +22,21 @@ input{-webkit-user-select:text;user-select:text}
 
 .screen{display:none;padding:16px 16px 40px;max-width:560px;margin:0 auto}
 .screen.on{display:block}
-.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.top h1{font-size:26px;flex:1}
-.back{padding:8px 12px;border-radius:12px;background:var(--card);color:var(--mut);font-size:14px;white-space:nowrap}
+.top{display:flex;align-items:center;gap:.75rem;margin:-16px -16px 16px;padding:.75rem 1rem;border-bottom:1px solid var(--line)}
+.top h1{font-size:1.1rem;flex:1}
+.back{display:flex;align-items:center;gap:.4rem;padding:.35rem .75rem;border-radius:100px;background:var(--card2);border:1px solid var(--line);color:var(--mut);font-size:.75rem;font-weight:500;white-space:nowrap}
+.back svg{width:13px;height:13px}
 .iconbtn{width:38px;height:38px;border-radius:12px;background:var(--card);color:var(--mut);display:grid;place-items:center}
 .iconbtn svg{width:20px;height:20px}
 
 /* Hub */
-.intro{color:var(--mut);font-size:14px;margin:-6px 0 16px;line-height:1.4}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left;min-height:140px;display:flex;flex-direction:column;gap:10px;transition:transform .15s}
-.tile:active{transform:scale(.97)}
-.tile .ic{width:34px;height:34px;color:var(--acc)}
-.tile h3{font-size:20px}
-.tile p{color:var(--mut);font-size:13px;line-height:1.35}
+.intro{color:var(--mut);font-size:.8rem;margin:0 0 14px;line-height:1.5}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:.95rem .7rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.4rem;transition:border-color .15s,transform .12s}
+.tile:active{border-color:var(--acc);transform:scale(.97)}
+.tile .ic{font-size:1.7rem;line-height:1}
+.tile h3{font-family:'DM Sans',sans-serif;font-size:.73rem;font-weight:500}
+.tile p{color:var(--mut2);font-size:.6rem;line-height:1.35}
 
 /* Setup */
 .sec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
@@ -170,20 +171,20 @@ input{-webkit-user-select:text;user-select:text}
 <!-- ============ HUB ============ -->
 <section class="screen on" id="hub">
   <div class="top">
-    <button class="back" id="hubBack">← Start</button>
-    <h1>TischGames</h1>
+    <button class="back" id="hubBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Start</button>
+    <h1>🎳 TischGames</h1>
   </div>
   <p class="intro">Spiele für den Tisch: ein Handy in die Mitte, alle spielen mit.</p>
   <div class="tiles">
     <button class="tile" data-open="wfSetup">
-      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5h2.5c1.5 0 2-2.5 4.5-2.5H19a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-9c-2.5 0-3-2.5-4.5-2.5H3z"/><rect x="12" y="10.5" width="3" height="3" rx=".6"/><rect x="16" y="10.5" width="3" height="3" rx=".6"/></svg>
+      <div class="ic">🍾</div>
       <h3>Wortflasche</h3>
-      <p>Flasche schütteln, Buchstaben lesen, schneller ein Wort rufen als die anderen.</p>
+      <p>Schütteln & Wörter rufen</p>
     </button>
     <button class="tile" data-open="mxSetup">
-      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20 8 5c2.5-1.3 5.5-1.3 8 0l2 15c-3.8 1.3-8.2 1.3-12 0z"/><path d="M7.3 10c3 .8 6.4.8 9.4 0M6.6 15c3.5.9 7.3.9 10.8 0"/></svg>
+      <div class="ic">🎲</div>
       <h3>Mäxchen</h3>
-      <p>Das Handy ist der Würfelbecher. Ansagen, bluffen, anzweifeln.</p>
+      <p>Würfeln & bluffen</p>
     </button>
   </div>
 </section>
@@ -191,7 +192,7 @@ input{-webkit-user-select:text;user-select:text}
 <!-- ============ MÄXCHEN: SETUP ============ -->
 <section class="screen" id="mxSetup">
   <div class="top">
-    <button class="back" data-open="hub">← TischGames</button>
+    <button class="back" data-open="hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>TischGames</button>
     <h1>Mäxchen</h1>
     <button class="iconbtn" data-mxrules aria-label="Regeln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg></button>
   </div>
@@ -217,7 +218,7 @@ input{-webkit-user-select:text;user-select:text}
 <!-- ============ MÄXCHEN: SPIEL ============ -->
 <section class="screen" id="mxGame">
   <div class="top">
-    <button class="back" data-open="mxSetup">← Einstellungen</button>
+    <button class="back" data-open="mxSetup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Einstellungen</button>
     <h1 style="font-size:22px">Mäxchen</h1>
     <button class="iconbtn" data-mxrules aria-label="Regeln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg></button>
   </div>
@@ -243,7 +244,7 @@ input{-webkit-user-select:text;user-select:text}
 <!-- ============ WORTFLASCHE: SETUP ============ -->
 <section class="screen" id="wfSetup">
   <div class="top">
-    <button class="back" data-open="hub">← TischGames</button>
+    <button class="back" data-open="hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>TischGames</button>
     <h1>Wortflasche</h1>
     <button class="iconbtn" data-rules aria-label="Regeln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg></button>
   </div>
@@ -276,7 +277,7 @@ input{-webkit-user-select:text;user-select:text}
 <!-- ============ WORTFLASCHE: SPIEL ============ -->
 <section class="screen" id="wfGame">
   <div class="top">
-    <button class="back" data-open="wfSetup">← Einstellungen</button>
+    <button class="back" data-open="wfSetup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Einstellungen</button>
     <h1 style="font-size:22px">Wortflasche</h1>
     <button class="iconbtn" data-rules aria-label="Regeln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg></button>
   </div>
