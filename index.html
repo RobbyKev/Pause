@@ -15,9 +15,9 @@ html,body{height:100%;overflow:hidden;}
 body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;height:100dvh;}
 
 /* STARTSCREEN */
-#startScreen{position:fixed;inset:0;background:var(--bg);z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;overflow-y:auto;padding:1.5rem 1rem 2rem;}
+#startScreen{position:fixed;inset:0;background:var(--bg);z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;overflow-y:auto;padding:1.5rem 1rem 2rem;}
 #startScreen.hidden{display:none;}
-.start-logo{font-family:'DM Serif Display',serif;font-size:3rem;color:var(--accent);letter-spacing:-0.03em;margin-bottom:0.2rem;}
+.start-logo{margin-top:auto;font-family:'DM Serif Display',serif;font-size:3rem;color:var(--accent);letter-spacing:-0.03em;margin-bottom:0.2rem;}
 .start-sub{font-size:0.82rem;color:var(--muted);margin-bottom:2rem;text-align:center;}
 .start-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;width:100%;max-width:360px;}
 .start-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:1.25rem 1rem;display:flex;flex-direction:column;align-items:center;gap:0.5rem;cursor:pointer;transition:border-color 0.15s,transform 0.12s;}
@@ -25,7 +25,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;dis
 .start-card-icon{font-size:2.2rem;}
 .start-card-label{font-size:0.82rem;font-weight:600;color:var(--text);}
 .start-card-sub{font-size:0.62rem;color:var(--muted);text-align:center;}
-.start-all{margin-top:0.65rem;width:100%;max-width:360px;}
+.start-all{margin-bottom:auto;margin-top:0.65rem;width:100%;max-width:360px;}
 
 /* TABS */
 .tabs{display:none;}
@@ -209,6 +209,12 @@ textarea{resize:vertical;min-height:72px;line-height:1.55;}
 .metro-weight{position:absolute;width:18px;height:12px;background:var(--accent);border-radius:4px;left:50%;transform:translateX(-50%);top:9px;}
 /* FAKE MESSENGER */
 .msg-wrap{display:flex;flex-direction:column;height:100%;width:100%;background:var(--bg);}
+.msg-header{display:flex;align-items:center;gap:0.65rem;padding:0.75rem 0.85rem;border-bottom:1px solid var(--border);background:var(--surface);flex-shrink:0;}
+.msg-avatar{width:38px;height:38px;border-radius:50%;background:rgba(var(--aRGB),0.14);border:1px solid rgba(var(--aRGB),0.35);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.msg-name{font-family:'DM Serif Display',serif;font-size:1.05rem;color:var(--text);line-height:1.1;}
+.msg-status{font-size:0.65rem;color:var(--accent);}
+.msg-feed{flex:1;min-height:0;overflow-y:auto;padding:0.85rem;display:flex;flex-direction:column;gap:0.5rem;-webkit-overflow-scrolling:touch;}
+.msg-send svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 .msg-list{flex:1;overflow-y:auto;padding:0.75rem;display:flex;flex-direction:column;gap:0.5rem;-webkit-overflow-scrolling:touch;}
 .msg-bubble{max-width:75%;padding:0.55rem 0.85rem;border-radius:18px;font-size:0.85rem;line-height:1.45;animation:msgSlideIn 0.3s ease;}
 .msg-bubble.out,.msg-bubble.sent{background:var(--accent);color:#fff;align-self:flex-end;border-bottom-right-radius:4px;}
@@ -361,6 +367,7 @@ console.log('Firebase Pause: verbunden ✓');
 <div class="screens">
 <div class="screen active" id="screen-uebung">
   <div id="uebungStep1" class="uebung-step" style="display:flex;flex-direction:column;gap:0.85rem;">
+    <button class="back-btn" onclick="showStart()"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Start</button>
     <div class="section-title">Was brauchst du gerade?</div>
     <div class="tool-grid" id="needFilterRow"></div>
     <button class="btn btn-p" id="uebungWeiter1" onclick="uebungGoStep(2)" disabled style="opacity:0.4;">Weiter →</button>
@@ -519,7 +526,7 @@ console.log('Firebase Pause: verbunden ✓');
       <div style="font-size:0.78rem;color:var(--muted);margin-top:0.35rem;">Sensory Board</div>
     </div>
     <button class="btn btn-p" onclick="openSubFrame('fidget.html')" style="max-width:220px;">🫧 Fidget öffnen</button>
-    <button class="back-btn" onclick="showStart()">← Start</button>
+    <button class="back-btn" onclick="showStart()"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Start</button>
   </div>
 </div>
 <div class="screen" id="screen-visuell" style="padding:0;gap:0;">
@@ -530,7 +537,7 @@ console.log('Firebase Pause: verbunden ✓');
       <div style="font-size:0.78rem;color:var(--muted);margin-top:0.35rem;">12 visuelle Tools zum Anschauen & Berühren</div>
     </div>
     <button class="btn btn-p" onclick="openSubFrame('visuell.html')" style="max-width:220px;">🌈 Visuell öffnen</button>
-    <button class="back-btn" onclick="showStart()">← Start</button>
+    <button class="back-btn" onclick="showStart()"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Start</button>
   </div>
 </div>
 <div class="screen" id="screen-spiele" style="padding:0;gap:0;">
@@ -541,7 +548,7 @@ console.log('Firebase Pause: verbunden ✓');
       <div style="font-size:0.78rem;color:var(--muted);margin-top:0.35rem;">15 Spiele zum Ablenken</div>
     </div>
     <button class="btn btn-p" onclick="openSubFrame('spiele.html')" style="max-width:220px;">🎮 Spiele öffnen</button>
-    <button class="back-btn" onclick="showStart()">← Start</button>
+    <button class="back-btn" onclick="showStart()"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Start</button>
   </div>
 </div>
 <div class="screen" id="screen-entscheider" style="padding:0;gap:0;">
@@ -552,7 +559,7 @@ console.log('Firebase Pause: verbunden ✓');
       <div style="font-size:0.78rem;color:var(--muted);margin-top:0.35rem;">Finger-Chooser, Roulette, Würfel & mehr</div>
     </div>
     <button class="btn btn-p" onclick="openSubFrame('entscheider.html')" style="max-width:220px;">🎲 Entscheider öffnen</button>
-    <button class="back-btn" onclick="showStart()">← Start</button>
+    <button class="back-btn" onclick="showStart()"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Start</button>
   </div>
 </div>
 <div class="screen" id="screen-tischgames" style="padding:0;gap:0;">
@@ -563,7 +570,7 @@ console.log('Firebase Pause: verbunden ✓');
       <div style="font-size:0.78rem;color:var(--muted);margin-top:0.35rem;">Wortflasche, Mäxchen & mehr – ein Handy für alle</div>
     </div>
     <button class="btn btn-p" onclick="openSubFrame('tischgames.html')" style="max-width:220px;">🎳 TischGames öffnen</button>
-    <button class="back-btn" onclick="showStart()">← Start</button>
+    <button class="back-btn" onclick="showStart()"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Start</button>
   </div>
 </div>
 <div class="screen" id="screen-skills" style="padding:0;gap:0;">
@@ -574,10 +581,11 @@ console.log('Firebase Pause: verbunden ✓');
       <div style="font-size:0.78rem;color:var(--muted);margin-top:0.35rem;">DBT-Techniken zum Nachlesen & Üben</div>
     </div>
     <button class="btn btn-p" onclick="openSubFrame('skills.html')" style="max-width:220px;">🧩 Skills öffnen</button>
-    <button class="back-btn" onclick="showStart()">← Start</button>
+    <button class="back-btn" onclick="showStart()"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Start</button>
   </div>
 </div>
 <div class="screen" id="screen-karten" style="padding:0;gap:0;">
+  <div style="padding:0.9rem 0.85rem 0;"><button class="back-btn" onclick="showStart()"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Start</button></div>
   <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;padding:2rem;">
     <div style="text-align:center;">
       <div style="font-size:3rem;margin-bottom:0.5rem;">🃏</div>
@@ -596,6 +604,7 @@ console.log('Firebase Pause: verbunden ✓');
   <iframe id="kartenFrame" src="" style="border:none;width:100%;height:100%;flex:1;" allowfullscreen></iframe>
 </div>
 <div class="screen" id="screen-horoskop" style="padding:0.75rem 0.85rem 2rem;gap:1rem;">
+  <button class="back-btn" onclick="showStart()"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Start</button>
   <div style="text-align:center;">
     <div style="font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);margin-bottom:0.25rem;">Sternzeit</div>
     <div style="font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--text);margin-bottom:0.15rem;">Was sagen die Sterne?</div>
@@ -640,6 +649,7 @@ console.log('Firebase Pause: verbunden ✓');
 <div class="screen" id="screen-messenger" style="padding:0;gap:0;">
   <div class="msg-wrap" id="msgWrap" style="height:100%;display:flex;flex-direction:column;">
     <div class="msg-header">
+      <button class="back-btn" style="margin:0 0.3rem 0 0;" onclick="showStart()"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Start</button>
       <div class="msg-avatar">💜</div>
       <div><div class="msg-name">Stille</div><div class="msg-status">● online</div></div>
     </div>
