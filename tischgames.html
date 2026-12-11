@@ -164,6 +164,41 @@ input{-webkit-user-select:text;user-select:text}
 .av.wide{grid-column:span 5}
 .verdict{font-size:15px;line-height:1.45;color:var(--txt);margin-top:6px}
 .verdict .big2{font-family:'DM Serif Display';font-size:24px;display:block;margin-bottom:2px}
+
+/* Themenjagd */
+.multi .opt{position:relative}
+.multi .opt.on::after{content:'✓';position:absolute;top:9px;right:11px;font-size:13px;font-weight:700;color:var(--acc)}
+.tjstage{padding:16px 14px}
+.tjlbl{color:var(--mut);font-size:12px;letter-spacing:.03em;min-height:16px}
+.tjtxt{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(25px,7.4vw,34px);line-height:1.15;margin:8px 0 12px;min-height:82px;display:grid;place-items:center}
+.tjtxt.in{animation:tjin .4s cubic-bezier(.2,.9,.3,1.2)}
+.tjtxt .or{display:block;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--mut);margin:2px 0}
+.tjsub{color:var(--mut);font-size:14px;line-height:1.4;margin:-4px 0 12px}
+@keyframes tjin{from{transform:translateY(10px) scale(.96);opacity:0}}
+.tjbar{height:8px;border-radius:4px;background:var(--card2);overflow:hidden}
+.tjbar i{display:block;height:100%;width:100%;background:var(--acc);transform-origin:left center}
+.tjbar.low i{background:var(--neg)}
+.tjctl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.tjctl .act{background:var(--card2)}
+.tjctl .act:disabled{opacity:.35}
+.tjacticon{width:58px;height:58px;margin:4px auto 0;border-radius:16px;background:var(--ye);color:#12121f;display:grid;place-items:center}
+.tjacticon svg{width:32px;height:32px}
+.tjp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px 12px;margin-bottom:8px}
+.tjp.lead{border-color:color-mix(in srgb,var(--acc) 55%,transparent)}
+.tjp .hd{display:flex;align-items:center;gap:8px}
+.tjp .hd b{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tjp .hd span{color:var(--acc);font-weight:700;font-size:15px}
+.tjp .hd small{color:var(--mut);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;min-height:48px}
+.chip{width:42px;height:48px;border-radius:10px;background:#f4f1ea;color:#12121f;font-weight:700;font-size:23px;display:grid;place-items:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14);transition:transform .1s}
+.chip:active{transform:scale(.92)}
+.chip.j{background:var(--ye)}
+.chip.new{animation:chipin .45s cubic-bezier(.2,.9,.3,1.3)}
+.chip.out{animation:chipout .22s forwards;pointer-events:none}
+.chips.locked .chip{opacity:.45}
+.chips .none{color:var(--mut);font-size:13px;align-self:center}
+@keyframes chipin{from{transform:translateY(-14px) rotate(-12deg) scale(.5);opacity:0}}
+@keyframes chipout{to{transform:translateY(-18px) scale(.4);opacity:0}}
 </style>
 </head>
 <body>
@@ -185,6 +220,11 @@ input{-webkit-user-select:text;user-select:text}
       <div class="ic">🎲</div>
       <h3>Mäxchen</h3>
       <p>Würfeln & bluffen</p>
+    </button>
+    <button class="tile" data-open="tjSetup">
+      <div class="ic">🃏</div>
+      <h3>Themenjagd</h3>
+      <p>Thema hören & Karten loswerden</p>
     </button>
   </div>
 </section>
@@ -321,6 +361,59 @@ input{-webkit-user-select:text;user-select:text}
   <p class="small">Karte antippen = +1 Diamant · − = Diamant abgeben</p>
 </section>
 
+<!-- ============ THEMENJAGD: SETUP ============ -->
+<section class="screen" id="tjSetup">
+  <div class="top">
+    <button class="back" data-open="hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>TischGames</button>
+    <h1>Themenjagd</h1>
+    <button class="iconbtn" data-tjrules aria-label="Regeln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg></button>
+  </div>
+  <div class="sec">
+    <h2>Mitspielende</h2>
+    <div class="players" id="tjPList"></div>
+    <button class="add" id="tjPAdd">+ Person hinzufügen</button>
+  </div>
+  <div class="sec">
+    <h2>Themen</h2>
+    <div class="seg multi" id="tjSets"></div>
+  </div>
+  <div class="sec">
+    <div class="row">
+      <div>Karten pro Person<small>So viele Buchstaben musst du loswerden</small></div>
+      <div class="step"><button id="tjHMinus">−</button><output id="tjHVal">8</output><button id="tjHPlus">+</button></div>
+    </div>
+    <div class="row">
+      <div>Zeit pro Thema<small>Danach kommt automatisch das nächste</small></div>
+      <div class="step"><button id="tjSMinus">−</button><output id="tjSVal">30</output><button id="tjSPlus">+</button></div>
+    </div>
+    <div class="row">
+      <div>Siegziel<small>Punkte zum Gewinnen</small></div>
+      <div class="step"><button id="tjTMinus">−</button><output id="tjTVal">25</output><button id="tjTPlus">+</button></div>
+    </div>
+    <div class="row">
+      <div>Aktionen<small>Ab und zu eine Überraschung zwischen den Themen</small></div>
+      <button class="sw" id="tjSwAct" aria-label="Aktionen"></button>
+    </div>
+    <div class="row">
+      <div>Themen vorlesen<small>Das Handy sagt jedes Thema an</small></div>
+      <button class="sw" id="tjSwSpeak" aria-label="Themen vorlesen"></button>
+    </div>
+  </div>
+  <button class="big" id="tjStart">Los geht's</button>
+</section>
+
+<!-- ============ THEMENJAGD: SPIEL ============ -->
+<section class="screen" id="tjGame">
+  <div class="top">
+    <button class="back" data-open="tjSetup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Einstellungen</button>
+    <h1>Themenjagd</h1>
+    <button class="iconbtn" data-tjrules aria-label="Regeln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg></button>
+  </div>
+  <div class="stage tjstage" id="tjStage"></div>
+  <div id="tjPlayers"></div>
+  <p class="small">Wort gerufen? Buchstaben antippen = Karte ablegen, +1 Punkt</p>
+</section>
+
 <!-- Countdown -->
 <div class="ring" id="ring">
   <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="rgba(18,18,31,.92)" stroke="rgba(255,255,255,.1)" stroke-width="6"/><circle id="ringArc" cx="50" cy="50" r="44" fill="none" stroke="var(--acc)" stroke-width="6" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0" transform="rotate(-90 50 50)"/></svg>
@@ -373,6 +466,31 @@ input{-webkit-user-select:text;user-select:text}
   </div>
 </div>
 
+<!-- Themenjagd-Regeln -->
+<div class="ov" id="tjRulesOv">
+  <div class="sheet">
+    <h2>So geht Themenjagd</h2>
+    <ul>
+      <li>Jede Person bekommt Buchstabenkarten. Das Handy zeigt ein Thema und liest es vor. Alle spielen gleichzeitig.</li>
+      <li>Ruf ein Wort, das zum Thema passt und mit einem deiner Buchstaben anfängt. Dann deinen Buchstaben antippen: Karte weg, <b>+1 Punkt</b>.</li>
+      <li>Ein Wort = eine Karte. Was schon gerufen wurde, zählt für niemanden mehr.</li>
+      <li><b>★</b> ist ein Joker und passt zu jedem Anfangsbuchstaben.</li>
+      <li>Ist die Zeit um, kommt sofort das nächste Thema. Ob ein Wort gilt, entscheidet die Runde. Falsch getippt? Rückgängig.</li>
+      <li>Wer zuerst alle Karten los ist, bekommt <b>3 Bonuspunkte</b> und die Runde endet. Wer zuerst das Siegziel erreicht, gewinnt.</li>
+    </ul>
+    <h3>Aktionen</h3>
+    <ul>
+      <li><b>Nachschub:</b> Alle ziehen eine Karte.</li>
+      <li><b>Weitergeben:</b> Jede Person gibt eine zufällige Karte an die nächste in der Liste.</li>
+      <li><b>Aufholjagd:</b> Wer die meisten Karten hat, darf eine abwerfen (ohne Punkt).</li>
+      <li><b>Neu mischen:</b> Alle tauschen ihre Karten gegen neue.</li>
+      <li><b>Blitz:</b> Das nächste Thema hat nur 10 Sekunden.</li>
+      <li><b>Doppelpack:</b> Zwei Themen auf einmal, beide zählen.</li>
+    </ul>
+    <button class="big" style="margin-top:18px" id="tjRulesClose">Alles klar</button>
+  </div>
+</div>
+
 <!-- Sieg -->
 <div class="ov" id="winOv" style="align-items:center">
   <div class="sheet win">
@@ -418,6 +536,7 @@ document.addEventListener('click', e => {
   if (o) show(o.dataset.open);
   if (e.target.closest('[data-rules]')) $('#rulesOv').classList.add('on');
   if (e.target.closest('[data-mxrules]')) $('#mxRulesOv').classList.add('on');
+  if (e.target.closest('[data-tjrules]')) $('#tjRulesOv').classList.add('on');
 });
 $('#mxRulesClose').onclick = () => $('#mxRulesOv').classList.remove('on');
 $('#mxRulesOv').onclick = e => { if (e.target.id === 'mxRulesOv') e.currentTarget.classList.remove('on'); };
@@ -799,7 +918,7 @@ function mxNext(i) {
 }
 function mxNewRound(starter) {
   mx.cur = mx.players[starter].lives > 0 ? starter : mxNext(starter);
-  Object.assign(mx, { ann: null, annBy: null, dice: null, rolled: false, phase: 'hand', sel: null, result: null });
+  Object.assign(mx, { ann: null, annBy: null, dice: null, rolled: false, phase: 'hand', sel: null, result: null, blind: false });
   mxRender();
 }
 
@@ -880,7 +999,7 @@ function mxRoll() {
   setTimeout(() => {
     cup.classList.remove('shaking');
     mx.dice = [1 + rnd(6), 1 + rnd(6)];
-    mx.rolled = true; mxBusy = false;
+    mx.rolled = true; mx.blind = false; mxBusy = false;
     tone(330, .08, .14, 'triangle');
     mxRender();
   }, 800);
@@ -920,6 +1039,319 @@ const peekOff = () => { if (mx.phase !== 'reveal') wrap.classList.remove('peek')
 wrap.addEventListener('pointerdown', peekOn);
 ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => wrap.addEventListener(ev, peekOff));
 wrap.addEventListener('contextmenu', e => e.preventDefault());
+
+/* ===================== Themenjagd ===================== */
+const TJ_SETS = {
+  alltag: { name: 'Alltag', desc: 'Haushalt, Beruf, unterwegs', list: [
+    'Dinge im Badezimmer', 'Dinge in der Küche', 'Was in einer Handtasche steckt', 'Berufe', 'Kleidungsstücke', 'Dinge im Büro',
+    'Werkzeuge', 'Möbel', 'Was man im Supermarkt kauft', 'Dinge, die man oft verliert', 'Dinge mit Rädern', 'Dinge, die man aufladen muss',
+    'Was man in den Urlaub mitnimmt', 'Dinge aus Papier', 'Dinge aus Holz', 'Dinge aus Glas', 'Dinge, die man abschließen kann',
+    'Etwas, das man verschenken kann', 'Dinge, die piepen oder klingeln', 'Dinge im Auto', 'Verkehrsmittel', 'Körperteile',
+    'Dinge im Schlafzimmer', 'Gebäude in einer Stadt', 'Dinge, die man putzen muss', 'Dinge mit Knöpfen', 'Dinge im Keller',
+    'Was man in der Apotheke bekommt', 'Dinge, die Strom brauchen', 'Dinge, die man faltet'] },
+  essen: { name: 'Essen & Trinken', desc: 'Von Frühstück bis Cocktail', list: [
+    'Obst', 'Gemüse', 'Gewürze und Kräuter', 'Getränke', 'Süßigkeiten', 'Was es zum Frühstück gibt', 'Italienisches Essen',
+    'Was man grillen kann', 'Käsesorten', 'Brot und Gebäck', 'Zutaten für einen Kuchen', 'Was auf eine Pizza passt',
+    'Dinge im Kühlschrank', 'Was man aufs Brot schmiert', 'Küchengeräte', 'Fast Food', 'Cocktails und Drinks', 'Eissorten',
+    'Suppen und Eintöpfe', 'Snacks fürs Sofa', 'Nüsse und Kerne', 'Gerichte mit Kartoffeln', 'Weihnachtsessen', 'Saucen und Dips',
+    'Was man in einer Bäckerei kauft', 'Essen aus Asien', 'Etwas Saures', 'Etwas Scharfes'] },
+  natur: { name: 'Natur & Tiere', desc: 'Tiere, Pflanzen, Wetter, Welt', list: [
+    'Säugetiere', 'Vögel', 'Fische und Meerestiere', 'Insekten und Krabbeltiere', 'Haustiere', 'Bäume', 'Blumen', 'Tiere im Zoo',
+    'Tiere auf dem Bauernhof', 'Wetter', 'Länder', 'Städte', 'Dinge am Strand', 'Dinge im Wald', 'Dinge im Garten', 'Dinge am Himmel',
+    'Tiere mit Fell', 'Tiere, die fliegen können', 'Etwas Grünes', 'Dinge, die schmelzen', 'Dinge im Meer', 'Weltall',
+    'Dinge im Winter', 'Tiere, die gefährlich sind', 'Etwas, das wächst', 'Flüsse und Seen', 'Urlaubsländer', 'Tiere in Afrika'] },
+  freizeit: { name: 'Freizeit & Kultur', desc: 'Sport, Musik, Filme, Promis', list: [
+    'Sportarten', 'Musikinstrumente', 'Brett- und Kartenspiele', 'Hobbys', 'Filme', 'Serien', 'Sängerinnen, Sänger und Bands',
+    'Berühmte Personen', 'Zeichentrickfiguren', 'Märchenfiguren', 'Dinge im Fitnessstudio', 'Dinge auf dem Jahrmarkt', 'Tanzstile',
+    'Dinge im Schwimmbad', 'Automarken', 'Marken', 'Apps und Websites', 'Spielzeug', 'Dinge auf einer Party', 'Feiertage und Feste',
+    'Dinge beim Camping', 'Fußballvereine', 'Videospiele', 'Dinge im Kino', 'Dinge im Theater oder Konzert', 'Sportgeräte',
+    'Superhelden und Bösewichte', 'Musikrichtungen'] },
+  party: { name: 'Party', desc: 'Frecher, für Erwachsene', list: [
+    'Ausreden fürs Zuspätkommen', 'Was man nachts um drei macht', 'Was man nie den Eltern erzählt', 'Schlechte Geschenke',
+    'Was man beim ersten Date nicht sagt', 'Peinliche Momente', 'Gründe für einen Streit', 'Dinge, die man auf einer Hochzeit nicht tut',
+    'Kosenamen', 'Was man heimlich macht', 'Was in einer WG nervt', 'Ausreden, nicht zum Sport zu gehen', 'Kleine Notlügen',
+    'Dinge, die laut sind', 'Dinge, die stinken', 'Dinge, die klebrig sind', 'Unnötige Erfindungen', 'Was man nach einer Party findet',
+    'Was man auf eine einsame Insel mitnimmt', 'Dinge, die man ungern teilt', 'Typische Sätze von Eltern', 'Was im Handy-Verlauf peinlich wäre',
+    'Gute Anmachsprüche', 'Dinge, die man im Bett macht (außer schlafen)', 'Gründe, Single zu sein', 'Was man nicht vor dem Chef sagt'] },
+  kinder: { name: 'Kinder', desc: 'Leichte Themen, ab ca. 6', list: [
+    'Tiere', 'Farben', 'Spielzeug', 'Dinge in der Schule', 'Obst', 'Süßes', 'Dinge im Kinderzimmer', 'Fahrzeuge', 'Etwas Rundes',
+    'Etwas Rotes', 'Kleidung', 'Dinge auf dem Spielplatz', 'Tiere im Wasser', 'Märchen', 'Dinge im Bad', 'Tiere zum Streicheln',
+    'Was in den Schulranzen kommt', 'Was man am Strand macht', 'Dinge, die fliegen', 'Berufe', 'Dinge im Garten', 'Essen, das Kinder mögen'] },
+};
+const TJ_LETTERS = 'A4 B5 D3 E3 F4 G4 H4 I1 J1 K5 L3 M5 N2 O2 P4 R3 S7 T4 U1 V2 W4 Z2';
+const TJ_ACTIONS = [
+  { k: 'zieh', t: 'Nachschub', d: 'Alle ziehen eine Karte.', i: '<path d="M12 5v14M5 12h14"/>' },
+  { k: 'links', t: 'Weitergeben', d: 'Jede Person gibt eine zufällige Karte an die nächste weiter.', i: '<path d="M4 12h15M14 7l5 5-5 5"/>' },
+  { k: 'gnade', t: 'Aufholjagd', d: 'Wer die meisten Karten hat, wirft eine ab – ohne Punkt.', i: '<path d="M12 19V6M6 11l6-6 6 6"/>' },
+  { k: 'tausch', t: 'Neu mischen', d: 'Alle bekommen neue Buchstaben – gleich viele wie vorher.', i: '<path d="M4 8h12l-3-3M20 16H8l3 3"/>' },
+  { k: 'blitz', t: 'Blitz!', d: 'Das nächste Thema hat nur 10 Sekunden.', i: '<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>' },
+  { k: 'doppel', t: 'Doppelpack', d: 'Gleich kommen zwei Themen auf einmal. Beide zählen.', i: '<rect x="4" y="4" width="11" height="11" rx="2"/><rect x="9" y="9" width="11" height="11" rx="2"/>' },
+];
+const TJKEY = 'tischgames_themenjagd';
+let tjCfg = { names: [...cfg.names], sets: ['alltag', 'essen', 'natur', 'freizeit'], hand: 8, secs: 30, target: 25, actions: true, speak: true };
+try { Object.assign(tjCfg, JSON.parse(localStorage.getItem(TJKEY) || '{}')); } catch (e) {}
+tjCfg.sets = tjCfg.sets.filter(s => TJ_SETS[s]); if (!tjCfg.sets.length) tjCfg.sets = ['alltag'];
+const tjSave = () => { try { localStorage.setItem(TJKEY, JSON.stringify(tjCfg)); } catch (e) {} };
+
+function tjRenderSetup() {
+  const list = $('#tjPList'); list.innerHTML = '';
+  tjCfg.names.forEach((n, i) => {
+    const r = document.createElement('div'); r.className = 'prow';
+    r.innerHTML = `<input maxlength="14" placeholder="Name ${i + 1}"><button class="x" aria-label="Entfernen">×</button>`;
+    const inp = r.querySelector('input'); inp.value = n;
+    inp.oninput = () => { tjCfg.names[i] = inp.value; tjSave(); tjCheck(); };
+    const x = r.querySelector('.x');
+    x.style.visibility = tjCfg.names.length > 2 ? 'visible' : 'hidden';
+    x.onclick = () => { tjCfg.names.splice(i, 1); tjSave(); tjRenderSetup(); };
+    list.appendChild(r);
+  });
+  $('#tjPAdd').style.display = tjCfg.names.length >= 8 ? 'none' : 'block';
+  const seg = $('#tjSets'); seg.innerHTML = '';
+  Object.entries(TJ_SETS).forEach(([k, s]) => {
+    const b = document.createElement('button');
+    b.className = 'opt' + (tjCfg.sets.includes(k) ? ' on' : '');
+    b.innerHTML = `<b>${s.name}</b><span>${s.desc}</span>`;
+    b.onclick = () => {
+      if (tjCfg.sets.includes(k)) { if (tjCfg.sets.length > 1) tjCfg.sets = tjCfg.sets.filter(x => x !== k); }
+      else tjCfg.sets.push(k);
+      tjSave(); tjRenderSetup();
+    };
+    seg.appendChild(b);
+  });
+  $('#tjHVal').textContent = tjCfg.hand;
+  $('#tjSVal').textContent = tjCfg.secs;
+  $('#tjTVal').textContent = tjCfg.target;
+  $('#tjSwAct').classList.toggle('on', tjCfg.actions);
+  $('#tjSwSpeak').classList.toggle('on', tjCfg.speak);
+  tjCheck();
+}
+function tjCheck() { $('#tjStart').disabled = tjCfg.names.filter(n => n.trim()).length < 2; }
+const tjStep = (key, d, min, max) => () => { tjCfg[key] = Math.max(min, Math.min(max, tjCfg[key] + d)); tjSave(); tjRenderSetup(); };
+$('#tjPAdd').onclick = () => { if (tjCfg.names.length < 8) { tjCfg.names.push(''); tjSave(); tjRenderSetup(); $$('#tjPList input').pop().focus(); } };
+$('#tjHMinus').onclick = tjStep('hand', -1, 4, 12);
+$('#tjHPlus').onclick = tjStep('hand', 1, 4, 12);
+$('#tjSMinus').onclick = tjStep('secs', -5, 15, 120);
+$('#tjSPlus').onclick = tjStep('secs', 5, 15, 120);
+$('#tjTMinus').onclick = tjStep('target', -5, 10, 100);
+$('#tjTPlus').onclick = tjStep('target', 5, 10, 100);
+$('#tjSwAct').onclick = () => { tjCfg.actions = !tjCfg.actions; tjSave(); tjRenderSetup(); };
+$('#tjSwSpeak').onclick = () => { tjCfg.speak = !tjCfg.speak; tjSave(); tjRenderSetup(); };
+$('#tjRulesClose').onclick = () => $('#tjRulesOv').classList.remove('on');
+$('#tjRulesOv').onclick = e => { if (e.target.id === 'tjRulesOv') e.currentTarget.classList.remove('on'); };
+
+let tj = { players: [], round: 0, phase: 'ready', n: 0, topic: null, topic2: null, total: 0, end: 0, rem: 0, paused: false,
+  iv: null, bag: [], pile: [], discard: [], last: null, nextMod: null, mod: null, lastWasAction: false, act: null, msg: '', fresh: new Set(), uid: 0 };
+
+function say(t) {
+  if (!tjCfg.speak || !window.speechSynthesis) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'de-DE'; u.rate = 1.02; speechSynthesis.speak(u); } catch (e) {}
+}
+function tjDeck() {
+  const d = [];
+  TJ_LETTERS.split(' ').forEach(s => { for (let i = 0; i < +s.slice(1); i++) d.push(s[0]); });
+  d.push('★', '★');
+  return shuffle(d);
+}
+function tjDraw() {
+  if (!tj.pile.length) tj.pile = tj.discard.length ? shuffle(tj.discard.splice(0)) : tjDeck();
+  const c = { l: tj.pile.pop(), id: ++tj.uid };
+  tj.fresh.add(c.id);
+  return c;
+}
+function tjTopic() {
+  if (!tj.bag.length) tj.bag = shuffle(tjCfg.sets.flatMap(s => TJ_SETS[s].list));
+  return tj.bag.pop();
+}
+
+$('#tjStart').onclick = () => {
+  ac(); say('');
+  tj.players = tjCfg.names.map(n => n.trim()).filter(Boolean).map(n => ({ name: n, score: 0, hand: [] }));
+  tj.round = 0; tj.bag = []; tj.msg = '';
+  tjPrepare();
+  show('tjGame');
+};
+
+function tjStopClock() { if (tj.iv) { clearInterval(tj.iv); tj.iv = null; } }
+function tjPrepare() {
+  tjStopClock();
+  tj.round++; tj.phase = 'ready'; tj.n = 0; tj.last = null; tj.nextMod = null; tj.mod = null; tj.lastWasAction = false;
+  tj.pile = tjDeck(); tj.discard = [];
+  tj.players.forEach(p => p.hand = []);
+  tjRender();
+}
+function tjGo() {
+  ac();
+  tj.players.forEach(p => { for (let i = 0; i < tjCfg.hand; i++) p.hand.push(tjDraw()); });
+  tjNextTopic();
+}
+function tjNextTopic() {
+  tjStopClock();
+  tj.mod = tj.nextMod; tj.nextMod = null;
+  const secs = tj.mod === 'blitz' ? 10 : tjCfg.secs;
+  tj.topic = tjTopic();
+  tj.topic2 = tj.mod === 'doppel' ? tjTopic() : null;
+  tj.n++; tj.total = secs * 1000; tj.end = Date.now() + tj.total; tj.paused = false; tj.phase = 'run'; tj.act = null;
+  tjRender(true);
+  say(tj.topic2 ? `${tj.topic} oder ${tj.topic2}` : tj.topic);
+  tone(587, .1, .13); tone(880, .16, .11, 'sine', .09); buzz(30);
+  let lastSec = 99;
+  tj.iv = setInterval(() => {
+    if (tj.paused) return;
+    const left = Math.max(0, tj.end - Date.now());
+    tjBar(left);
+    const s = Math.ceil(left / 1000);
+    if (s !== lastSec) { lastSec = s; if (s <= 3 && s > 0) tone(700, .07, .12); }
+    if (left <= 0) tjTopicOver();
+  }, 100);
+}
+function tjBar(left) {
+  const bar = $('#tjBar'); if (!bar) return;
+  bar.firstChild.style.transform = `scaleX(${left / tj.total})`;
+  bar.classList.toggle('low', left < 4000);
+}
+function tjTopicOver() {
+  tjStopClock();
+  tone(392, .3, .16, 'triangle'); buzz([80, 40, 80]);
+  if (tjCfg.actions && !tj.lastWasAction && Math.random() < .3) { tj.lastWasAction = true; tjAction(); }
+  else { tj.lastWasAction = false; tjNextTopic(); }
+}
+function tjAction() {
+  const P = tj.players;
+  let pool = TJ_ACTIONS;
+  if (P.every(p => p.hand.length <= 1)) pool = pool.filter(a => a.k !== 'links' && a.k !== 'gnade');
+  const a = pick(pool);
+  if (a.k === 'zieh') P.forEach(p => p.hand.push(tjDraw()));
+  if (a.k === 'links') {
+    const given = P.map(p => p.hand.length ? p.hand.splice(rnd(p.hand.length), 1)[0] : null);
+    given.forEach((c, i) => { if (c) { const to = P[(i + 1) % P.length]; to.hand.push(c); tj.fresh.add(c.id); } });
+  }
+  if (a.k === 'gnade') {
+    const max = Math.max(...P.map(p => p.hand.length));
+    P.filter(p => p.hand.length === max && max > 1).forEach(p => tj.discard.push(p.hand.splice(rnd(p.hand.length), 1)[0].l));
+  }
+  if (a.k === 'tausch') P.forEach(p => { const n = p.hand.length; tj.discard.push(...p.hand.map(c => c.l)); p.hand = []; for (let i = 0; i < n; i++) p.hand.push(tjDraw()); });
+  if (a.k === 'blitz' || a.k === 'doppel') tj.nextMod = a.k;
+  tj.last = null; tj.act = a; tj.phase = 'action';
+  tjRender(true);
+  say(`${a.t} ${a.d}`);
+  [523, 659, 784].forEach((f, k) => tone(f, .14, .12, 'triangle', k * .08));
+}
+function tjPlay(pi, id, el) {
+  if (tj.phase !== 'run') { buzz(20); return; }
+  const p = tj.players[pi], ci = p.hand.findIndex(c => c.id === id);
+  if (ci < 0) return;
+  const c = p.hand.splice(ci, 1)[0];
+  tj.discard.push(c.l); p.score++;
+  tj.last = { pi, ci, c };
+  tone(880, .07, .13); tone(1175, .1, .09, 'sine', .05); buzz(20);
+  if (el) el.classList.add('out');
+  if (!p.hand.length) { setTimeout(() => tjRoundEnd(pi), 220); return; }
+  setTimeout(() => tjRender(), 200);
+}
+function tjUndo() {
+  const L = tj.last; if (!L || tj.phase !== 'run') return;
+  const p = tj.players[L.pi];
+  p.hand.splice(L.ci, 0, L.c); p.score--;
+  const k = tj.discard.lastIndexOf(L.c.l); if (k >= 0) tj.discard.splice(k, 1);
+  tj.fresh.add(L.c.id); tj.last = null;
+  tone(330, .12, .12, 'triangle');
+  tjRender();
+}
+function tjPause() {
+  if (tj.phase !== 'run') return;
+  if (!tj.paused) { tj.paused = true; tj.rem = Math.max(0, tj.end - Date.now()); try { speechSynthesis.cancel(); } catch (e) {} }
+  else { tj.paused = false; tj.end = Date.now() + tj.rem; }
+  tjRender();
+}
+function tjRoundEnd(pi) {
+  tjStopClock();
+  const p = tj.players[pi];
+  p.score += 3;
+  tj.msg = `${p.name} hat alle Karten los und bekommt 3 Bonuspunkte.`;
+  const ranking = [...tj.players].sort((a, b) => b.score - a.score);
+  say(`${p.name} hat alle Karten los!`);
+  tjPrepare();
+  if (ranking[0].score >= tjCfg.target) {
+    tj.msg = '';
+    tjRender();
+    setTimeout(() => showWin(`${ranking[0].name} gewinnt!`, ranking.map(x => `${x.name} ${x.score}`).join(' · '), 'tjSetup', true), 300);
+  } else {
+    [523, 784, 1047].forEach((f, k) => tone(f, .18, .13, 'triangle', k * .1)); buzz([60, 40, 60]);
+  }
+}
+function tjHalt() {
+  if (tj.phase === 'run' && !tj.paused) { tj.paused = true; tj.rem = Math.max(0, tj.end - Date.now()); }
+  try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
+}
+
+const TJ_ICO = {
+  pause: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>',
+  skip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l9 7-9 7zM18 5v14"/></svg>',
+  undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>',
+};
+function tjRender(animate) {
+  const st = $('#tjStage');
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  if (tj.phase === 'ready') {
+    st.innerHTML = `<div class="tjlbl">Runde ${tj.round}</div>
+      <div class="tjtxt${animate ? ' in' : ''}">${tj.msg ? 'Runde vorbei!' : 'Bereit?'}</div>
+      <p class="tjsub">${tj.msg ? esc(tj.msg) : `Alle bekommen ${tjCfg.hand} Buchstaben. Sobald das Thema da ist, geht's los.`}</p>
+      <button class="big" id="tjGo">${tj.round > 1 ? `Runde ${tj.round} starten` : 'Karten austeilen'}</button>`;
+    $('#tjGo').onclick = tjGo;
+  } else if (tj.phase === 'action') {
+    const a = tj.act;
+    st.innerHTML = `<div class="tjlbl">Aktion</div>
+      <div class="tjacticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${a.i}</svg></div>
+      <div class="tjtxt${animate ? ' in' : ''}" style="min-height:0;margin:10px 0 8px">${a.t}</div>
+      <p class="tjsub" style="margin:0 0 14px">${a.d}</p>
+      <button class="big" id="tjActGo">Nächstes Thema</button>`;
+    $('#tjActGo').onclick = tjNextTopic;
+  } else {
+    const lbl = `Thema ${tj.n}${tj.mod === 'blitz' ? ' · Blitz' : tj.mod === 'doppel' ? ' · Doppelpack' : ''}${tj.paused ? ' · Pause' : ''}`;
+    const txt = tj.topic2 ? `<div>${esc(tj.topic)}<span class="or">oder</span>${esc(tj.topic2)}</div>` : `<div>${esc(tj.topic)}</div>`;
+    st.innerHTML = `<div class="tjlbl">${lbl}</div>
+      <div class="tjtxt${animate ? ' in' : ''}">${txt}</div>
+      <div class="tjbar" id="tjBar"><i></i></div>
+      <div class="tjctl">
+        <button class="act" id="tjPause">${tj.paused ? TJ_ICO.play + 'Weiter' : TJ_ICO.pause + 'Pause'}</button>
+        <button class="act" id="tjSkip">${TJ_ICO.skip}Neues Thema</button>
+        <button class="act" id="tjUndo"${tj.last ? '' : ' disabled'}>${TJ_ICO.undo}Rückgängig</button>
+      </div>`;
+    $('#tjPause').onclick = tjPause;
+    $('#tjSkip').onclick = () => { tj.lastWasAction = false; tjNextTopic(); };
+    $('#tjUndo').onclick = tjUndo;
+    tjBar(tj.paused ? tj.rem : Math.max(0, tj.end - Date.now()));
+  }
+
+  const box = $('#tjPlayers'); box.innerHTML = '';
+  const top = Math.max(...tj.players.map(p => p.score));
+  tj.players.forEach((p, pi) => {
+    const el = document.createElement('div');
+    el.className = 'tjp' + (top > 0 && p.score === top ? ' lead' : '');
+    el.innerHTML = `<div class="hd"><b></b><small>${p.hand.length ? p.hand.length + ' Karten' : ''}</small><span>${p.score} P</span></div><div class="chips${tj.phase === 'run' ? '' : ' locked'}"></div>`;
+    el.querySelector('b').textContent = p.name;
+    const chips = el.querySelector('.chips');
+    if (!p.hand.length) chips.innerHTML = `<span class="none">${tj.phase === 'ready' ? 'Karten kommen gleich' : '–'}</span>`;
+    p.hand.forEach(c => {
+      const b = document.createElement('button');
+      b.className = 'chip' + (c.l === '★' ? ' j' : '') + (tj.fresh.has(c.id) ? ' new' : '');
+      b.textContent = c.l;
+      b.setAttribute('aria-label', `${p.name}: ${c.l === '★' ? 'Joker' : c.l} ablegen`);
+      b.onclick = () => tjPlay(pi, c.id, b);
+      chips.appendChild(b);
+    });
+    box.appendChild(el);
+  });
+  tj.fresh.clear();
+}
+
+const _show2 = show;
+show = id => {
+  _show2(id);
+  if (id === 'tjSetup') tjRenderSetup();
+  if (id !== 'tjGame') tjHalt();
+};
 </script>
 </body>
 </html>
