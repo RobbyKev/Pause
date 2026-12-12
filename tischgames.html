@@ -1190,11 +1190,12 @@ const TJ_SETS = {
     'Geräusche, die man mag', 'Dinge, die weich sind', 'Was man bei Regen macht', 'Kleine Freuden im Alltag', 'Dinge, die man im Urlaub genießt',
     'Was man für sich selbst tut', 'Tees und warme Getränke', 'Lieblingsessen zum Trösten', 'Dinge, die man im Garten macht',
     'Was man auf einem Spaziergang sieht', 'Dinge, für die man dankbar ist', 'Ruhige Hobbys', 'Was man vorm Einschlafen macht'] },
-  feste: { name: 'Winter & Feste', desc: 'Weihnachten, Silvester, Feiern', list: [
-    'Dinge am Weihnachtsbaum', 'Weihnachtsessen und Plätzchen', 'Was auf dem Weihnachtsmarkt passiert', 'Geschenke unter 10 Euro',
-    'Weihnachtslieder', 'Dinge an Silvester', 'Gute Vorsätze', 'Was man im Winter anzieht', 'Wintersport und Schneespaß',
-    'Dinge, die glitzern', 'Was zu Ostern gehört', 'Karneval-Kostüme', 'Was an Halloween passiert', 'Dinge auf einem Kindergeburtstag',
-    'Dinge auf einer Hochzeit', 'Was man für eine Party einkauft', 'Familienfeiern-Klassiker', 'Dinge, die man verschenkt, wenn einem nichts einfällt'] },
+  feste: { name: 'Feste & Feiern', desc: 'Geburtstag, Hochzeit, Ostern, Karneval', list: [
+    'Was zu Ostern gehört', 'Karneval-Kostüme', 'Was an Halloween passiert', 'Dinge auf einem Kindergeburtstag', 'Dinge auf einer Hochzeit',
+    'Was man für eine Party einkauft', 'Familienfeiern-Klassiker', 'Dinge, die man verschenkt, wenn einem nichts einfällt',
+    'Was zu einem Geburtstag gehört', 'Dinge auf einem Sommerfest', 'Was beim Grillfest nicht fehlen darf', 'Dinge auf dem Oktoberfest',
+    'Was man zum Muttertag schenkt', 'Partyspiele', 'Dinge auf einer Taufe oder Konfirmation', 'Was zu einem Junggesellenabschied gehört',
+    'Dinge, die glitzern', 'Was man auf einem Straßenfest sieht'] }
 };
 Object.assign(TJ_SETS, {
   knifflig: { name: 'Um die Ecke', desc: 'Situationen, Ausschlüsse, Querdenken', list: [
@@ -1215,11 +1216,56 @@ Object.assign(TJ_SETS, {
     'Typisches im Auto auf langen Fahrten', 'Etwas, das früher im Fernsehen lief', 'Was man im Garten der Großeltern findet',
     'Hausarbeiten, die keiner mag', 'Etwas, worüber Geschwister streiten', 'Was im Familien-Chat landet', 'Familienrezepte',
     'Etwas, das man an Weihnachten bei der Familie erlebt', 'Was Haustiere anstellen', 'Etwas, das man als Kind nicht durfte',
-    'Spielzeug der Eltern-Generation', 'Was beim Familienfoto schiefgeht'] },
+    'Spielzeug der Eltern-Generation', 'Was beim Familienfoto schiefgeht',
+    'Was Mama am besten kann', 'Was Papa am besten kann', 'Wer bei uns am besten kocht – und was', 'Ein Talent in unserer Familie',
+    'Was unsere Familie besonders macht', 'Etwas, das wir zusammen gern machen', 'Ein Familienausflug, an den man sich erinnert',
+    'Ein typischer Spruch in unserer Familie', 'Wer immer zu spät kommt – und warum', 'Etwas, das nur unsere Familie lustig findet',
+    'Was man von Oma und Opa gelernt hat', 'Wer bei uns was am besten repariert', 'Wer bei uns die besten Geschenke macht – und welche',
+    'Ein Familienrekord', 'Was bei uns zu jedem Fest dazugehört'] },
+});
+Object.assign(TJ_SETS, {
+  positiv: { name: 'Positive Vibes', desc: 'Nette Dinge über die anderen – stark zu zweit', list: [
+    'Etwas, das ich an dir mag', 'Eine Stärke der Person gegenüber', 'Ein Kompliment für die Person neben dir', 'Etwas, das du besonders gut kannst',
+    'Ein Moment, in dem du mich überrascht hast', 'Etwas, wofür ich dir dankbar bin', 'Ein Wort, das dich beschreibt', 'Etwas, das du mir beigebracht hast',
+    'Ein Grund, warum man dich gern um sich hat', 'Etwas, worauf du stolz sein kannst', 'Ein Tier, das zu dir passt – nur positiv!',
+    'Ein Superheldenname für dich', 'Eine schöne Erinnerung mit dir', 'Ein Beruf, in dem du glänzen würdest', 'Ein Lied, das zu dir passt',
+    'Etwas, das dich zum Lachen bringt', 'Ein Ort, an den ich mit dir reisen würde', 'Etwas, das du ausstrahlst', 'Ein Geschenk, das perfekt zu dir passt',
+    'Etwas, das du für andere tust', 'Ein Essen, das so gut ist wie du', 'Eine Eigenschaft, die ich mir von dir abschaue', 'Ein Titel für dein Lebensbuch',
+    'Etwas, das du richtig gut machst, ohne es zu merken', 'Eine Farbe, die zu deiner Laune passt', 'Ein Preis, den du verdient hättest'] },
+  ue18: { name: 'Ü18', desc: 'Richtig versaut – nur für Erwachsene', list: [
+    'Was man im Sexshop kaufen kann', 'Was in die Nachttischschublade gehört', 'Orte für ein Schäferstündchen', 'Dinge, die man im Bett sagt',
+    'Dinge, die man nackt besser nicht tut', 'Peinliche Geräusche im Schlafzimmer', 'Spitznamen für Körperteile', 'Sexy Kostüme',
+    'Was man beim Strip-Poker zuerst auszieht', 'Was man danach macht', 'Anzügliches Obst und Gemüse', 'Wörter, die zweideutig klingen',
+    'Was man heimlich googelt', 'Ausreden, warum das Bett quietscht', 'Dinge, die vibrieren', 'Was nicht ins Dating-Profil gehört',
+    'Das sollten die Nachbarn nicht hören', 'Etwas, das man fesseln kann', 'Was nach einer wilden Nacht fehlt', 'Unterwäsche',
+    'Was man jemandem ins Ohr flüstert', 'Dinge, die man mit Sahne machen kann', 'Lieblingsstellen zum Küssen', 'Was im Whirlpool passiert',
+    'Was man nie in den Familien-Chat schicken sollte', 'Sätze am Morgen danach', 'Was beim Flirten hilft', 'Dinge, die im Liebeshotel stehen',
+    'Was man auf einem Junggesellenabschied lieber nicht erzählt', 'Gründe, heute früher ins Bett zu gehen'] },
+  ue50: { name: 'Ü50', desc: 'Damals, heute, bestes Alter', list: [
+    'Schlager und Schlagerstars', 'Dinge aus den 70ern', 'Dinge aus den 80ern', 'Fernsehsendungen von früher', 'Spielzeug aus der Kindheit',
+    'Automodelle von früher', 'Dinge, die es nicht mehr gibt', 'Was man im Tante-Emma-Laden kaufte', 'Mode von damals', 'Hits aus der Jugend',
+    'Was früher im Partykeller stand', 'Haushaltsgeräte von früher', 'Dinge, die junge Leute heute nicht mehr kennen', 'Wehwehchen ab 50',
+    'Kreuzfahrtziele', 'Süßigkeiten von früher', 'Filmstars von damals', 'Was man im Ruhestand vorhat', 'Dinge, die früher besser waren',
+    'Was man im Wartezimmer hört', 'Hobbys im besten Alter', 'Was man zu D-Mark-Zeiten bezahlt hat', 'Urlaubsorte der 80er',
+    'Was im Wohnzimmerschrank der Eltern stand', 'Tänze von damals', 'Was man früher auf Kassette aufgenommen hat'] },
+  weihnachten: { name: 'Weihnachten', desc: 'Advent, Plätzchen, Bescherung', list: [
+    'Dinge am Weihnachtsbaum', 'Plätzchensorten', 'Was auf dem Weihnachtsmarkt passiert', 'Weihnachtslieder', 'Geschenke unter 10 Euro',
+    'Was im Adventskalender steckt', 'Weihnachtsfilme', 'Was der Weihnachtsmann dabeihat', 'Weihnachtsessen', 'Was an Heiligabend schiefgehen kann',
+    'Was auf einen Wunschzettel kommt', 'Gewürze in der Weihnachtsbäckerei', 'Dinge in einer Krippe', 'Was man an den Feiertagen zu viel macht',
+    'Typische Sätze unterm Weihnachtsbaum', 'Weihnachtsdeko', 'Was man nach dem Auspacken sagt', 'Dinge aus Lebkuchen', 'Warme Wintergetränke',
+    'Was Rentiere können', 'Weihnachts-Klassiker in der Familie', 'Was man im Winter anzieht', 'Dinge, die man im Schnee macht', 'Was in den Nikolausstiefel kommt'] },
+  silvester: { name: 'Silvester', desc: 'Countdown, Vorsätze, Neujahr', list: [
+    'Dinge an Silvester', 'Gute Vorsätze', 'Was man um Mitternacht macht', 'Silvester-Snacks', 'Feuerwerk und Böller', 'Was man beim Wachsgießen sieht',
+    'Glücksbringer', 'Was im letzten Jahr passiert ist', 'Was man sich fürs neue Jahr wünscht', 'Partyspiele für Silvester', 'Was am Neujahrsmorgen fehlt',
+    'Getränke zum Anstoßen', 'Was man um Mitternacht ruft', 'Silvester-Klassiker im Fernsehen', 'Was man im neuen Jahr lassen will',
+    'Orte für eine Silvesterparty', 'Was am 1. Januar schwerfällt', 'Outfits für Silvester', 'Was man im neuen Jahr zum ersten Mal machen will',
+    'Dinge, die um Mitternacht knallen'] },
 });
 const TJ_META = {
   party: { age: 'ab 16' }, kinder: { age: 'ab 6' }, familie: { age: 'ab 8' }, knifflig: { age: 'ab 12' },
-  feste: { from: [11, 15], to: [1, 6], until: 'bis 6. Januar' },
+  weihnachten: { from: [11, 15], to: [12, 26], until: 'bis 26. Dezember' },
+  silvester: { from: [12, 20], to: [1, 6], until: 'bis 6. Januar' },
+  ue18: { age: 'ab 18' }, ue50: { age: 'Ü50' }, positiv: { age: 'ideal zu zweit' },
 };
 function tjInSeason(k) {
   const m = TJ_META[k]; if (!m || !m.from) return true;
