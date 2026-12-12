@@ -6,7 +6,7 @@
 <title>TischGames</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#12121f;--card:#1c1c2e;--card2:#242438;--line:rgba(255,255,255,.07);
@@ -166,13 +166,16 @@ input{-webkit-user-select:text;user-select:text}
 .verdict .big2{font-family:'DM Serif Display';font-size:24px;display:block;margin-bottom:2px}
 
 /* Themenjagd */
-.tjflip{transform:rotate(180deg);font-family:'DM Serif Display',Georgia,serif;font-size:clamp(19px,5.4vw,24px);line-height:1.15;padding:2px 4px 12px;margin:0 -4px 12px;border-bottom:1px dashed var(--line);color:var(--txt)}
+.tjflip{transform:rotate(180deg);font-family:'Outfit','DM Sans',sans-serif;font-weight:600;font-size:clamp(25px,7.4vw,34px);line-height:1.15;letter-spacing:-.01em;min-height:82px;display:grid;place-items:center;padding:2px 4px 12px;margin:0 -4px 12px;border-bottom:1px dashed var(--line);color:var(--txt)}
 .tjflip .or{display:block;font-family:'DM Sans',sans-serif;font-size:11px;color:var(--mut)}
-.tjflip .fl{display:inline-block;margin-top:6px;background:#f4f1ea;color:#12121f;font-family:'DM Sans',sans-serif;font-weight:700;font-size:26px;border-radius:10px;padding:2px 14px}
+.tjflip .tjletter{margin:12px auto 0}
 #tjOpp .tjp{transform:rotate(180deg);margin-bottom:12px}
+.tjp.mini{padding:12px}
 .tjdrop{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:9px;padding:13px;border-radius:12px;background:var(--acc);color:#12121f;font-weight:700;font-size:15px}
 .tjdrop:disabled{opacity:.35}
 .tjdrop:active{transform:scale(.98)}
+.tjwinq{color:var(--txt);font-size:14px;font-weight:700;margin:2px 0 8px;text-align:left}
+.tjpick .opt.win{border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
 .tjdone{color:var(--acc);font-weight:700;font-size:14px;margin-top:9px}
 .tjok{display:block;width:100%;margin-top:10px;padding:16px;border-radius:16px;background:var(--acc);color:#12121f;font-weight:700;font-size:18px}
 .seg.one{grid-template-columns:1fr}
@@ -192,13 +195,13 @@ input{-webkit-user-select:text;user-select:text}
 .tjstage{padding:16px 14px}
 .tjlbl{color:var(--mut);font-size:12px;letter-spacing:.03em;min-height:16px}
 .tjlbl.tjnew{color:var(--ye)}
-.tjtxt{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(25px,7.4vw,34px);line-height:1.15;margin:8px 0 12px;min-height:82px;display:grid;place-items:center}
+.tjtxt{font-family:'Outfit','DM Sans',sans-serif;font-weight:600;letter-spacing:-.01em;font-size:clamp(25px,7.4vw,34px);line-height:1.15;margin:8px 0 12px;min-height:82px;display:grid;place-items:center}
 .tjtxt.in{animation:tjin .4s cubic-bezier(.2,.9,.3,1.2)}
-.tjtxt .or{display:block;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--mut);margin:2px 0}
+.tjtxt .or{display:block;font-family:'DM Sans',sans-serif;font-weight:500;font-size:13px;color:var(--mut);margin:2px 0}
 .tjcount{font-size:96px;min-height:140px;color:var(--acc)}
 .tjsub{color:var(--mut);font-size:14px;line-height:1.4;margin:-4px 0 12px}
 @keyframes tjin{from{transform:translateY(10px) scale(.96);opacity:0}}
-.tjletter{display:inline-grid;place-items:center;width:104px;height:92px;border-radius:16px;background:#f4f1ea;color:#12121f;font-weight:700;font-size:44px;line-height:1;margin:-2px auto 14px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.14)}
+.tjletter{font-family:'Outfit','DM Sans',sans-serif;display:inline-grid;place-items:center;width:104px;height:92px;border-radius:16px;background:#f4f1ea;color:#12121f;font-weight:700;font-size:44px;line-height:1;margin:-2px auto 14px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.14)}
 .tjletter small{font-size:8.5px;margin-top:6px;font-weight:500;color:#6b6b8a;letter-spacing:.02em}
 .tjletter.in{animation:chipin .5s cubic-bezier(.2,.9,.3,1.3)}
 .tjrule{background:color-mix(in srgb,var(--ye) 14%,var(--card2));border:1px solid color-mix(in srgb,var(--ye) 35%,transparent);color:#f6e2b0;border-radius:12px;padding:7px 10px;font-size:13px;margin:-4px 0 10px}
@@ -1272,13 +1275,14 @@ const TJ_ACTIONS = [
 ];
 TJ_ACTIONS.forEach(a => { if (!a.i) a.i = I.rule; });
 
-const TJ_DEF = { mode: 'alle', sets: ['alltag', 'essen', 'natur', 'freizeit'], hand: 8, secs: 30, target: 25, targetB: 10, uhrRounds: 2, freq: 'mittel', speak: true, sound: true, vibe: true, echt: false, tisch: false };
+const TJ_DEF = { mode: 'alle', sets: ['alltag', 'essen', 'natur', 'freizeit'], hand: 8, secs: 30, target: 25, targetB: 10, uhrRounds: 2, targetE: 3, freq: 'mittel', speak: true, sound: true, vibe: true, echt: false, tisch: false };
 const TJKEY = 'tischgames_themenjagd';
 let tjCfg = Object.assign({ names: [...cfg.names], played: {} }, TJ_DEF);
 try { Object.assign(tjCfg, JSON.parse(localStorage.getItem(TJKEY) || '{}')); } catch (e) {}
 if ('actions' in tjCfg) { if (!tjCfg.actions) tjCfg.freq = 'aus'; delete tjCfg.actions; }
 if (!TJ_MODES[tjCfg.mode]) tjCfg.mode = 'alle';
 if (!tjCfg.uhrRounds) tjCfg.uhrRounds = 2;
+if (!tjCfg.targetE) tjCfg.targetE = 3;
 if (!TJ_FREQ[tjCfg.freq]) tjCfg.freq = 'mittel';
 if (!TJ_TIMES.includes(tjCfg.secs)) tjCfg.secs = 30;
 tjCfg.sets = tjCfg.sets.filter(s => TJ_SETS[s]); if (!tjCfg.sets.length) tjCfg.sets = ['alltag'];
@@ -1344,7 +1348,7 @@ function tjRenderSetup() {
   $('#tjRowFreq').style.display = md === 'reihum' || md === 'uhr' ? 'none' : '';
   $('#tjRowTarget').style.display = md === 'schluss' ? 'none' : '';
   const src = $('#tjSrc'); src.innerHTML = '';
-  [[false, 'Am Handy', 'Buchstaben-Buttons zum Antippen'], [true, 'Echte Karten', 'Handy zeigt nur Themen und zählt mit']].forEach(([v, n, d]) => {
+  [[false, 'Am Handy', 'Buchstaben-Buttons zum Antippen'], [true, 'Echte Karten', 'Karten liegen vor euch, das Handy zeigt die Themen']].forEach(([v, n, d]) => {
     const b = document.createElement('button');
     b.className = 'opt' + (!!tjCfg.echt === v ? ' on' : '');
     b.innerHTML = `<b>${n}</b><span>${d}</span>`;
@@ -1355,8 +1359,9 @@ function tjRenderSetup() {
   $('#tjSVal').textContent = md === 'uhr' ? (tjCfg.secs || 60) : tjCfg.secs ? tjCfg.secs : 'Aus';
   $('#tjSSmall').textContent = md === 'uhr' ? 'Sekunden pro Person und Durchgang' : 'Sekunden, ganz links: ohne Timer';
   $('#tjTLbl').textContent = md === 'uhr' ? 'Durchgänge' : 'Siegziel';
-  $('#tjTVal').textContent = md === 'uhr' ? tjCfg.uhrRounds : cards ? tjCfg.target : tjCfg.targetB;
-  $('#tjTSmall').textContent = md === 'uhr' ? 'So oft ist jede Person dran' : cards ? 'Punkte zum Gewinnen (1 pro Karte, 3 fürs Leerspielen)' : 'Punkte zum Gewinnen (1 pro Thema)';
+  const echt = cards && tjCfg.echt;
+  $('#tjTVal').textContent = md === 'uhr' ? tjCfg.uhrRounds : echt ? tjCfg.targetE : cards ? tjCfg.target : tjCfg.targetB;
+  $('#tjTSmall').textContent = md === 'uhr' ? 'So oft ist jede Person dran' : echt ? 'Gewonnene Runden zum Sieg' : cards ? 'Punkte zum Gewinnen (1 pro Karte, 3 fürs Leerspielen)' : 'Punkte zum Gewinnen (1 pro Thema)';
   $('#tjSwTisch').classList.toggle('on', tjCfg.tisch);
   $('#tjSwSpeak').classList.toggle('on', tjCfg.speak);
   $('#tjSwSound').classList.toggle('on', tjCfg.sound);
@@ -1377,6 +1382,7 @@ $('#tjSMinus').onclick = () => { const i = TJ_TIMES.indexOf(tjCfg.secs); tjCfg.s
 $('#tjSPlus').onclick = () => { const i = TJ_TIMES.indexOf(tjCfg.secs); tjCfg.secs = TJ_TIMES[Math.min(TJ_TIMES.length - 1, i + 1)]; tjSave(); tjRenderSetup(); };
 function tjTarget(dir) {
   if (tjCfg.mode === 'uhr') tjCfg.uhrRounds = Math.max(1, Math.min(5, tjCfg.uhrRounds + dir));
+  else if (TJ_MODES[tjCfg.mode].cards && tjCfg.echt) tjCfg.targetE = Math.max(1, Math.min(10, tjCfg.targetE + dir));
   else { const k = tjTargetKey(); tjCfg[k] = Math.max(5, Math.min(100, tjCfg[k] + 5 * dir)); }
   tjSave(); tjRenderSetup();
 }
@@ -1441,7 +1447,7 @@ const tjPenW = () => tjCards() ? 'eine Karte zieht' : 'einen Punkt verliert';
 /* ---------- Ablauf ---------- */
 $('#tjStart').onclick = () => {
   ac(); say('');
-  tj.mode = tjCfg.mode;
+  tj.mode = tjCfg.mode; tj.echt = TJ_MODES[tj.mode].cards && tjCfg.echt;
   tjCfg.played[tj.mode] = (tjCfg.played[tj.mode] || 0) + 1; tjSave();
   tj.players = tjCfg.names.map(n => n.trim()).filter(Boolean).map(n => ({ name: n, score: 0, hand: [] }));
   tj.round = 0; tj.bag = []; tj.msg = ''; tj.started = true; tj.over = false; tj.turn = rnd(tj.players.length);
@@ -1468,7 +1474,7 @@ function tjCountdown(cb) {
 function tjGo() {
   ac(); tjWake(true);
   tj.places = 0; tj.players.forEach(p => p.place = 0);
-  if (tjCards()) tj.players.forEach(p => { for (let i = 0; i < tjCfg.hand; i++) p.hand.push(tjDraw()); });
+  if (tjCards() && !tj.echt) tj.players.forEach(p => { for (let i = 0; i < tjCfg.hand; i++) p.hand.push(tjDraw()); });
   if (tj.mode === 'uhr') { tj.uhrDone = 0; tj.msg = ''; tjUhrReady(); return; }
   tjCountdown(() => tjNextTopic());
 }
@@ -1561,8 +1567,8 @@ function tjAfterTopic(advance) {
 }
 function tjAction(forceKey) {
   const P = tj.players, cards = tjCards();
-  let pool = TJ_ACTIONS.filter(a => cards || !a.cards);
-  if (cards && P.every(p => p.hand.length <= 1)) pool = pool.filter(a => !['links', 'gnade'].includes(a.k));
+  let pool = TJ_ACTIONS.filter(a => (cards || !a.cards) && !(tj.echt && ['tausch', 'bonus'].includes(a.k)));
+  if (cards && !tj.echt && P.every(p => p.hand.length <= 1)) pool = pool.filter(a => !['links', 'gnade'].includes(a.k));
   if (tj.rule) pool = pool.filter(a => a.k !== tj.rule.k);
   const a = forceKey ? TJ_ACTIONS.find(x => x.k === forceKey) : pick(pool);
   const PA = P.filter(p => !p.place);
@@ -1588,7 +1594,7 @@ function tjAction(forceKey) {
 }
 function tjPenalty(pi) {
   const p = tj.players[pi];
-  if (p.place) return;
+  if (p.place || tj.echt) return;
   if (tjCards()) p.hand.push(tjDraw()); else p.score = Math.max(0, p.score - 1);
   tjTone(260, .18, .14, 'triangle'); tjBuzz(60);
 }
@@ -1670,11 +1676,11 @@ function tjRoundEnd(pi) {
     return;
   }
   tjStopClock();
-  p.score += 3;
-  tj.msg = `${p.name} hat alle Karten los und bekommt 3 Bonuspunkte.`;
-  say(`${p.name} hat alle Karten los!`);
+  p.score += tj.echt ? 1 : 3;
+  tj.msg = tj.echt ? `${p.name} gewinnt die Runde.` : `${p.name} hat alle Karten los und bekommt 3 Bonuspunkte.`;
+  say(tj.echt ? `${p.name} gewinnt die Runde!` : `${p.name} hat alle Karten los!`);
   tjPrepare();
-  if (Math.max(...tj.players.map(x => x.score)) >= tjCfg.target) { tj.msg = ''; tjRender(); tjWin(); }
+  if (Math.max(...tj.players.map(x => x.score)) >= (tj.echt ? tjCfg.targetE : tjCfg.target)) { tj.msg = ''; tjRender(); tjWin(); }
   else { [523, 784, 1047].forEach((f, k) => tjTone(f, .18, .13, 'triangle', k * .1)); tjBuzz([60, 40, 60]); }
 }
 function tjWin() {
@@ -1704,12 +1710,12 @@ function tjRender(animate) {
   const undoBtn = `<button class="act" id="tjUndo"${tj.last ? '' : ' disabled'}>${TJ_ICO.undo}Rückgängig</button>`;
   if (tj.phase === 'ready') {
     const sub = tj.over ? 'Spiel vorbei. Revanche mit denselben Leuten, Punkte starten wieder bei null.'
-      : tj.msg ? esc(tj.msg) : cards ? (tjCfg.echt ? `Jede Person nimmt sich ${tjCfg.hand} Buchstabenkarten und legt sie offen hin.` : `Alle bekommen ${tjCfg.hand} Buchstaben.`) + ' Nach dem Countdown kommt das erste Thema.'
+      : tj.msg ? esc(tj.msg) : cards ? (tj.echt ? `Jede Person nimmt sich ${tjCfg.hand} Buchstabenkarten und legt sie offen hin.` : `Alle bekommen ${tjCfg.hand} Buchstaben.`) + ' Nach dem Countdown kommt das erste Thema.'
       : tj.mode === 'uhr' ? `Reihum hat jede Person ${tjCfg.secs || 60} Sekunden. ${tjCfg.uhrRounds > 1 ? tjCfg.uhrRounds + ' Durchgänge.' : ''}` : 'Nach dem Countdown kommt das erste Thema mit einem Anfangsbuchstaben.';
     st.innerHTML = `<div class="tjlbl">${TJ_MODES[tj.mode].name}${cards ? ' · Runde ' + tj.round : ''}</div>
       <div class="tjtxt${A}">${tj.over ? 'Gewonnen!' : tj.msg ? 'Runde vorbei!' : 'Bereit?'}</div>
       <p class="tjsub">${sub}</p>
-      <button class="big" id="tjGo">${tj.over ? 'Revanche' : !cards ? 'Start' : tj.round > 1 ? `Runde ${tj.round} starten` : tjCfg.echt ? 'Karten liegen bereit' : 'Karten austeilen'}</button>`;
+      <button class="big" id="tjGo">${tj.over ? 'Revanche' : !cards ? 'Start' : tj.round > 1 ? `Runde ${tj.round} starten` : tj.echt ? 'Karten liegen bereit' : 'Karten austeilen'}</button>`;
     $('#tjGo').onclick = () => {
       if (tj.over) { tj.over = false; tj.players.forEach(p => p.score = 0); tj.round = 0; tj.msg = ''; tjPrepare(); }
       tjGo();
@@ -1725,7 +1731,7 @@ function tjRender(animate) {
   } else if (tj.phase === 'action') {
     const a = tj.act, rule = a.type === 'rule';
     let body = `<p class="tjsub" style="margin:0 0 14px">${a.text}</p>`;
-    if (a.type === 'choose') {
+    if (a.type === 'choose' && !tj.echt) {
       body += `<div class="tjpick">${P.map((p, i) => `<button class="opt${tj.sel.includes(i) ? ' on' : ''}" data-pi="${i}"><b>${esc(p.name)}</b></button>`).join('')}</div>
         <button class="big" id="tjActGo">${tj.sel.length ? `${tj.sel.length === 1 ? esc(P[tj.sel[0]].name) : tj.sel.length + ' Personen'} ${tjPen(tj.sel.length > 1)}` : 'Niemand – weiter'}</button>`;
     } else body += `<button class="big" id="tjActGo">Nächstes Thema</button>`;
@@ -1742,14 +1748,17 @@ function tjRender(animate) {
   } else if (tj.phase === 'stop') {
     st.innerHTML = `${ruleBox}<div class="tjlbl">STOP</div>
       <div class="tjtxt" style="min-height:0;margin:6px 0 4px">Die Gruppe entscheidet</div>
-      <p class="tjsub">Wort ungültig oder Regel gebrochen? ${cards ? 'Karte zurücklegen (Rückgängig) und eine Strafkarte ziehen.' : 'Punkt zurücknehmen oder einen abziehen.'}</p>
-      <div class="tjpick">${P.map((p, i) => `<button class="opt" data-pen="${i}"><b>${esc(p.name)}</b><span>${cards ? '+ Strafkarte' : '− 1 Punkt'}</span></button>`).join('')}</div>
+      <p class="tjsub">Wort ungültig oder Regel gebrochen? ${tj.echt ? 'Karte zurücknehmen und eine Strafkarte ziehen.' : cards ? 'Karte zurücklegen (Rückgängig) und eine Strafkarte ziehen.' : 'Punkt zurücknehmen oder einen abziehen.'}</p>
+      ${tj.echt ? '' : `<div class="tjpick">${P.map((p, i) => `<button class="opt" data-pen="${i}"><b>${esc(p.name)}</b><span>${cards ? '+ Strafkarte' : '− 1 Punkt'}</span></button>`).join('')}</div>`}
+      ${cards ? `<div class="tjwinq">${tj.mode === 'schluss' ? 'Wer hat keine Karten mehr?' : 'Wer hat gewonnen? (alle Karten los)'}</div>
+      <div class="tjpick">${P.map((p, i) => p.place ? '' : `<button class="opt win" data-win="${i}"><b>${esc(p.name)}</b><span>${tj.mode === 'schluss' ? 'ist fertig' : 'gewinnt die Runde'}</span></button>`).join('')}</div>` : ''}
       <div class="tjctl">
         <button class="act main" id="tjGoOn">${TJ_ICO.play}Weiter</button>
         <button class="act" id="tjSkip">${TJ_ICO.skip}Neues Thema</button>
         ${undoBtn}
       </div>`;
     $$('#tjStage [data-pen]').forEach(b => b.onclick = () => { tjPenalty(+b.dataset.pen); b.classList.add('on'); setTimeout(() => tjRender(), 250); });
+    $$('#tjStage [data-win]').forEach(b => b.onclick = () => tjRoundEnd(+b.dataset.win));
     $('#tjGoOn').onclick = tjResume;
     $('#tjSkip').onclick = () => {
       tj.lastWasAction = false;
@@ -1763,9 +1772,9 @@ function tjRender(animate) {
     const lbl = `Thema ${tj.n}${MODL[tj.mod] || ''}`;
     const txt = tj.topic2 ? `<div>${esc(tj.topic)}<span class="or">oder</span>${esc(tj.topic2)}</div>` : `<div>${esc(tj.topic)}</div>`;
     const letter = tj.letter ? `<div class="tjletter${A}"><small>Anfangsbuchstabe</small>${tj.letter}</div>` : '';
-    const flip = tjCfg.tisch ? `<div class="tjflip">${txt}${tj.letter ? `<span class="fl">${tj.letter}</span>` : ''}</div>` : '';
+    const flip = tjCfg.tisch ? `<div class="tjflip"><div>${txt}${tj.letter ? `<div class="tjletter"><small>Anfangsbuchstabe</small>${tj.letter}</div>` : ''}</div></div>` : '';
     const mid = tj.mode === 'uhr' ? `<button class="act" id="tjSkip">${TJ_ICO.skip}Passen</button>`
-      : tj.mode === 'reihum' ? `<button class="act" id="tjSkip">${TJ_ICO.skip}${tj.turnPlayed ? 'Weiter' : 'Passen'}</button>`
+      : tj.mode === 'reihum' ? `<button class="act" id="tjSkip">${TJ_ICO.skip}${tj.turnPlayed || tj.echt ? 'Weiter' : 'Passen'}</button>`
       : tj.mode === 'blitz' ? `<button class="act" id="tjSkip">${TJ_ICO.skip}Keiner – weiter</button>`
       : `<button class="act" id="tjSkip">${TJ_ICO.skip}${tj.total ? 'Neues Thema' : 'Weiter'}</button>`;
     st.innerHTML = `${flip}${ruleBox}${who}<div class="tjlbl">${lbl}</div>
@@ -1812,14 +1821,8 @@ function tjRender(animate) {
     el.querySelector('b').textContent = p.name;
     const chips = el.querySelector('.chips');
     if (p.place) { chips.outerHTML = `<div class="tjdone">Fertig · Platz ${p.place}</div>`; target.appendChild(el); return; }
-    if (tjCfg.echt && p.hand.length) {
-      const b = document.createElement('button');
-      b.className = 'tjdrop'; b.disabled = !can;
-      b.textContent = `Karte abgelegt · noch ${p.hand.length}`;
-      b.onclick = () => tjPlay(pi, p.hand[p.hand.length - 1].id, null);
-      chips.replaceWith(b); target.appendChild(el); return;
-    }
-    if (!p.hand.length) chips.innerHTML = `<span class="none">${tj.phase === 'ready' ? (tjCfg.echt ? 'Karten bereitlegen' : 'Karten kommen gleich') : '–'}</span>`;
+    if (tj.echt) { chips.style.display = 'none'; el.classList.add('mini'); target.appendChild(el); return; }
+    if (!p.hand.length) chips.innerHTML = `<span class="none">${tj.phase === 'ready' ? 'Karten kommen gleich' : '–'}</span>`;
     p.hand.forEach(c => {
       const b = document.createElement('button');
       b.className = 'chip' + (c.l === '★' ? ' j' : '') + (tj.fresh.has(c.id) ? ' new' : '');
@@ -1833,7 +1836,7 @@ function tjRender(animate) {
   tj.fresh.clear();
   $('#tjHint').textContent = tj.mode === 'uhr' ? 'Die prüfende Person tippt Richtig oder Passen.' : !cards ? 'Wer zuerst richtig antwortet: Namen antippen = +1 Punkt'
     : tj.mode === 'reihum' ? 'Wer dran ist, legt höchstens eine Karte. Dann Weiter.'
-    : tjCfg.echt ? 'Echte Karte abgelegt? Beim eigenen Namen tippen.' : 'Wort gerufen? Buchstaben antippen = Karte ablegen, +1 Punkt';
+    : tj.echt ? (tj.mode === 'schluss' ? 'Jemand hat keine Karten mehr? STOP drücken und eintragen.' : 'Jemand hat alle Karten los? STOP drücken und antippen, wer gewonnen hat.') : 'Wort gerufen? Buchstaben antippen = Karte ablegen, +1 Punkt';
 }
 
 /* ---------- Konfetti (für alle Siege) ---------- */
