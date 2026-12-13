@@ -228,6 +228,40 @@ input{-webkit-user-select:text;user-select:text}
 .tjgrid .tjp{margin:0;padding:14px 12px;min-height:76px}
 .tjgrid .tjp:active{transform:scale(.97)}
 
+
+/* Einsilber */
+.esscore{display:grid;gap:8px;margin-bottom:12px}
+.esscore div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.esscore div.on{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 28%,transparent)}
+.esscore b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.esscore span{color:var(--acc);font-weight:700;font-family:'Outfit','DM Sans',sans-serif}
+.esstage{min-height:clamp(320px,56vh,480px);display:flex;flex-direction:column;justify-content:center}
+.esword{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:16px 14px;margin-bottom:10px;transition:transform .12s,background .2s}
+.esword:active{transform:scale(.98)}
+.esword .pt{font-style:normal;flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:'Outfit','DM Sans',sans-serif;font-weight:700;font-size:18px;background:var(--acc);color:#12121f}
+.esword.h .pt{background:var(--ye)}
+.esword .w{flex:1;min-width:0;font-family:'Outfit','DM Sans',sans-serif;font-weight:600;font-size:clamp(22px,6.6vw,30px);line-height:1.15}
+.esword small{display:block;font-family:'DM Sans',sans-serif;font-weight:500;font-size:12px;color:var(--mut);margin-bottom:2px}
+.esword.done{background:color-mix(in srgb,var(--acc) 18%,var(--card2));border-color:var(--acc)}
+.esword.h.done{background:color-mix(in srgb,var(--ye) 18%,var(--card2));border-color:var(--ye)}
+.esword.done .w{text-decoration:line-through;text-decoration-thickness:2px;opacity:.7}
+.esword.in{animation:tjin .35s cubic-bezier(.2,.9,.3,1.2)}
+.esctl{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;margin-top:6px}
+.esctl .act{min-height:74px;font-size:15px;font-weight:600;border-radius:18px;background:var(--card2)}
+.esctl .act svg{width:26px;height:26px}
+.esctl .keule{color:#ffd6d6;background:color-mix(in srgb,var(--neg) 26%,var(--card2));border-color:color-mix(in srgb,var(--neg) 50%,transparent);font-size:17px}
+.esctl .act:disabled{opacity:.35}
+.esstage.hit{animation:eshit .45s}
+@keyframes eshit{0%,100%{transform:none}15%{transform:translateX(-10px) rotate(-2deg);background:color-mix(in srgb,var(--neg) 35%,var(--card))}35%{transform:translateX(9px) rotate(1.5deg)}55%{transform:translateX(-6px)}75%{transform:translateX(3px)}}
+.espts{font-family:'Outfit','DM Sans',sans-serif;color:var(--mut);font-size:14px;margin-top:10px}
+.eslog{text-align:left;margin:6px 0 14px;max-height:34vh;overflow:auto}
+.eslog div{display:flex;justify-content:space-between;gap:10px;padding:7px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.eslog div:last-child{border-bottom:0}
+.eslog i{font-style:normal;font-weight:700;white-space:nowrap}
+.eslog .plus{color:var(--acc)}
+.eslog .minus{color:var(--neg)}
+.eslog .zero{color:var(--mut)}
+
 /* Themenjagd: Spielbildschirm */
 #tjGame{position:relative;isolation:isolate}
 #tjGame::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.045;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='white' font-family='sans-serif' font-weight='700' font-size='30'%3E%3Ctext x='18' y='40' transform='rotate%28-12 18 40%29'%3EA%3C/text%3E%3Ctext x='120' y='30' transform='rotate%289 120 30%29'%3EK%3C/text%3E%3Ctext x='190' y='90' transform='rotate%28-6 190 90%29'%3ES%3C/text%3E%3Ctext x='60' y='120' transform='rotate%2814 60 120%29'%3EM%3C/text%3E%3Ctext x='150' y='170' transform='rotate%28-15 150 170%29'%3ET%3C/text%3E%3Ctext x='30' y='200' transform='rotate%288 30 200%29'%3E%3F%3C/text%3E%3Ctext x='100' y='215' transform='rotate%28-4 100 215%29'%3EE%3C/text%3E%3Ctext x='200' y='200' transform='rotate%2812 200 200%29'%3EB%3C/text%3E%3Ctext x='80' y='70' transform='rotate%285 80 70%29'%3ER%3C/text%3E%3Ctext x='165' y='55' transform='rotate%280 165 55%29'%3E%E2%98%85%3C/text%3E%3Ctext x='10' y='120' transform='rotate%28-8 10 120%29'%3EL%3C/text%3E%3Ctext x='130' y='110' transform='rotate%28-10 130 110%29'%3EW%3C/text%3E%3C/g%3E%3C/svg%3E") 0 0/220px 220px}
@@ -303,6 +337,11 @@ input{-webkit-user-select:text;user-select:text}
       <div class="ic">🃏</div>
       <h3>Themenjagd</h3>
       <p>Thema hören & Karten loswerden</p>
+    </button>
+    <button class="tile" data-open="esSetup">
+      <div class="ic">🦴</div>
+      <h3>Einsilber</h3>
+      <p>Erklären mit nur einer Silbe</p>
     </button>
   </div>
 </section>
@@ -509,6 +548,71 @@ input{-webkit-user-select:text;user-select:text}
   <p class="small" id="tjHint"></p>
 </section>
 
+<!-- ============ EINSILBER: SETUP ============ -->
+<section class="screen" id="esSetup">
+  <div class="top">
+    <button class="back" data-open="hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>TischGames</button>
+    <h1>Einsilber</h1>
+    <button class="iconbtn" data-esrules aria-label="Regeln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg></button>
+  </div>
+  <button class="resume" id="esResume">Zurück zum laufenden Spiel</button>
+  <div class="sec">
+    <h2>Teams</h2>
+    <div class="players" id="esTList"></div>
+    <button class="add" id="esTAdd">+ Team hinzufügen</button>
+  </div>
+  <div class="sec">
+    <div class="row">
+      <div>Zeit pro Runde<small>Sekunden für den Dichter</small></div>
+      <div class="step"><button id="esSMinus">−</button><output id="esSVal">90</output><button id="esSPlus">+</button></div>
+    </div>
+    <div class="row">
+      <div>Runden pro Team<small>So oft ist jedes Team dran</small></div>
+      <div class="step"><button id="esRMinus">−</button><output id="esRVal">3</output><button id="esRPlus">+</button></div>
+    </div>
+    <div class="row"><div>Überspringen kostet 1 Punkt<small>Gilt nur, wenn noch nichts erraten wurde</small></div><button class="sw" id="esSwSkip" aria-label="Überspringen kostet"></button></div>
+    <div class="row"><div>Töne</div><button class="sw" id="esSwSound" aria-label="Töne"></button></div>
+    <div class="row"><div>Vibration</div><button class="sw" id="esSwVibe" aria-label="Vibration"></button></div>
+  </div>
+  <p class="setinfo" id="esInfo" style="text-align:center;margin:0 0 10px"></p>
+  <button class="big" id="esStart">Los geht's</button>
+</section>
+
+<!-- ============ EINSILBER: SPIEL ============ -->
+<section class="screen" id="esGame">
+  <div class="top">
+    <button class="back" data-open="esSetup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Einstellungen</button>
+    <h1>Einsilber</h1>
+    <button class="iconbtn" data-esrules aria-label="Regeln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg></button>
+  </div>
+  <div class="esscore" id="esScore"></div>
+  <div class="stage esstage" id="esStage"></div>
+  <p class="small" id="esHint"></p>
+</section>
+
+<div class="ov" id="esRulesOv">
+  <div class="sheet">
+    <h2>So geht Einsilber</h2>
+    <p>Zwei oder mehr Teams. Wer dran ist, ist der <b>Dichter</b>: Er nimmt das Handy und erklärt seinem Team Begriffe. Dabei sind <b>nur Wörter mit einer Silbe</b> erlaubt.</p>
+    <p style="margin-top:8px">Aus „Zahnbürste“ wird zum Beispiel: „Mund. Zahn. Früh und spät. Schrubb.“</p>
+    <h3>Ablauf</h3>
+    <ul>
+      <li>Jede Karte hat einen leichten Begriff (<b>1 Punkt</b>) und einen schweren (<b>3 Punkte</b>). Du darfst beide erklären, in beliebiger Reihenfolge.</li>
+      <li>Erraten? Auf den Begriff tippen. Sind beide geschafft, kommt die nächste Karte.</li>
+      <li>Weiter: nächste Karte. Wenn noch nichts erraten wurde, kostet das 1 Punkt (abschaltbar).</li>
+      <li>Das Wort selbst und Teile davon sind tabu. Keine Gesten, keine Geräusche, nichts zeigen.</li>
+    </ul>
+    <h3>Keule!</h3>
+    <ul>
+      <li>Das andere Team schaut mit und passt auf. Rutscht dem Dichter ein Wort mit zwei oder mehr Silben raus, ruft es „Keule!“ und tippt den Knopf: <b>−1 Punkt</b>, nächste Karte.</li>
+      <li>Wer eine Schaumstoff-Keule oder ein Kissen hat, darf damit vorsichtig hauen.</li>
+    </ul>
+    <h3>Ende</h3>
+    <p>Jedes Team ist gleich oft dran. Am Ende gewinnt das Team mit den meisten Punkten. Bei mehr Leuten einfach mehr Teams bilden, dann bleibt es flott.</p>
+    <button class="big" id="esRulesClose">Verstanden</button>
+  </div>
+</div>
+
 <!-- Countdown -->
 <div class="ring" id="ring">
   <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="rgba(18,18,31,.92)" stroke="rgba(255,255,255,.1)" stroke-width="6"/><circle id="ringArc" cx="50" cy="50" r="44" fill="none" stroke="var(--acc)" stroke-width="6" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0" transform="rotate(-90 50 50)"/></svg>
@@ -662,6 +766,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-rules]')) $('#rulesOv').classList.add('on');
   if (e.target.closest('[data-mxrules]')) $('#mxRulesOv').classList.add('on');
   if (e.target.closest('[data-tjrules]')) $('#tjRulesOv').classList.add('on');
+  if (e.target.closest('[data-esrules]')) $('#esRulesOv').classList.add('on');
 });
 $('#mxRulesClose').onclick = () => $('#mxRulesOv').classList.remove('on');
 $('#mxRulesOv').onclick = e => { if (e.target.id === 'mxRulesOv') e.currentTarget.classList.remove('on'); };
@@ -1518,7 +1623,7 @@ async function tjWake(on) {
     if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
   } catch (e) {}
 }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && $('#tjGame').classList.contains('on')) tjWake(true); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && ($('#tjGame').classList.contains('on') || ($('#esGame').classList.contains('on') && es.phase === 'run'))) tjWake(true); });
 
 function tjDeck() {
   const d = [];
@@ -1967,6 +2072,265 @@ function tjRender(animate) {
     : tj.echt ? (tj.mode === 'schluss' ? 'Jemand hat keine Karten mehr? STOP drücken und eintragen.' : 'Jemand hat alle Karten los? STOP drücken und antippen, wer gewonnen hat.') : 'Wort gerufen? Buchstaben antippen = Karte ablegen, +1 Punkt';
 }
 
+/* ===================== Einsilber ===================== */
+// Eigene Begriffe: leicht (1 Punkt) | schwer (3 Punkte)
+const ES_CARDS = `Banane|Affenhaus;Zahnbürste|Zahnfee;Fahrrad|Tandem;Regenschirm|Regenbogen;Bratwurst|Grillabend;Schneemann|Schneeballschlacht;
+Feuerwehr|Feuerwerk;Waschmaschine|Wäscheleine;Geburtstag|Überraschungsparty;Kaffee|Kaffeekränzchen;Fernseher|Fernbedienung;Pizza|Lieferdienst;
+Elefant|Zirkusdirektor;Kartoffel|Pommesbude;Badewanne|Quietscheente;Weihnachtsbaum|Adventskalender;Fußball|Elfmeterschießen;Schokolade|Osterhase;
+Zahnarzt|Wurzelbehandlung;Krankenhaus|Notaufnahme;Flugzeug|Handgepäck;Urlaub|Sonnenbrand;Kino|Popcorn;Gitarre|Lagerfeuer;Hochzeit|Brautstrauß;
+Polizei|Blaulicht;Pirat|Schatzkarte;Drache|Ritterburg;Computer|Passwort;Handy|Akku leer;Wecker|Montagmorgen;Kopfkissen|Mittagsschlaf;
+Erdbeere|Marmeladenglas;Spinne|Spinnennetz;Biene|Honigglas;Zebra|Zebrastreifen;Pinguin|Südpol;Bäcker|Brezel;Friseur|Dauerwelle;
+Supermarkt|Einkaufswagen;Tankstelle|Benzinpreis;Autobahn|Stau;Ampel|Rote Welle;Treppe|Fahrstuhl;Schlüssel|Schlüsseldienst;Brille|Kontaktlinse;
+Armbanduhr|Zeitumstellung;Kalender|Schaltjahr;Gespenst|Geisterbahn;Karussell|Achterbahn;Luftballon|Heißluftballon;Rakete|Mondlandung;
+Planet|Sternschnuppe;Vulkan|Lava;Wüste|Fata Morgana;Insel|Flaschenpost;Leuchtturm|Nebelhorn;Schiff|Kreuzfahrt;U-Boot|Taucherbrille;
+Hai|Rettungsschwimmer;Krokodil|Handtasche;Giraffe|Hochhaus;Kuh|Melkmaschine;Bauernhof|Traktor;Hühnerei|Eierlauf;Kuchen|Kerzen auspusten;
+Eis|Hirnfrost;Sommer|Freibad;Winter|Glatteis;Herbst|Laubbläser;Frühling|Frühjahrsputz;Gewitter|Blitzableiter;Sonne|Sonnencreme;Mond|Werwolf;
+Zauberer|Zaubertrick;Prinzessin|Froschkönig;König|Thronfolger;Ritter|Rüstung;Detektiv|Fingerabdruck;Lehrer|Hausaufgaben;Schule|Zeugnis;
+Kindergarten|Bastelkleber;Oma|Strickjacke;Baby|Windelwechsel;Zwillinge|Doppelgänger;Nachbar|Gartenzaun;Hausschuh|Jogginghose;Sofa|Fernsehabend;
+Toaster|Frühstücksbuffet;Mikrowelle|Fertiggericht;Staubsauger|Wollmaus;Bügeleisen|Faltenrock;Spülmaschine|Tupperdose;Mülleimer|Mülltrennung;
+Briefkasten|Postbote;Paket|Online-Shopping;Geldbeutel|Kassenbon;Bank|Bankräuber;Sparschwein|Taschengeld;Fotoapparat|Selfie;Musik|Ohrwurm;
+Klavier|Notenblatt;Trommel|Schlagzeug;Konzert|Zugabe;Theater|Lampenfieber;Zirkus|Clownsnase;Fasching|Konfetti;Ostern|Eiersuche;
+Silvester|Bleigießen;Nikolaus|Stiefel putzen;Weihnachtsmann|Wunschzettel;Tannenbaum|Lametta;Zahnpasta|Mundwasser;Seife|Seifenblase;
+Handtuch|Liegestuhl;Sonnenbrille|Strandkorb;Sandburg|Ebbe und Flut;Zelt|Campingplatz;Wandern|Gipfelkreuz;Skifahren|Après-Ski;Schlitten|Rodelbahn;
+Kran|Baustelle;Bagger|Sandkasten;Hammer|Werkzeugkasten;Nagel|Nagellack;Pflaster|Erste Hilfe;Arzt|Wartezimmer;Schnupfen|Taschentuch;
+Fieber|Wärmflasche;Joggen|Muskelkater;Fitnessstudio|Liegestütz;Tennis|Matchball;Schwimmbad|Arschbombe;Hüpfburg|Trampolin;Puzzle|Brettspiel;
+Würfel|Pasch;Spielkarte|Pokerface;Handschuh|Schneeflocke;Kompass|Schatzsuche;Hamster|Laufrad;Katze|Katzenklo;Hund|Gassi gehen;Pferd|Hufeisen;
+Schnecke|Schneckentempo;Igel|Winterschlaf;Eule|Nachtschicht;Papagei|Nachplappern;Frosch|Kaulquappe;Schmetterling|Raupe;Regenwurm|Angelhaken;
+Wolke|Wolkenkratzer;Tomate|Ketchup;Zitrone|Limonade;Gurke|Essiggurke;Zwiebel|Tränen;Nudel|Spaghetti Bolognese;Brot|Butterbrot;Käse|Käsefondue;
+Wurst|Wurstsalat;Suppe|Suppenkasper;Pfannkuchen|Ahornsirup;Burger|Fast Food;Milch|Milchbart;Saft|Strohhalm;Wasser|Sprudel;Tee|Teebeutel;
+Wein|Weinprobe;Bier|Oktoberfest;Kühlakku|Picknickkorb;Messer|Taschenmesser;Gabel|Löffelstiel;Teller|Tellerwäscher;Tasse|Untertasse;
+Kerze|Stromausfall;Lampe|Glühbirne;Fenster|Fensterputzer;Tür|Klingel;Garten|Gartenzwerg;Blume|Blumenstrauß;Baum|Baumhaus;Wald|Försterei;
+Berg|Bergsteiger;Fluss|Wasserfall;Meer|Seekrank;Strand|Muschel;Stadt|Großstadt;Dorf|Kirchturm;Bus|Haltestelle;Zug|Verspätung;Taxi|Trinkgeld;
+Motorrad|Helmpflicht;Roller|Tretroller;Rollschuh|Eislaufbahn;Ball|Völkerball;Rutsche|Spielplatz;Schaukel|Hängematte;Drachen|Windstärke;
+Kamera|Blitzlicht;Zeitung|Kreuzworträtsel;Buch|Bücherwurm;Brief|Liebesbrief;Märchen|Rotkäppchen;Riese|Zwerg;Hexe|Besenstiel;Vampir|Knoblauch;
+Roboter|Staubsaugerroboter;Astronaut|Schwerelosigkeit;Alien|Ufo;Dinosaurier|Ausgestorben;Mammut|Eiszeit;Höhle|Taschenlampe;Feuer|Streichholz`
+  .split(';').map(x => x.trim()).filter(Boolean).map(x => { const [e, h] = x.split('|'); return { e, h }; });
+
+const ES_TIMES = [30, 45, 60, 75, 90, 120, 150];
+const ES_DEF = { teams: ['Team Sonne', 'Team Mond'], secs: 90, rounds: 3, skipPen: true, sound: true, vibe: true };
+const ESKEY = 'tischgames_einsilber';
+let esCfg = Object.assign({ used: [] }, JSON.parse(JSON.stringify(ES_DEF)));
+try { Object.assign(esCfg, JSON.parse(localStorage.getItem(ESKEY) || '{}')); } catch (e) {}
+if (!ES_TIMES.includes(esCfg.secs)) esCfg.secs = 90;
+if (!Array.isArray(esCfg.teams) || esCfg.teams.length < 2) esCfg.teams = [...ES_DEF.teams];
+if (!Array.isArray(esCfg.used)) esCfg.used = [];
+const esSave = () => { try { localStorage.setItem(ESKEY, JSON.stringify(esCfg)); } catch (e) {} };
+const esTone = (...a) => { if (esCfg.sound) tone(...a); };
+const esBuzz = ms => { if (esCfg.vibe) buzz(ms); };
+
+let es = { teams: [], turn: 0, round: 1, phase: 'ready', card: null, got: { e: false, h: false }, log: [], pts: 0,
+  end: 0, rem: 0, total: 0, iv: null, started: false, over: false, undo: null, countN: 3, deck: [] };
+const esActive = () => es.started && !es.over;
+
+/* ---------- Setup ---------- */
+function esRenderSetup() {
+  const list = $('#esTList'); list.innerHTML = '';
+  esCfg.teams.forEach((n, i) => {
+    const r = document.createElement('div'); r.className = 'prow';
+    r.innerHTML = `<input maxlength="16" placeholder="Team ${i + 1}"><button class="x" aria-label="Entfernen">×</button>`;
+    const inp = r.querySelector('input'); inp.value = n;
+    inp.oninput = () => { esCfg.teams[i] = inp.value; esSave(); esCheck(); };
+    const x = r.querySelector('.x');
+    x.style.visibility = esCfg.teams.length > 2 ? 'visible' : 'hidden';
+    x.onclick = () => { esCfg.teams.splice(i, 1); esSave(); esRenderSetup(); };
+    list.appendChild(r);
+  });
+  $('#esTAdd').style.display = esCfg.teams.length >= 4 ? 'none' : 'block';
+  $('#esSVal').textContent = esCfg.secs;
+  $('#esRVal').textContent = esCfg.rounds;
+  $('#esSwSkip').classList.toggle('on', esCfg.skipPen);
+  $('#esSwSound').classList.toggle('on', esCfg.sound);
+  $('#esSwVibe').classList.toggle('on', esCfg.vibe);
+  const n = Math.max(2, esCfg.teams.filter(t => t.trim()).length);
+  $('#esInfo').textContent = `Dauer etwa ${Math.round(n * esCfg.rounds * (esCfg.secs + 30) / 60)} Minuten · ${ES_CARDS.length} Karten`;
+  $('#esResume').style.display = esActive() ? '' : 'none';
+  $('#esStart').textContent = esActive() ? 'Neues Spiel starten' : "Los geht's";
+  esCheck();
+}
+function esCheck() { $('#esStart').disabled = esCfg.teams.filter(n => n.trim()).length < 2; }
+$('#esTAdd').onclick = () => { if (esCfg.teams.length < 4) { esCfg.teams.push(''); esSave(); esRenderSetup(); $$('#esTList input').pop().focus(); } };
+$('#esSMinus').onclick = () => { esCfg.secs = ES_TIMES[Math.max(0, ES_TIMES.indexOf(esCfg.secs) - 1)]; esSave(); esRenderSetup(); };
+$('#esSPlus').onclick = () => { esCfg.secs = ES_TIMES[Math.min(ES_TIMES.length - 1, ES_TIMES.indexOf(esCfg.secs) + 1)]; esSave(); esRenderSetup(); };
+$('#esRMinus').onclick = () => { esCfg.rounds = Math.max(1, esCfg.rounds - 1); esSave(); esRenderSetup(); };
+$('#esRPlus').onclick = () => { esCfg.rounds = Math.min(8, esCfg.rounds + 1); esSave(); esRenderSetup(); };
+$('#esSwSkip').onclick = () => { esCfg.skipPen = !esCfg.skipPen; esSave(); esRenderSetup(); };
+$('#esSwSound').onclick = () => { esCfg.sound = !esCfg.sound; esSave(); esRenderSetup(); };
+$('#esSwVibe').onclick = () => { esCfg.vibe = !esCfg.vibe; esSave(); esRenderSetup(); if (esCfg.vibe) buzz(30); };
+$('#esResume').onclick = () => show('esGame');
+$('#esRulesClose').onclick = () => $('#esRulesOv').classList.remove('on');
+$('#esRulesOv').onclick = e => { if (e.target.id === 'esRulesOv') e.currentTarget.classList.remove('on'); };
+$('#esStart').onclick = () => {
+  ac();
+  esStopClock();
+  es.teams = esCfg.teams.map(t => t.trim()).filter(Boolean).map(name => ({ name, score: 0 }));
+  Object.assign(es, { turn: 0, round: 1, phase: 'ready', card: null, log: [], pts: 0, started: true, over: false, undo: null });
+  show('esGame');
+};
+
+/* ---------- Karten ---------- */
+function esDraw() {
+  if (!es.deck.length) {
+    let free = ES_CARDS.map((_, i) => i).filter(i => !esCfg.used.includes(i));
+    if (free.length < 5) { esCfg.used = []; free = ES_CARDS.map((_, i) => i); }
+    es.deck = shuffle(free);
+  }
+  const i = es.deck.pop();
+  esCfg.used.push(i); esSave();
+  es.card = ES_CARDS[i]; es.got = { e: false, h: false };
+}
+
+/* ---------- Ablauf ---------- */
+function esStopClock() { if (es.iv) { clearInterval(es.iv); es.iv = null; } }
+function esGo() {
+  ac(); es.phase = 'count'; let c = 3;
+  const step = () => {
+    if (!$('#esGame').classList.contains('on') || es.phase !== 'count') return;
+    if (c > 0) { es.countN = c; esRender(true); esTone(700, .07, .14); esBuzz(20); c--; setTimeout(step, 700); }
+    else { esTone(523, .12, .14); esTone(784, .4, .14, 'triangle', .1); esBuzz(80); esRun(esCfg.secs * 1000, true); }
+  };
+  step();
+}
+function esRun(ms, fresh) {
+  es.phase = 'run'; es.total = esCfg.secs * 1000; es.end = Date.now() + ms;
+  if (fresh) { es.log = []; es.pts = 0; es.undo = null; esDraw(); }
+  tjWake(true);
+  esRender(fresh);
+  let lastSec = -1;
+  esStopClock();
+  es.iv = setInterval(() => {
+    const left = Math.max(0, es.end - Date.now());
+    esRing(left);
+    const sec = Math.ceil(left / 1000);
+    if (sec !== lastSec) { lastSec = sec; if (sec <= 5 && sec > 0) esTone(sec === 1 ? 900 : 700, .06, .12); }
+    if (left <= 0) esTimeUp();
+  }, 100);
+}
+function esRing(left) {
+  const r = $('#esRing'); if (!r) return;
+  r.querySelector('.fg').style.strokeDashoffset = (TJ_RC * (1 - left / es.total)).toFixed(1);
+  r.querySelector('b').textContent = Math.ceil(left / 1000);
+  r.classList.toggle('low', left < 10000);
+}
+function esSnap() { es.undo = { card: es.card, got: { ...es.got }, pts: es.pts, score: es.teams[es.turn].score, log: es.log.length, deck: [...es.deck] }; }
+function esAdd(d) { es.teams[es.turn].score += d; es.pts += d; }
+function esGot(k) {
+  if (es.phase !== 'run' || es.got[k]) return;
+  esSnap();
+  es.got[k] = true; esAdd(k === 'e' ? 1 : 3);
+  esTone(880, .08, .14); esTone(k === 'e' ? 1175 : 1568, .14, .12, 'sine', .07); esBuzz(25);
+  if (es.got.e && es.got.h) { esLog('beide'); esDraw(); esRender(true); } else esRender();
+}
+function esLog(kind) { es.log.push({ card: es.card, got: { ...es.got }, kind }); }
+function esNext() {
+  if (es.phase !== 'run') return;
+  esSnap();
+  const none = !es.got.e && !es.got.h;
+  if (none && esCfg.skipPen) esAdd(-1);
+  esLog(none ? 'skip' : 'weiter');
+  esTone(none ? 330 : 520, .1, .12, 'triangle');
+  esDraw(); esRender(true);
+}
+function esKeule() {
+  if (es.phase !== 'run') return;
+  esSnap();
+  esAdd(-1); esLog('keule');
+  esTone(110, .25, .3, 'square'); esTone(70, .35, .3, 'sine', .03); esBuzz([120, 40, 160]);
+  esDraw(); esRender(true);
+  const st = $('#esStage'); st.classList.remove('hit'); void st.offsetWidth; st.classList.add('hit');
+}
+function esUndo() {
+  const u = es.undo; if (!u || es.phase !== 'run') return;
+  es.card = u.card; es.got = u.got; es.pts = u.pts; es.teams[es.turn].score = u.score; es.log.length = u.log; es.deck = u.deck;
+  es.undo = null; esTone(440, .08, .1); esRender();
+}
+function esTimeUp() {
+  esStopClock();
+  if (es.got.e || es.got.h) esLog('zeit');
+  else es.log.push({ card: es.card, got: { e: false, h: false }, kind: 'offen' });
+  es.phase = 'sum'; es.undo = null; tjWake(false);
+  esTone(392, .3, .18, 'triangle'); esTone(262, .5, .18, 'triangle', .25); esBuzz([200, 80, 200]);
+  esRender(true);
+}
+function esAfterSum() {
+  es.turn++;
+  if (es.turn >= es.teams.length) { es.turn = 0; es.round++; }
+  if (es.round > esCfg.rounds) { esEnd(); return; }
+  es.phase = 'ready'; esRender(true);
+}
+function esEnd() {
+  es.over = true; es.phase = 'over'; es.round = esCfg.rounds; esRender();
+  const r = [...es.teams].sort((a, b) => b.score - a.score);
+  const tie = r.length > 1 && r[0].score === r[1].score;
+  setTimeout(() => showWin(tie ? 'Unentschieden!' : `${r[0].name} gewinnt!`, r.map(t => `${t.name} ${t.score}`).join(' · '), 'esSetup', false), 300);
+}
+function esHalt() {
+  if (es.phase === 'run') { es.rem = Math.max(0, es.end - Date.now()); esStopClock(); es.phase = 'pause'; }
+  else if (es.phase === 'count') es.phase = 'ready';
+}
+
+/* ---------- Anzeige ---------- */
+function esRender(animate) {
+  const st = $('#esStage'), A = animate ? ' in' : '', T = es.teams, cur = T[es.turn];
+  $('#esScore').style.gridTemplateColumns = `repeat(${Math.min(T.length, 4)},1fr)`;
+  $('#esScore').innerHTML = T.map((t, i) => `<div class="${i === es.turn && es.phase !== 'over' ? 'on' : ''}"><b>${esc(t.name)}</b><span>${t.score}</span></div>`).join('');
+  st.classList.remove('hit');
+  const roundLbl = `Runde ${es.round} von ${esCfg.rounds}`;
+  if (es.phase === 'ready' || es.phase === 'over') {
+    const over = es.phase === 'over';
+    st.innerHTML = `<div class="tjlbl">${over ? 'Spiel vorbei' : roundLbl}</div>
+      <div class="tjtxt${A}">${over ? 'Fertig!' : esc(cur.name) + ' ist dran'}</div>
+      <p class="tjsub">${over ? 'Neues Spiel mit denselben Teams?' : 'Wählt einen Dichter, der noch nicht dran war. Er nimmt das Handy, das andere Team schaut mit und passt auf jede Silbe auf.'}</p>
+      <button class="big" id="esGo">${over ? 'Revanche' : `Los – ${esCfg.secs} Sekunden`}</button>`;
+    $('#esGo').onclick = () => {
+      if (over) { es.teams.forEach(t => t.score = 0); Object.assign(es, { turn: 0, round: 1, over: false }); }
+      esGo();
+    };
+  } else if (es.phase === 'count') {
+    st.innerHTML = `<div class="tjlbl">${esc(cur.name)} · Dichter bereit?</div><div class="tjtxt tjcount${A}">${es.countN}</div>`;
+  } else if (es.phase === 'pause') {
+    st.innerHTML = `<div class="tjlbl">${esc(cur.name)} · Pause</div>
+      <div class="tjtxt${A}">Pausiert</div>
+      <p class="tjsub">Noch ${Math.ceil(es.rem / 1000)} Sekunden. Die Karte bleibt geheim, bis es weitergeht.</p>
+      <button class="big" id="esResumeRun">Weiter</button>`;
+    $('#esResumeRun').onclick = () => esRun(es.rem, false);
+  } else if (es.phase === 'sum') {
+    const line = l => {
+      const g = [l.got.e && l.card.e, l.got.h && l.card.h].filter(Boolean).join(' + ');
+      const v = (l.got.e ? 1 : 0) + (l.got.h ? 3 : 0) + (l.kind === 'keule' ? -1 : 0) + (l.kind === 'skip' && esCfg.skipPen ? -1 : 0);
+      const txt = l.kind === 'keule' ? `Keule · ${esc(l.card.e)}` : l.kind === 'skip' ? `Übersprungen · ${esc(l.card.e)}` : l.kind === 'offen' ? `Zeit um · ${esc(l.card.e)}` : esc(g);
+      return `<div><span>${txt}</span><i class="${v > 0 ? 'plus' : v < 0 ? 'minus' : 'zero'}">${v > 0 ? '+' + v : v}</i></div>`;
+    };
+    const last = es.turn === T.length - 1 && es.round >= esCfg.rounds;
+    const next = T[(es.turn + 1) % T.length];
+    st.innerHTML = `<div class="tjlbl">${esc(cur.name)} · ${roundLbl}</div>
+      <div class="tjtxt${A}" style="min-height:0;margin:6px 0 4px">Zeit um!</div>
+      <p class="tjsub" style="margin:0 0 6px">${es.pts >= 0 ? '+' : ''}${es.pts} Punkte in dieser Runde</p>
+      <div class="eslog">${es.log.length ? es.log.map(line).join('') : '<div><span>Keine Karte gespielt</span><i class="zero">0</i></div>'}</div>
+      <button class="big" id="esNextTeam">${last ? 'Zum Ergebnis' : `Weiter zu ${esc(next.name)}`}</button>`;
+    $('#esNextTeam').onclick = esAfterSum;
+  } else {
+    const c = es.card;
+    st.innerHTML = `<div class="tjhead"><span></span><div class="tjlbl">${esc(cur.name)} · ${roundLbl}</div><div class="tjring" id="esRing"><svg viewBox="0 0 56 56"><circle class="bg" cx="28" cy="28" r="24"/><circle class="fg" cx="28" cy="28" r="24" stroke-dasharray="${TJ_RC}"/></svg><b></b></div></div>
+      <div class="tjmain">
+        <button class="esword${es.got.e ? ' done' : ''}${A}" id="esE"><i class="pt">1</i><div class="w"><small>Leicht · antippen, wenn erraten</small>${esc(c.e)}</div></button>
+        <button class="esword h${es.got.h ? ' done' : ''}${A}" id="esH"><i class="pt">3</i><div class="w"><small>Schwer · antippen, wenn erraten</small>${esc(c.h)}</div></button>
+        <div class="espts">${es.pts >= 0 ? '+' : ''}${es.pts} in dieser Runde</div>
+      </div>
+      <div class="esctl">
+        <button class="act keule" id="esKeule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4.5c2.6-2.2 7.6 2.3 5.4 5L9 19a2.1 2.1 0 0 1-3-3z"/><path d="M15 7l.01 0M17 9.5l.01 0"/></svg>Keule!</button>
+        <button class="act" id="esNext">${TJ_ICO.skip}${!es.got.e && !es.got.h && esCfg.skipPen ? 'Weiter (−1)' : 'Weiter'}</button>
+        <button class="act" id="esUndo"${es.undo ? '' : ' disabled'}>${TJ_ICO.undo}Zurück</button>
+      </div>`;
+    $('#esE').onclick = () => esGot('e');
+    $('#esH').onclick = () => esGot('h');
+    $('#esKeule').onclick = esKeule;
+    $('#esNext').onclick = esNext;
+    $('#esUndo').onclick = esUndo;
+    esRing(Math.max(0, es.end - Date.now()));
+  }
+  $('#esHint').textContent = es.phase === 'run' ? 'Nur einsilbige Wörter! Zwei Silben gehört? Das andere Team ruft Keule.' : '';
+}
+
 /* ---------- Konfetti (für alle Siege) ---------- */
 function confetti() {
   const cv = document.createElement('canvas'), dpr = window.devicePixelRatio || 1;
@@ -1991,6 +2355,8 @@ const _show2 = show;
 show = id => {
   _show2(id);
   if (id === 'tjSetup') tjRenderSetup();
+  if (id === 'esSetup') esRenderSetup();
+  if (id === 'esGame') esRender(); else esHalt();
   if (id === 'tjGame') { tjRender(); if (tj.phase === 'stop' || tj.phase === 'run') tjWake(true); }
   else tjHalt();
 };
