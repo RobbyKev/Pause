@@ -338,6 +338,7 @@ console.log('Firebase Pause: verbunden ✓');
     <div class="start-card" onclick="openSubFrame('spiele.html')"><div class="start-card-icon">🎮</div><div class="start-card-label">Spiele</div><div class="start-card-sub">Tetris, 2048 & mehr</div></div>
     <div class="start-card" onclick="openSubFrame('entscheider.html')"><div class="start-card-icon">🎲</div><div class="start-card-label">Entscheider</div><div class="start-card-sub">Finger-Chooser & mehr</div></div>
     <div class="start-card" onclick="openSubFrame('tischgames.html')"><div class="start-card-icon">🎳</div><div class="start-card-label">TischGames</div><div class="start-card-sub">Gemeinsam am Tisch</div></div>
+    <div class="start-card" onclick="openSubFrame('https://robbykev.github.io/RobbyKev-schaffst-dus/')"><div class="start-card-icon">🏆</div><div class="start-card-label">Schaffst du's?</div><div class="start-card-sub">Challenges & Partyspiele</div></div>
     <div class="start-card" onclick="openSubFrame('skills.html')"><div class="start-card-icon">🧩</div><div class="start-card-label">Skills</div><div class="start-card-sub">DBT-Techniken</div></div>
     <div class="start-card" onclick="openSubFrame('karten.html')"><div class="start-card-icon">🃏</div><div class="start-card-label">Karten</div><div class="start-card-sub">Tarot · Lenormand · Kipper</div></div>
     <div class="start-card" onclick="goTab('horoskop')"><div class="start-card-icon">⭐</div><div class="start-card-label">Sterne</div><div class="start-card-sub">Tages-Horoskop</div></div>
@@ -793,6 +794,7 @@ console.log('Firebase Pause: verbunden ✓');
 <!-- Generic Sub-Frame Overlay -->
 <div id="subFrameWrap" style="display:none;position:fixed;inset:0;z-index:1000;background:var(--bg);flex-direction:column;">
   <iframe id="subFrame" src="" style="border:none;width:100%;height:100%;flex:1;" allow="accelerometer; gyroscope; autoplay" allowfullscreen></iframe>
+  <button id="subFrameClose" onclick="closeSubFrame()" aria-label="Zurück zu Pause" style="display:none;position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:1001;padding:.55rem .9rem;border-radius:999px;border:1px solid var(--border);background:rgba(28,28,46,.88);color:var(--text);font:500 .8rem 'DM Sans',sans-serif;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)">← Pause</button>
 </div>
 <div class="toast" id="toast"></div>
 <script>
@@ -1462,6 +1464,7 @@ function openSubFrame(url){
   const wrap=document.getElementById('subFrameWrap');
   const frame=document.getElementById('subFrame');
   wrap.style.display='flex';
+  document.getElementById('subFrameClose').style.display=/^https?:/.test(url)?'block':'none';
   frame.src=url;
 }
 function closeSubFrame(){
