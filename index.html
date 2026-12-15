@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pause">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
+
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{--bg:#12121f;--surface:#1c1c2e;--surface2:#242438;--border:rgba(255,255,255,0.07);--accent:#4ade80;--accent2:#2dd4bf;--text:#f1f0f5;--muted:#6b6b8a;--muted2:#9898b8;--danger:#f87171;--aRGB:74,222,128;}
 html,body{height:100%;overflow:hidden;}
@@ -321,38 +321,53 @@ async function getGeminiKeyFromFB(){
 
 console.log('Firebase Pause: verbunden ✓');
 </script>
+<link rel="stylesheet" href="pause-look.css">
 </head>
 <body>
 <!-- STARTSCREEN -->
 <div id="startScreen">
-  <div class="start-logo">Pause.</div>
-  <div class="start-sub">Dein persönlicher Ruhepol 🫶</div>
-  <div class="start-grid">
-    <div class="start-card" onclick="goTab('uebung')"><div class="start-card-icon">🧘</div><div class="start-card-label">Übungen</div><div class="start-card-sub">Grounding & Ablenkung</div></div>
-    <div class="start-card" onclick="goTab('timer')"><div class="start-card-icon">⏱️</div><div class="start-card-label">Timer</div><div class="start-card-sub">Fokus & Pausen</div></div>
-    <div class="start-card" onclick="goTab('atem')"><div class="start-card-icon">🌬️</div><div class="start-card-label">Atem</div><div class="start-card-sub">Atemführung & Ruhe</div></div>
-    <div class="start-card" onclick="openOv('worrytime')"><div class="start-card-icon">🧠</div><div class="start-card-label">Worry Time</div><div class="start-card-sub">5 Min alles rausschreiben</div></div>
-    <div class="start-card" onclick="goTab('audio')"><div class="start-card-icon">🎵</div><div class="start-card-label">Audio</div><div class="start-card-sub">Sounds & Musik</div></div>
-    <div class="start-card" onclick="openSubFrame('fidget.html')"><div class="start-card-icon">🫧</div><div class="start-card-label">Fidget</div><div class="start-card-sub">Sensory Board</div></div>
-    <div class="start-card" onclick="openSubFrame('visuell.html')"><div class="start-card-icon">🌈</div><div class="start-card-label">Visuell</div><div class="start-card-sub">Spirograph & mehr</div></div>
-    <div class="start-card" onclick="openSubFrame('spiele.html')"><div class="start-card-icon">🎮</div><div class="start-card-label">Spiele</div><div class="start-card-sub">Tetris, 2048 & mehr</div></div>
-    <div class="start-card" onclick="openSubFrame('entscheider.html')"><div class="start-card-icon">🎲</div><div class="start-card-label">Entscheider</div><div class="start-card-sub">Finger-Chooser & mehr</div></div>
-    <div class="start-card" onclick="openSubFrame('tischgames.html')"><div class="start-card-icon">🎳</div><div class="start-card-label">TischGames</div><div class="start-card-sub">Gemeinsam am Tisch</div></div>
-    <div class="start-card" onclick="openSubFrame('https://robbykev.github.io/RobbyKev-schaffst-dus/')"><div class="start-card-icon">🏆</div><div class="start-card-label">Schaffst du's?</div><div class="start-card-sub">Challenges & Partyspiele</div></div>
-    <div class="start-card" onclick="openSubFrame('https://robbykev.github.io/Zuzweit/')"><div class="start-card-icon">💞</div><div class="start-card-label">Zu zweit</div><div class="start-card-sub">Reden & Zeit füreinander</div></div>
-    <div class="start-card" onclick="openSubFrame('https://robbykev.github.io/pimaldaumen/')"><div class="start-card-icon">👍</div><div class="start-card-label">Pi mal Daumen</div><div class="start-card-sub">Schätzspiel für alle</div></div>
-    <div class="start-card" onclick="window.open('https://robbykev.github.io/HoerBox/','_blank')"><div class="start-card-icon">🧸</div><div class="start-card-label">TheoBox</div><div class="start-card-sub">Hörspiele & Musik</div></div>
-    <div class="start-card" onclick="window.open('https://robbykev.github.io/hit-rater/','_blank')"><div class="start-card-icon">🎵</div><div class="start-card-label">Snippet</div><div class="start-card-sub">Hören · Raten · Auflösen</div></div>
-    <div class="start-card" onclick="openSubFrame('skills.html')"><div class="start-card-icon">🧩</div><div class="start-card-label">Skills</div><div class="start-card-sub">DBT-Techniken</div></div>
-    <div class="start-card" onclick="openSubFrame('karten.html')"><div class="start-card-icon">🃏</div><div class="start-card-label">Karten</div><div class="start-card-sub">Tarot · Lenormand · Kipper</div></div>
-    <div class="start-card" onclick="goTab('horoskop')"><div class="start-card-icon">⭐</div><div class="start-card-label">Sterne</div><div class="start-card-sub">Tages-Horoskop</div></div>
-    <div class="start-card" onclick="goTab('inspo')"><div class="start-card-icon">📸</div><div class="start-card-label">Inspiration</div><div class="start-card-sub">Instagram & Natur</div></div>
-    <div class="start-card" onclick="goTab('messenger')"><div class="start-card-icon">💬</div><div class="start-card-label">Chat</div><div class="start-card-sub">Stille – deine Begleiterin</div></div>
-    <div class="start-card" onclick="goTab('einst')"><div class="start-card-icon">⚙️</div><div class="start-card-label">Einstellungen</div><div class="start-card-sub">Anpassen & verwalten</div></div>
+ <div class="ps-wrap">
+  <div class="ps-date" id="psDate"></div>
+  <div class="ps-top"><h1 class="ps-title">Pause</h1><button class="ps-round" onclick="goTab('einst')" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button></div>
+  <button class="ps-hero" onclick="goTab('atem')">
+    <span class="ps-orb"><i></i><i></i><i></i></span>
+    <span class="ps-hero-t"><b>Kurz durchatmen</b><small>Atemübung starten</small></span>
+    <span class="ps-play"><svg viewBox="0 0 16 18"><path d="M2 1.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.3 0-1.7l-12-7.5C2.9.2 2 .7 2 1.5z"/></svg></span>
+  </button>
+  <h2 class="ps-h">Zur Ruhe kommen</h2>
+  <div class="ps-group t-ruhe">
+    <button class="ps-app" onclick="goTab('atem')"><span class="ps-ic"><svg viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3"/><path d="M3 15h15a3 3 0 1 1-3 3"/><path d="M3 12h7"/></svg></span><b>Atem</b></button>
+    <button class="ps-app" onclick="goTab('uebung')"><span class="ps-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v6M7 21l5-8 5 8M5 11l7 2 7-2"/></svg></span><b>Übungen</b></button>
+    <button class="ps-app" onclick="goTab('timer')"><span class="ps-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><b>Timer</b></button>
+    <button class="ps-app" onclick="goTab('audio')"><span class="ps-ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><b>Audio</b></button>
+    <button class="ps-app" onclick="openOv('worrytime')"><span class="ps-ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><b>Worry Time</b></button>
+    <button class="ps-app" onclick="openSubFrame('skills.html')"><span class="ps-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><b>Skills</b></button>
+    <button class="ps-app" onclick="goTab('messenger')"><span class="ps-ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><b>Stille</b></button>
+    <button class="ps-app" onclick="goTab('horoskop')"><span class="ps-ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg></span><b>Sterne</b></button>
   </div>
-  <div class="start-all">
-    <button class="btn btn-g" onclick="hideStart()" style="font-size:0.78rem;padding:0.65rem;">Alle Tabs anzeigen →</button>
+  <h2 class="ps-h">Ablenken</h2>
+  <div class="ps-group t-ablenk">
+    <button class="ps-app" onclick="openSubFrame('fidget.html')"><span class="ps-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="10" r="5"/><circle cx="16.5" cy="15.5" r="3.5"/><circle cx="17" cy="6" r="2"/></svg></span><b>Fidget</b></button>
+    <button class="ps-app" onclick="openSubFrame('visuell.html')"><span class="ps-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18M7 5.5a9 9 0 0 0 10 13M17 5.5a9 9 0 0 0-10 13"/></svg></span><b>Visuell</b></button>
+    <button class="ps-app" onclick="openSubFrame('spiele.html')"><span class="ps-ic"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="15.5" cy="11" r=".6" fill="currentColor"/><circle cx="18" cy="13" r=".6" fill="currentColor"/></svg></span><b>Spiele</b></button>
+    <button class="ps-app" onclick="openSubFrame('karten.html')"><span class="ps-ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="11" height="16" rx="2"/><path d="M9 21l9.5-2.5a2 2 0 0 0 1.4-2.4L17 6"/></svg></span><b>Karten</b></button>
+    <button class="ps-app" onclick="goTab('inspo')"><span class="ps-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></span><b>Inspiration</b></button>
   </div>
+  <h2 class="ps-h">Zusammen</h2>
+  <div class="ps-group t-zus">
+    <button class="ps-app" onclick="openSubFrame('tischgames.html')"><span class="ps-ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c.8-3.5 3-5 6-5s5.2 1.5 6 5M14 15.2c.6-.1 1.3-.2 2-.2 3 0 5.2 1.5 6 5"/></svg></span><b>TischGames</b></button>
+    <button class="ps-app" onclick="openSubFrame('entscheider.html')"><span class="ps-ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span><b>Entscheider</b></button>
+    <button class="ps-app" onclick="openSubFrame('https://robbykev.github.io/Zuzweit/')"><span class="ps-ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><b>Zu zweit</b></button>
+    <button class="ps-app" onclick="openSubFrame('https://robbykev.github.io/RobbyKev-schaffst-dus/')"><span class="ps-ic"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></span><b>Schaffst du's?</b></button>
+    <button class="ps-app" onclick="openSubFrame('https://robbykev.github.io/pimaldaumen/')"><span class="ps-ic"><svg viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/></svg></span><b>Pi mal Daumen</b></button>
+  </div>
+  <div class="ps-list t-neutral">
+    <button class="ps-row" onclick="window.open('https://robbykev.github.io/HoerBox/','_blank')"><span class="ps-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M6 8L4 4M18 8l2-4"/><circle cx="12" cy="14" r="1.3" fill="currentColor"/></svg></span><span class="ps-t">TheoBox<small>Hörspiele &amp; Geschichten</small></span><svg class="ps-chev" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6"/></svg></button>
+    <button class="ps-row" onclick="window.open('https://robbykev.github.io/hit-rater/','_blank')"><span class="ps-ic"><svg viewBox="0 0 24 24"><path d="M3 12h2l2-6 3 12 3-9 2 5 2-2h4"/></svg></span><span class="ps-t">Snippet<small>Hören · Raten · Auflösen</small></span><svg class="ps-chev" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6"/></svg></button>
+    <button class="ps-row" onclick="goTab('einst')"><span class="ps-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span class="ps-t">Einstellungen</span><svg class="ps-chev" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6"/></svg></button>
+  </div>
+  <button class="ps-all" onclick="hideStart()">Alle Bereiche als Tabs anzeigen</button>
+ </div>
 </div>
 
 <div class="tabs">
@@ -1035,6 +1050,7 @@ function resetStartScroll(){
   requestAnimationFrame(()=>{s.scrollTop=0;requestAnimationFrame(()=>{s.scrollTop=0;});});
 }
 window.addEventListener('DOMContentLoaded',resetStartScroll);
+window.addEventListener('DOMContentLoaded',()=>{const d=document.getElementById('psDate');if(d)d.textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});});
 window.addEventListener('pageshow',()=>{const s=document.getElementById('startScreen');if(s&&!s.classList.contains('hidden'))resetStartScroll();});
 
 function pomUpdate(){
