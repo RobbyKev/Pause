@@ -144,3 +144,41 @@ html[data-area=zusammen]{--accent:#5FCB92!important;--accent2:#9BE0BB!important;
 .ps-tileic svg{width:28px;height:28px;}
 .tc .tc-label,.tile h3{font-weight:600!important;}
 .tile{background:var(--surface)!important;border:0!important;border-radius:20px!important;}
+
+/* ===== Hell-Modus: Menüs hell, Spiele und Tools (Overlays) bleiben dunkel ===== */
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#F2F2F7;--surface:#FFFFFF;--surface2:#E9E9EE;--border:rgba(0,0,0,0.08);
+    --text:#000000;--muted:#8A8A8E;--muted2:#6C6C70;
+    --sep:rgba(60,60,67,0.18);--fill:rgba(118,118,128,0.12);
+    --glass:rgba(255,255,255,0.62);--glass-line:rgba(255,255,255,0.85);--glass-hi:rgba(255,255,255,0.95);
+    color-scheme:light;
+  }
+  html[data-area=ruhe]{--accent:#5E5CE6!important;--accent2:#7D7BF0!important;--aRGB:94,92,230!important;--acc:#5E5CE6!important;}
+  html[data-area=ablenken]{--accent:#E5534B!important;--accent2:#F07C6E!important;--aRGB:229,83,75!important;--acc:#E5534B!important;}
+  html[data-area=zusammen]{--accent:#2E9E63!important;--accent2:#4DBA80!important;--aRGB:46,158,99!important;--acc:#2E9E63!important;}
+  .t-ruhe{--tone:#5E5CE6}.t-ablenk{--tone:#E5534B}.t-zus{--tone:#2E9E63}.t-neutral{--tone:#8E8E93}
+  .ps-ic{background:color-mix(in srgb,var(--tone) 13%,#fff);}
+  .ps-chev{stroke:rgba(60,60,67,0.3);}
+  .ps-hero,.ps-group,.ps-list,.card,.tc,.tile,.inspo-card,.audio-btn{box-shadow:0 1px 2px rgba(0,0,0,0.04),0 6px 20px rgba(0,0,0,0.04);}
+  #startScreen::before{opacity:.9;}
+  .back-btn,.ov-close,.btn-g,.sm-r,#subFrameClose,.ps-round{box-shadow:inset 0 1px 0 var(--glass-hi),0 4px 16px rgba(0,0,0,0.08),0 0 0 .5px rgba(0,0,0,0.06);}
+  .hdr,.ov-hdr{background:rgba(242,242,247,0.72)!important;}
+  .ps-tileic{background:color-mix(in srgb,var(--accent,var(--acc)) 13%,#fff)!important;}
+  .tc.selected,.audio-btn.playing{background:color-mix(in srgb,var(--accent) 12%,#fff)!important;}
+
+  /* Spiele und Tools bleiben dunkel */
+  .overlay{
+    --bg:#000000;--surface:#1C1C1E;--surface2:#2C2C2E;--border:rgba(255,255,255,0.08);
+    --text:#FFFFFF;--muted:#8E8E93;--muted2:#AEAEB2;--sep:rgba(84,84,88,0.55);--fill:rgba(118,118,128,0.24);
+    --glass:rgba(44,44,48,0.55);--glass-line:rgba(255,255,255,0.14);--glass-hi:rgba(255,255,255,0.16);
+    --ink:#000;--card:#1C1C1E;--card2:#2C2C2E;--txt:#fff;--mut:#AEAEB2;--mut2:#8E8E93;--line:rgba(255,255,255,0.08);
+    color-scheme:dark;color:var(--text);
+  }
+  .overlay .ov-hdr{background:rgba(0,0,0,0.6)!important;}
+  .overlay .card,.overlay .tc{box-shadow:none;}
+}
+
+/* Grundform für Kopfzeilen-Elemente, falls eine Seite sie nicht selbst definiert */
+.back-btn{display:flex;align-items:center;cursor:pointer;flex-shrink:0;width:fit-content;}
+.hdr-title{color:var(--text);line-height:1.2;}

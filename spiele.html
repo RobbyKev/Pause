@@ -262,10 +262,10 @@ textarea{resize:vertical;min-height:72px;line-height:1.55;}
 <body style="display:flex;flex-direction:column;height:100dvh;overflow:hidden;">
 
 <div style="display:flex;align-items:center;gap:0.75rem;padding:0.75rem 1rem;border-bottom:1px solid var(--border);flex-shrink:0;">
-  <button onclick="goHome()" style="background:var(--surface2);border:1px solid var(--border);border-radius:100px;color:var(--muted2);font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:500;cursor:pointer;padding:0.35rem 0.75rem;display:flex;align-items:center;gap:0.4rem;">
+  <button class="back-btn" onclick="goHome()" style="margin:0">
     <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Start
   </button>
-  <div style="font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--text);">🎮 Spiele</div>
+  <div class="hdr-title">🎮 Spiele</div>
 </div>
 
 <div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:1rem;">
@@ -969,7 +969,7 @@ function iConnect4(){
     }
   }
   function draw(){
-    ctx.fillStyle=cssv('--bg');ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='#000000';ctx.fillRect(0,0,canvas.width,canvas.height);
     ctx.fillStyle='#242438';ctx.beginPath();ctx.roundRect(0,40,canvas.width,canvas.height-40,10);ctx.fill();
     for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
       const cx=c*CELL+CELL/2,cy=40+r*CELL+CELL/2;
@@ -1146,7 +1146,7 @@ function iPopLock(){
     ctx.beginPath();ctx.arc(cx,cy,R,targetStart,targetStart+targetWidth);ctx.strokeStyle=cssv('--accent');ctx.lineWidth=14;ctx.stroke();
     const nx=cx+Math.cos(angle)*R,ny=cy+Math.sin(angle)*R;
     ctx.beginPath();ctx.arc(nx,ny,10,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
-    ctx.beginPath();ctx.arc(cx,cy,6,0,Math.PI*2);ctx.fillStyle=cssv('--muted2');ctx.fill();
+    ctx.beginPath();ctx.arc(cx,cy,6,0,Math.PI*2);ctx.fillStyle='#AEAEB2';ctx.fill();
     if(!alive){
       ctx.fillStyle='rgba(0,0,0,0.6)';ctx.fillRect(0,W/2-42,W,84);
       ctx.fillStyle='#fff';ctx.font='bold 17px DM Sans';ctx.textAlign='center';
