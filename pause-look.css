@@ -20,6 +20,8 @@
   --glass:rgba(44,44,48,0.55);
   --glass-line:rgba(255,255,255,0.14);
   --glass-hi:rgba(255,255,255,0.16);
+  --ink:var(--bg);--surface-2:var(--surface2);--line:var(--border);
+  --card:var(--surface);--card2:var(--surface2);--txt:var(--text);--mut:var(--muted2);--mut2:var(--muted);
   color-scheme:dark;
 }
 
@@ -130,3 +132,15 @@ input[type=text],input[type=number],input:not([type]),textarea,select{background
 .ps-chev{width:8px;height:14px;stroke:rgba(235,235,245,.3);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
 .ps-all{display:block;margin:0 auto;background:none;border:0;color:var(--accent);font-size:15px;padding:12px;cursor:pointer;}
 @media (prefers-reduced-motion:reduce){.ps-orb i{animation:none;transform:scale(.9)}}
+
+/* ===== Farbe je Bereich (passend zu den Gruppen auf der Startseite) ===== */
+html[data-area=ruhe]{--accent:#9B99FF!important;--accent2:#C3C2FF!important;--aRGB:155,153,255!important;--acc:#9B99FF!important;}
+html[data-area=ablenken]{--accent:#FF8A7A!important;--accent2:#FFB3A8!important;--aRGB:255,138,122!important;--acc:#FF8A7A!important;}
+html[data-area=zusammen]{--accent:#5FCB92!important;--accent2:#9BE0BB!important;--aRGB:95,203,146!important;--acc:#5FCB92!important;}
+
+/* ===== Kachel-Symbole statt Emojis ===== */
+.ps-tileic{width:52px!important;height:52px!important;border-radius:14px!important;display:grid!important;place-items:center!important;
+  background:color-mix(in srgb,var(--accent,var(--acc)) 18%,var(--surface2))!important;color:var(--accent,var(--acc))!important;font-size:1.6rem!important;line-height:1!important;margin:0 auto 2px;}
+.ps-tileic svg{width:28px;height:28px;}
+.tc .tc-label,.tile h3{font-weight:600!important;}
+.tile{background:var(--surface)!important;border:0!important;border-radius:20px!important;}
