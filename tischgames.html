@@ -261,6 +261,53 @@ input{-webkit-user-select:text;user-select:text}
 .eslog .minus{color:var(--neg)}
 .eslog .zero{color:var(--mut)}
 
+/* Fünferpack */
+.fpcats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fpcat{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 11px;min-height:52px;transition:transform .12s,border-color .15s}
+.fpcat:active{transform:scale(.97)}
+.fpcat i{font-style:normal;font-size:20px;line-height:1}
+.fpcat b{font-size:14px;font-weight:600;flex:1;min-width:0}
+.fpcat small{flex-basis:100%;color:var(--mut);font-size:11px;padding-left:28px}
+.fpcat.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 15%,var(--card2))}
+.fpcat:not(.on){opacity:.6}
+.fpquick{display:flex;gap:8px;margin:-4px 0 10px}
+.fpquick button{flex:1;padding:8px;border-radius:10px;background:var(--card2);color:var(--mut);font-size:13px}
+.fpinfo{color:var(--mut);font-size:12px;margin-top:10px;text-align:center}
+.fpscore{display:grid;gap:8px;margin-bottom:12px}
+.fpscore div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 11px 9px}
+.fpscore div.on{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 28%,transparent)}
+.fpscore p{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:14px}
+.fpscore b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fpscore span{color:var(--acc);font-weight:700;font-family:'Outfit','DM Sans',sans-serif}
+.fpscore em{display:block;height:5px;border-radius:3px;background:var(--card2);margin-top:6px;overflow:hidden}
+.fpscore s{display:block;height:100%;border-radius:3px;background:var(--acc);transition:width .6s cubic-bezier(.2,.9,.3,1)}
+.fpstage{min-height:clamp(340px,58vh,500px);display:flex;flex-direction:column;justify-content:center}
+.fpcard{background:#f4f1ea;color:#12121f;border-radius:20px;padding:0 10px 10px;margin:8px 0 6px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.fpcard.in{animation:tjcard .45s cubic-bezier(.2,.9,.3,1.2)}
+.fpcath{margin:0 -10px 10px;padding:9px;background:var(--acc);color:#12121f;font-weight:700;font-size:14px;letter-spacing:.02em}
+.fpw{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 8px;border-radius:14px;transition:background .15s,transform .1s}
+.fpw+.fpw{border-top:1px solid rgba(18,18,31,.09)}
+.fpw:active{transform:scale(.98)}
+.fpw i{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;border:2px solid rgba(18,18,31,.2);color:rgba(18,18,31,.55);font-family:'Outfit','DM Sans',sans-serif}
+.fpw span{flex:1;min-width:0;font-family:'Outfit','DM Sans',sans-serif;font-weight:600;font-size:clamp(19px,5.6vw,25px);line-height:1.15}
+.fpw.done{background:color-mix(in srgb,var(--acc) 30%,#f4f1ea)}
+.fpw.done i{background:#12121f;border-color:#12121f;color:var(--acc)}
+.fpw.done span{text-decoration:line-through;text-decoration-thickness:2px;opacity:.6}
+.fpw.in{animation:tjin .35s cubic-bezier(.2,.9,.3,1.2) backwards}
+.fpcalc{font-size:16px;margin:8px 0 6px}
+.fpcalc b{color:var(--acc)}
+.fpdmini{font-family:'Outfit','DM Sans',sans-serif;font-weight:700;color:var(--ye);font-size:18px}
+.fpdiewrap{display:grid;place-items:center;margin:16px 0 4px}
+.fpdie{width:104px;height:104px;border-radius:24px;background:#f4f1ea;display:grid;grid-template-columns:repeat(3,1fr);padding:16px;gap:4px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.14),0 10px 24px rgba(0,0,0,.35)}
+.fpdie i{border-radius:50%}
+.fpdie i.p{background:#12121f}
+.fpdie.shake{animation:fpshake .12s infinite alternate}
+.fpdie.land{animation:fpland .45s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes fpshake{from{transform:rotate(-12deg) translateY(-4px)}to{transform:rotate(10deg) translateY(3px)}}
+@keyframes fpland{from{transform:scale(1.25) rotate(-15deg)}}
+.fpdiev{font-family:'Outfit','DM Sans',sans-serif;font-weight:700;font-size:44px;color:var(--ye);min-height:56px}
+.fpdiev.in{animation:tjin .35s}
+
 /* Themenjagd: Spielbildschirm */
 #tjGame{position:relative;isolation:isolate}
 #tjGame::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.045;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='white' font-family='sans-serif' font-weight='700' font-size='30'%3E%3Ctext x='18' y='40' transform='rotate%28-12 18 40%29'%3EA%3C/text%3E%3Ctext x='120' y='30' transform='rotate%289 120 30%29'%3EK%3C/text%3E%3Ctext x='190' y='90' transform='rotate%28-6 190 90%29'%3ES%3C/text%3E%3Ctext x='60' y='120' transform='rotate%2814 60 120%29'%3EM%3C/text%3E%3Ctext x='150' y='170' transform='rotate%28-15 150 170%29'%3ET%3C/text%3E%3Ctext x='30' y='200' transform='rotate%288 30 200%29'%3E%3F%3C/text%3E%3Ctext x='100' y='215' transform='rotate%28-4 100 215%29'%3EE%3C/text%3E%3Ctext x='200' y='200' transform='rotate%2812 200 200%29'%3EB%3C/text%3E%3Ctext x='80' y='70' transform='rotate%285 80 70%29'%3ER%3C/text%3E%3Ctext x='165' y='55' transform='rotate%280 165 55%29'%3E%E2%98%85%3C/text%3E%3Ctext x='10' y='120' transform='rotate%28-8 10 120%29'%3EL%3C/text%3E%3Ctext x='130' y='110' transform='rotate%28-10 130 110%29'%3EW%3C/text%3E%3C/g%3E%3C/svg%3E") 0 0/220px 220px}
@@ -342,6 +389,11 @@ input{-webkit-user-select:text;user-select:text}
       <div class="ic">🦴</div>
       <h3>Einsilber</h3>
       <p>Erklären mit nur einer Silbe</p>
+    </button>
+    <button class="tile" data-open="fpSetup">
+      <div class="ic">⏱️</div>
+      <h3>Fünferpack</h3>
+      <p>5 Begriffe, 30 Sekunden</p>
     </button>
   </div>
 </section>
@@ -613,6 +665,72 @@ input{-webkit-user-select:text;user-select:text}
   </div>
 </div>
 
+<!-- ============ FÜNFERPACK: SETUP ============ -->
+<section class="screen" id="fpSetup">
+  <div class="top">
+    <button class="back" data-open="hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>TischGames</button>
+    <h1>Fünferpack</h1>
+    <button class="iconbtn" data-fprules aria-label="Regeln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg></button>
+  </div>
+  <button class="resume" id="fpResume">Zurück zum laufenden Spiel</button>
+  <div class="sec">
+    <h2>Teams</h2>
+    <div class="players" id="fpTList"></div>
+    <button class="add" id="fpTAdd">+ Team hinzufügen</button>
+  </div>
+  <div class="sec">
+    <h2>Kategorien</h2>
+    <div class="fpquick"><button id="fpAll">Alle</button><button id="fpNone">Keine</button></div>
+    <div class="fpcats" id="fpCats"></div>
+    <p class="fpinfo" id="fpCatInfo"></p>
+  </div>
+  <div class="sec">
+    <div class="row">
+      <div>Zeit pro Karte<small>Sekunden zum Erklären</small></div>
+      <div class="step"><button id="fpSMinus">−</button><output id="fpSVal">30</output><button id="fpSPlus">+</button></div>
+    </div>
+    <div class="row">
+      <div>Ziel<small>Punkte zum Sieg</small></div>
+      <div class="step"><button id="fpGMinus">−</button><output id="fpGVal">25</output><button id="fpGPlus">+</button></div>
+    </div>
+    <div class="row"><div>Würfel<small>Zieht vor jeder Runde 0, 1 oder 2 Punkte ab</small></div><button class="sw" id="fpSwDice" aria-label="Würfel"></button></div>
+    <div class="row"><div>Töne</div><button class="sw" id="fpSwSound" aria-label="Töne"></button></div>
+    <div class="row"><div>Vibration</div><button class="sw" id="fpSwVibe" aria-label="Vibration"></button></div>
+  </div>
+  <button class="big" id="fpStart">Los geht's</button>
+</section>
+
+<!-- ============ FÜNFERPACK: SPIEL ============ -->
+<section class="screen" id="fpGame">
+  <div class="top">
+    <button class="back" data-open="fpSetup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Einstellungen</button>
+    <h1>Fünferpack</h1>
+    <button class="iconbtn" data-fprules aria-label="Regeln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg></button>
+  </div>
+  <div class="fpscore" id="fpScore"></div>
+  <div class="stage fpstage" id="fpStage"></div>
+  <p class="small" id="fpHint"></p>
+</section>
+
+<div class="ov" id="fpRulesOv">
+  <div class="sheet">
+    <h2>So geht Fünferpack</h2>
+    <p>Zwei oder mehr Teams. Wer dran ist, nimmt das Handy und bekommt eine Karte mit <b>fünf Begriffen</b> aus einer Kategorie. Das eigene Team soll in kurzer Zeit (Standard 30 Sekunden) so viele wie möglich erraten.</p>
+    <h3>Ablauf</h3>
+    <ul>
+      <li>Vorher wird gewürfelt: <b>0, 1 oder 2</b>. So viele erratene Begriffe werden am Ende wieder abgezogen. Der Würfel lässt sich ausschalten.</li>
+      <li>Erraten? Auf den Begriff tippen. Reihenfolge egal. Sind alle fünf geschafft, ist die Runde sofort vorbei.</li>
+      <li>Nach Ablauf der Zeit seht ihr die Karte noch einmal. Vertippt? Hier noch korrigieren, dann eintragen.</li>
+      <li>Tabu: den Begriff selbst oder Teile davon sagen, buchstabieren, reimen („klingt wie …“), auf Dinge zeigen. Wer schummelt, für den zählt der Begriff nicht.</li>
+    </ul>
+    <h3>Ende</h3>
+    <p>Hat ein Team das Ziel erreicht, wird die Runde noch zu Ende gespielt, damit alle gleich oft dran waren. Dann gewinnt das Team mit den meisten Punkten.</p>
+    <h3>Kategorien</h3>
+    <p>Wählt vor dem Spiel, worum es gehen soll: zum Beispiel nur Weihnachten, nur 90er, oder alles gemischt. „Ü18“ ist frech und standardmäßig aus.</p>
+    <button class="big" id="fpRulesClose">Verstanden</button>
+  </div>
+</div>
+
 <!-- Countdown -->
 <div class="ring" id="ring">
   <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="rgba(18,18,31,.92)" stroke="rgba(255,255,255,.1)" stroke-width="6"/><circle id="ringArc" cx="50" cy="50" r="44" fill="none" stroke="var(--acc)" stroke-width="6" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0" transform="rotate(-90 50 50)"/></svg>
@@ -767,6 +885,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-mxrules]')) $('#mxRulesOv').classList.add('on');
   if (e.target.closest('[data-tjrules]')) $('#tjRulesOv').classList.add('on');
   if (e.target.closest('[data-esrules]')) $('#esRulesOv').classList.add('on');
+  if (e.target.closest('[data-fprules]')) $('#fpRulesOv').classList.add('on');
 });
 $('#mxRulesClose').onclick = () => $('#mxRulesOv').classList.remove('on');
 $('#mxRulesOv').onclick = e => { if (e.target.id === 'mxRulesOv') e.currentTarget.classList.remove('on'); };
@@ -2331,6 +2450,258 @@ function esRender(animate) {
   $('#esHint').textContent = es.phase === 'run' ? 'Nur einsilbige Wörter! Zwei Silben gehört? Das andere Team ruft Keule.' : '';
 }
 
+/* ===================== Fünferpack ===================== */
+// Eigene Begriffe, nach Kategorien. Jede Karte = 5 Begriffe aus einer Kategorie.
+const FP_CATS = [
+  { k: 'alltag', ic: '🏠', n: 'Familie & Alltag', t: `Zahnbürste;Waschmaschine;Staubsauger;Kühlschrank;Fernbedienung;Elternabend;Taschengeld;Hausaufgaben;Gartenzwerg;Rasenmäher;Mittagsschlaf;Sonntagsbraten;Schwiegermutter;Babyfon;Kinderwagen;Windel;Schnuller;Familienfoto;Geburtstagskuchen;Wäscheleine;Bügelbrett;Einkaufszettel;Supermarkt;Pfandflasche;Mülltrennung;Spülmaschine;Hausschuhe;Jogginghose;Couch;Nachbar;Klingel;Briefkasten;Treppenhaus;Kinderzimmer;Bettdecke;Wecker;Frühstück;Pausenbrot;Schulranzen;Zeugnis;Fahrradhelm;Spielplatz;Sandkasten;Haustier;Gassi gehen;Familienurlaub;Wohnwagen;Grillabend;Gartenfest;Kaffeeklatsch;Oma;Opa;Zwillinge;Patenonkel;Hochzeitstag;Umzugskarton;Möbelhaus;Fensterputzen;Steuererklärung;Autowaschanlage` },
+  { k: 'xmas', ic: '🎄', n: 'Weihnachten', t: `Adventskalender;Adventskranz;Weihnachtsmarkt;Glühwein;Lebkuchen;Plätzchen;Christstollen;Lametta;Christbaumkugel;Lichterkette;Wunschzettel;Weihnachtsmann;Christkind;Rentier;Rudolph;Schlitten;Wichteln;Geschenkpapier;Schleife;Krippe;Heilige Drei Könige;Stern von Bethlehem;Engel;Mistelzweig;Weihnachtsbaum;Tannennadel;Nikolaus;Knecht Ruprecht;Stiefel;Last Christmas;Kevin allein zu Haus;Drei Haselnüsse für Aschenbrödel;Gänsebraten;Rotkohl;Kartoffelsalat mit Würstchen;Bescherung;Heiligabend;Mitternachtsmette;Schneemann;Weiße Weihnachten;Zimtstern;Spekulatius;Marzipan;Punsch;Feuerzangenbowle;Elf;Nordpol;Grinch;Schneekugel;Räuchermännchen;Nussknacker;Schwibbogen;Weihnachtspullover;Umtausch;Silvesterknaller;Bleigießen;Dinner for One;Jingle Bells;Oh Tannenbaum;Kamin` },
+  { k: 'gaming', ic: '🎮', n: 'Gaming', t: `Super Mario;Luigi;Prinzessin Peach;Bowser;Zelda;Link;Pikachu;Pokéball;Sonic;Pac-Man;Tetris;Minecraft;Creeper;Fortnite;Battle Royale;Among Us;Hochstapler;Call of Duty;FIFA;GTA;Lara Croft;Donkey Kong;Kirby;Yoshi;Mario Kart;Bananenschale;Blauer Panzer;Game Boy;Nintendo Switch;PlayStation;Xbox;Controller;Joystick;Gaming-Stuhl;Headset;Twitch;Streamer;Speedrun;Cheatcode;Endboss;Level-Up;Extraleben;Game Over;Speicherpunkt;Respawn;Noob;Lag;Rage Quit;Loot-Box;Skin;Emote;Clash of Clans;Candy Crush;Angry Birds;Die Sims;World of Warcraft;League of Legends;Roblox;Animal Crossing;Space Invaders` },
+  { k: 'kinder', ic: '🧸', n: 'Kinder', t: `Teddybär;Bauklötze;Lego;Playmobil;Puppe;Seifenblasen;Rutsche;Schaukel;Trampolin;Hüpfburg;Kinderkarussell;Zuckerwatte;Lutscher;Gummibärchen;Eis am Stiel;Sandburg;Wasserpistole;Planschbecken;Kreide;Malbuch;Wachsmalstifte;Knete;Laterne;Kuscheltier;Gute-Nacht-Geschichte;Zahnfee;Osterhase;Einhorn;Drache;Dino;Pirat;Prinzessin;Ritter;Feuerwehrauto;Bagger;Traktor;Polizeiauto;Laufrad;Roller;Verstecken;Fangen;Topfschlagen;Stopptanz;Sackhüpfen;Eierlauf;Schnitzeljagd;Peppa Wutz;Paw Patrol;Biene Maja;Benjamin Blümchen;Die Maus;Sandmännchen;Bobbycar;Kindergarten;Schultüte;Wackelzahn;Pippi Langstrumpf;Elsa;Bob der Baumeister;Feuerwehrmann Sam` },
+  { k: 'ue18', ic: '🔞', n: 'Ü18', note: 'frech, nur für Erwachsene', t: `Kater;Walk of Shame;Filmriss;Tinder;Swipen;Erstes Date;Ghosting;Ex;Knutschfleck;Dessous;Handschellen;Kondom;Nacktbaden;FKK;Junggesellenabschied;Stripper;Tequila;Jägermeister;Bierpong;Flunkyball;Saufspiel;Shot;Absturz;Taxi nach Hause;Döner um vier;Afterparty;Türsteher;Clubstempel;Dirty Talk;Schlafzimmerblick;Flirten;Anmachspruch;Seitensprung;Beziehungsstatus;Kuschelrock;Champagner;Whirlpool;Massageöl;Netflix and Chill;Morgenlatte;Pyjamaparty;Flaschendrehen;Wahrheit oder Pflicht;Strippoker;Body Shots;Ballermann;Sangria-Eimer;Mallorca;Hotelzimmer;Kater-Frühstück;Rollmops;Aspirin;Peinliche Nachricht;Liebeskummer;Polyamorie;Romantik-Dinner;Schaumparty;Tanzfläche;Spaßbremse;Lack und Leder` },
+  { k: 'ue50', ic: '👓', n: 'Ü50', note: 'das Leben ab 50', t: `Lesebrille;Rückenschmerzen;Bandscheibe;Hörgerät;Dritte Zähne;Rente;Rentenbescheid;Kaffeefahrt;Heizdecke;Kreuzfahrt;Wohnmobil;Schrebergarten;Kegelclub;Stammtisch;Seniorenteller;Frühbucherrabatt;Treppenlift;Gleitsichtbrille;Blutdruck;Cholesterin;Midlife-Crisis;Cabrio;Enkelkinder;Silberhochzeit;Goldene Hochzeit;Hitzewallung;Wechseljahre;Nordic Walking;Aquagymnastik;Kur;Rheuma;Bauchansatz;Graue Haare;Glatze;Toupet;Bausparvertrag;Lebensversicherung;Volksmusik;Schlagerparade;Florian Silbereisen;Traumschiff;Tatort am Sonntag;Fernsehzeitung;Kreuzworträtsel;Lottoschein;Sudoku;Wellness-Wochenende;Handy mit großen Tasten;WhatsApp-Familiengruppe;Sprachnachricht;Früher war alles besser;Vorgarten;Rasen sprengen;Gartenzaun;Nachbarschaftsstreit;Fußpflege;Thermalbad;Abendbrot um sechs;Mittagsruhe;Pillendose` },
+  { k: '70er', ic: '🕺', n: '70er', t: `ABBA;Disco;Discokugel;Saturday Night Fever;John Travolta;Schlaghose;Plateauschuhe;Afro;Hippie;Flower-Power;Woodstock;Lavalampe;Bonanzarad;VW Käfer;Bulli;Ölkrise;Autofreier Sonntag;Kassettenrekorder;Schallplatte;Polaroid;Star Wars;Der weiße Hai;Elvis;Bee Gees;Boney M.;Queen;Bohemian Rhapsody;Udo Jürgens;Rudi Carrell;Am laufenden Band;Dalli Dalli;Raumschiff Enterprise;Biene Maja;Wickie;Pumuckl;Fußball-WM 1974;Franz Beckenbauer;Gerd Müller;Willy Brandt;Mondlandung;Rollschuhe;Prilblumen;Fondue;Toast Hawaii;Käseigel;Partykeller;Tapete mit Muster;Orange und Braun;Cordhose;Kniestrümpfe;Telefon mit Wählscheibe;Telefonzelle;Kofferradio;Dauerwelle;Schnauzbart;Bundfaltenhose;Mofa;Muscle Car;Space Hopper;Rubik's Cube` },
+  { k: '80er', ic: '📼', n: '80er', t: `Walkman;Videokassette;Videothek;Zauberwürfel;Neue Deutsche Welle;Nena;99 Luftballons;Falco;Michael Jackson;Moonwalk;Thriller;Madonna;Modern Talking;Schulterpolster;Vokuhila;Leggings;Stulpen;Aerobic;Neonfarben;Breakdance;Ghettoblaster;Atari;Commodore 64;Gameboy;Pac-Man;Knight Rider;KITT;MacGyver;Das A-Team;Miami Vice;Dallas;Denver-Clan;Die Schwarzwaldklinik;Wetten, dass..?;Thomas Gottschalk;E.T.;Zurück in die Zukunft;DeLorean;Ghostbusters;Top Gun;Dirty Dancing;Indiana Jones;Tschernobyl;Mauerfall;Boris Becker;Steffi Graf;Diddl;Tamagotchi;Swatch;Polohemd;Popper;Punk;Iron Maiden;Kaugummi-Blase;Brausepulver;Bravo;Starschnitt;Mixtape;Bleistift im Kassettenloch;Telefonbuch` },
+  { k: '90er', ic: '💾', n: '90er', t: `Tamagotchi;Gameboy;Pokémon;Diskette;Modem-Geräusch;AOL;Nokia 3310;Snake;SMS;Pager;Discman;Viva;MTV;Backstreet Boys;Spice Girls;Take That;Tic Tac Toe;Blümchen;Scooter;Dr. Alban;Loveparade;Techno;Eurodance;Buffalo-Schuhe;Bauchfrei;Arschgeweih;Bomberjacke;Plateausneaker;Freundschaftsbändchen;Titanic;Jurassic Park;Toy Story;Matrix;Friends;Akte X;Baywatch;Gute Zeiten, schlechte Zeiten;Verona Feldbusch;Harald Schmidt;Die Simpsons;Bravo Hits;Wiedervereinigung;Euro-Einführung;Tschüss D-Mark;Windows 95;Encarta;Kelly Family;Nirvana;Grunge;Michael Schumacher;Jan Ullrich;Furby;Polly Pocket;Yo-Yo;Flummi;Inlineskates;Klapphandy;Mobilbox;Lara Croft;Bravo-Poster` },
+  { k: '2000er', ic: '📱', n: '2000er', t: `iPod;Klapphandy;Razr;Klingelton;Crazy Frog;MySpace;StudiVZ;ICQ;MSN Messenger;Schüler-VZ;Gruscheln;Facebook;YouTube;iPhone;BlackBerry;Wikipedia;Harry Potter;Herr der Ringe;Fluch der Karibik;Shrek;Germany's Next Topmodel;Deutschland sucht den Superstar;Dieter Bohlen;Big Brother;Popstars;No Angels;Tokio Hotel;Britney Spears;Paris Hilton;Low-Rise-Jeans;Trucker-Cap;Ugg Boots;Juicy-Jogginganzug;Arschgeweih;Sommermärchen 2006;Jürgen Klinsmann;Euro;Wii;Wii-Fernbedienung;Nintendo DS;Guitar Hero;Sims 2;World of Warcraft;MP3-Player;CD-Brenner;Napster;Webcam;Digitalkamera;Navi;Y2K;Millenniumsbug;Stromberg;Kanzlerin Merkel;Finanzkrise;Ich bin ein Star – Holt mich hier raus!;Dschungelcamp;Emo;Seitenscheitel;Schnappi das Krokodil;Ketchup Song` },
+  { k: 'film', ic: '🎬', n: 'Film & Serien', t: `Titanic;Der Pate;Star Wars;Darth Vader;Harry Potter;Hogwarts;Herr der Ringe;Gollum;James Bond;Jurassic Park;Avatar;Der König der Löwen;Frozen;Findet Nemo;Shrek;Die Eiskönigin;Toy Story;Minions;Spider-Man;Batman;Superman;Iron Man;Avengers;Hulk;Barbie;Oppenheimer;Matrix;Terminator;Rocky;Indiana Jones;Pretty Woman;Mamma Mia;Grease;Ghostbusters;E.T.;Breaking Bad;Game of Thrones;Stranger Things;Squid Game;Haus des Geldes;Dark;Friends;Die Simpsons;SpongeBob;Tatort;Traumschiff;Babylon Berlin;Der Schuh des Manitu;Fack ju Göhte;Keinohrhasen;Otto – Der Film;Bud Spencer;Til Schweiger;Netflix;Oscar;Popcorn;3D-Brille;Abspann;Spoiler;Fortsetzung` },
+  { k: 'musik', ic: '🎵', n: 'Musik', t: `Helene Fischer;Atemlos;Rammstein;Die Toten Hosen;Die Ärzte;Herbert Grönemeyer;Udo Lindenberg;Nena;Peter Maffay;Xavier Naidoo;Mark Forster;Lena;Eurovision Song Contest;Null Punkte;Taylor Swift;Beyoncé;Ed Sheeran;Adele;Rihanna;Lady Gaga;Michael Jackson;Elvis;The Beatles;Queen;Freddie Mercury;ABBA;Rolling Stones;AC/DC;Metallica;Coldplay;Eminem;Rap;Schlager;Techno;Heavy Metal;Oper;Karaoke;Luftgitarre;Mosh Pit;Festival;Rock am Ring;Wacken;Konzertkarte;Zugabe;Ohrwurm;Playlist;Spotify;Schallplatte;Plattenspieler;Mikrofon;Schlagzeug;E-Gitarre;Blockflöte;Dirigent;Orchester;Boyband;Girlgroup;Unplugged;Tour-Shirt;Feuerzeug in der Luft` },
+  { k: 'sport', ic: '⚽', n: 'Sport', t: `Elfmeter;Abseits;Rote Karte;Schiedsrichter;Videobeweis;Bundesliga;Champions League;Weltmeister;Fußball-WM;Bayern München;Borussia Dortmund;Schalke;Thomas Müller;Manuel Neuer;Jogi Löw;Lionel Messi;Cristiano Ronaldo;Olympische Spiele;Goldmedaille;Marathon;Triathlon;Tour de France;Formel 1;Boxenstopp;Michael Schumacher;Sebastian Vettel;Tennis;Wimbledon;Boris Becker;Basketball;Dirk Nowitzki;Handball;Eishockey;Skispringen;Vierschanzentournee;Biathlon;Darts;180!;Snooker;Golf;Hole-in-One;Surfen;Klettern;Boxen;Knockout;Muhammad Ali;Wrestling;Yoga;Fitnessstudio;Proteinshake;Muskelkater;Sixpack;Joggen;Schwimmabzeichen;Arschbombe;Kicker;Tischtennis;Völkerball;Sportabzeichen;Bundesjugendspiele` },
+  { k: 'essen', ic: '🍝', n: 'Essen & Trinken', t: `Spaghetti Bolognese;Pizza Hawaii;Döner;Currywurst;Pommes Schranke;Schnitzel;Sauerkraut;Brezel;Weißwurst;Leberkäse;Maultaschen;Spätzle;Kartoffelsalat;Rouladen;Frikadelle;Fischbrötchen;Labskaus;Grünkohl;Eisbein;Schwarzwälder Kirschtorte;Bienenstich;Apfelstrudel;Berliner;Käsekuchen;Tiramisu;Sushi;Burger;Tacos;Lasagne;Risotto;Pad Thai;Raclette;Fondue;Avocado-Toast;Müsli;Rührei;Pfannkuchen;Nutella;Erdnussbutter;Ketchup;Senf;Mayo;Knoblauch;Chili;Zwiebel;Gurke;Aperol Spritz;Radler;Weizenbier;Apfelschorle;Cola;Espresso;Cappuccino;Kakao;Smoothie;Energy-Drink;Mate;Sekt;Rotwein;Eierlikör` },
+  { k: 'tiere', ic: '🐘', n: 'Tiere', t: `Elefant;Giraffe;Nashorn;Nilpferd;Zebra;Löwe;Tiger;Leopard;Gepard;Affe;Gorilla;Faultier;Känguru;Koala;Pinguin;Eisbär;Robbe;Walross;Delfin;Hai;Wal;Krake;Qualle;Seepferdchen;Schildkröte;Krokodil;Chamäleon;Schlange;Frosch;Schnecke;Regenwurm;Biene;Hummel;Marienkäfer;Schmetterling;Spinne;Ameise;Mücke;Fledermaus;Eule;Papagei;Flamingo;Pfau;Storch;Adler;Specht;Hamster;Meerschweinchen;Kaninchen;Igel;Eichhörnchen;Maulwurf;Fuchs;Wolf;Reh;Wildschwein;Kuh;Schwein;Ziege;Alpaka` },
+  { k: 'de', ic: '🇩🇪', n: 'Deutschland', t: `Brandenburger Tor;Reichstag;Kölner Dom;Schloss Neuschwanstein;Oktoberfest;Zugspitze;Bodensee;Nordsee;Sylt;Rügen;Schwarzwald;Kuckucksuhr;Lederhose;Dirndl;Hamburger Hafen;Elbphilharmonie;Reeperbahn;Ruhrpott;Karneval;Kölsch;Helau;Autobahn;Kein Tempolimit;Stau;Deutsche Bahn;Verspätung;Gartenzwerg;Schrebergarten;Mülltrennung;Pfandautomat;Sonntagsruhe;Bürokratie;Formular;Finanzamt;Feierabend;Pünktlichkeit;Socken in Sandalen;Handtuch auf der Liege;Brot;Bier;Reinheitsgebot;Volkswagen;Mercedes;Bundeskanzler;Bundestag;Angela Merkel;Grundgesetz;Kaffee und Kuchen;Abendbrot;Tatort;Sendung mit der Maus;Heidi Klum;Til Schweiger;Michael Ballack;Goethe;Schiller;Beethoven;Gebrüder Grimm;Berliner Mauer;Currywurst` },
+  { k: 'reise', ic: '✈️', n: 'Urlaub & Reisen', t: `Reisepass;Koffer;Handgepäck;Sicherheitskontrolle;Flughafen;Gate;Bordkarte;Turbulenzen;Jetlag;All-inclusive;Pauschalreise;Hotelbuffet;Liegestuhl;Sonnenschirm;Sonnenbrand;Sonnencreme;Strandbar;Cocktail;Animateur;Mallorca;Ballermann;Paris;Eiffelturm;Rom;Kolosseum;New York;Freiheitsstatue;London;Big Ben;Venedig;Gondel;Ägypten;Pyramiden;Kreuzfahrt;Rucksacktour;Interrail;Campingplatz;Zelt;Wohnmobil;Roadtrip;Navi;Tankstelle;Raststätte;Postkarte;Souvenir;Reiseführer;Stadtrundfahrt;Selfie-Stick;Badelatschen;Schnorcheln;Tauchen;Skiurlaub;Après-Ski;Gondelbahn;Wanderung;Gipfelkreuz;Ferienwohnung;Kofferband;Duty Free;Reiseübelkeit` },
+  { k: 'beruf', ic: '💼', n: 'Arbeit & Büro', t: `Chef;Praktikant;Kaffeemaschine;Großraumbüro;Homeoffice;Videokonferenz;Mikrofon stumm;Meeting;Präsentation;Excel;Drucker;Papierstau;Kopierer;Büroklammer;Tacker;Post-it;Kalender;Deadline;Überstunden;Feierabend;Urlaubsantrag;Krankmeldung;Gehaltserhöhung;Bewerbung;Vorstellungsgespräch;Lebenslauf;Kündigung;Betriebsfeier;Weihnachtsfeier;Wichteln;Teambuilding;Kantine;Mittagspause;Smalltalk;Flurfunk;Montagmorgen;Freitag;Pendler;Fahrgemeinschaft;Gleitzeit;Stempeluhr;Dienstreise;Spesen;Visitenkarte;Krawatte;Dresscode;Polizist;Feuerwehrmann;Arzt;Krankenschwester;Lehrer;Bäcker;Friseur;Pilot;Koch;Kellner;Handwerker;Elektriker;Influencer;Astronaut` },
+];
+
+const FP_TIMES = [20, 30, 45, 60];
+const FP_GOALS = [10, 15, 20, 25, 30, 40, 50];
+const FP_DIE = [0, 0, 1, 1, 2, 2];
+const FP_DEF = { teams: ['Team Rot', 'Team Blau'], cats: FP_CATS.filter(c => c.k !== 'ue18').map(c => c.k), secs: 30, goal: 25, dice: true, sound: true, vibe: true };
+const FPKEY = 'tischgames_fuenferpack';
+const FP_WORDS = Object.fromEntries(FP_CATS.map(c => [c.k, c.t.split(';').map(w => w.trim()).filter(Boolean)]));
+let fpCfg = Object.assign({ used: {} }, JSON.parse(JSON.stringify(FP_DEF)));
+try { Object.assign(fpCfg, JSON.parse(localStorage.getItem(FPKEY) || '{}')); } catch (e) {}
+if (!FP_TIMES.includes(fpCfg.secs)) fpCfg.secs = 30;
+if (!FP_GOALS.includes(fpCfg.goal)) fpCfg.goal = 25;
+if (!Array.isArray(fpCfg.teams) || fpCfg.teams.length < 2) fpCfg.teams = [...FP_DEF.teams];
+if (!Array.isArray(fpCfg.cats)) fpCfg.cats = [...FP_DEF.cats];
+fpCfg.cats = fpCfg.cats.filter(k => FP_WORDS[k]);
+if (!fpCfg.used || typeof fpCfg.used !== 'object' || Array.isArray(fpCfg.used)) fpCfg.used = {};
+const fpSave = () => { try { localStorage.setItem(FPKEY, JSON.stringify(fpCfg)); } catch (e) {} };
+const fpTone = (...a) => { if (fpCfg.sound) tone(...a); };
+const fpBuzz = ms => { if (fpCfg.vibe) buzz(ms); };
+const fpCat = k => FP_CATS.find(c => c.k === k);
+
+let fp = { teams: [], turn: 0, round: 1, phase: 'ready', card: null, got: [], die: 0, end: 0, rem: 0, iv: null,
+  started: false, over: false, countN: 3, gain: 0 };
+const fpActive = () => fp.started && !fp.over;
+
+/* ---------- Setup ---------- */
+function fpRenderSetup() {
+  const list = $('#fpTList'); list.innerHTML = '';
+  fpCfg.teams.forEach((n, i) => {
+    const r = document.createElement('div'); r.className = 'prow';
+    r.innerHTML = `<input maxlength="16" placeholder="Team ${i + 1}"><button class="x" aria-label="Entfernen">×</button>`;
+    const inp = r.querySelector('input'); inp.value = n;
+    inp.oninput = () => { fpCfg.teams[i] = inp.value; fpSave(); fpCheck(); };
+    const x = r.querySelector('.x');
+    x.style.visibility = fpCfg.teams.length > 2 ? 'visible' : 'hidden';
+    x.onclick = () => { fpCfg.teams.splice(i, 1); fpSave(); fpRenderSetup(); };
+    list.appendChild(r);
+  });
+  $('#fpTAdd').style.display = fpCfg.teams.length >= 6 ? 'none' : 'block';
+  $('#fpCats').innerHTML = FP_CATS.map(c => `<button class="fpcat${fpCfg.cats.includes(c.k) ? ' on' : ''}" data-fpcat="${c.k}"><i>${c.ic}</i><b>${esc(c.n)}</b>${c.note ? `<small>${esc(c.note)}</small>` : ''}</button>`).join('');
+  $('#fpCatInfo').textContent = fpCfg.cats.length ? `${fpCfg.cats.length} von ${FP_CATS.length} gewählt · ${fpCfg.cats.reduce((s, k) => s + FP_WORDS[k].length, 0)} Begriffe` : 'Mindestens eine Kategorie wählen';
+  $('#fpSVal').textContent = fpCfg.secs;
+  $('#fpGVal').textContent = fpCfg.goal;
+  $('#fpSwDice').classList.toggle('on', fpCfg.dice);
+  $('#fpSwSound').classList.toggle('on', fpCfg.sound);
+  $('#fpSwVibe').classList.toggle('on', fpCfg.vibe);
+  $('#fpResume').style.display = fpActive() ? '' : 'none';
+  $('#fpStart').textContent = fpActive() ? 'Neues Spiel starten' : "Los geht's";
+  fpCheck();
+}
+function fpCheck() { $('#fpStart').disabled = fpCfg.teams.filter(n => n.trim()).length < 2 || !fpCfg.cats.length; }
+$('#fpCats').onclick = e => {
+  const b = e.target.closest('[data-fpcat]'); if (!b) return;
+  const k = b.dataset.fpcat, i = fpCfg.cats.indexOf(k);
+  if (i < 0) fpCfg.cats.push(k); else fpCfg.cats.splice(i, 1);
+  fpSave(); fpRenderSetup();
+};
+$('#fpAll').onclick = () => { fpCfg.cats = FP_CATS.filter(c => c.k !== 'ue18' || fpCfg.cats.includes('ue18')).map(c => c.k); fpSave(); fpRenderSetup(); };
+$('#fpNone').onclick = () => { fpCfg.cats = []; fpSave(); fpRenderSetup(); };
+$('#fpTAdd').onclick = () => { if (fpCfg.teams.length < 6) { fpCfg.teams.push(''); fpSave(); fpRenderSetup(); $$('#fpTList input').pop().focus(); } };
+$('#fpSMinus').onclick = () => { fpCfg.secs = FP_TIMES[Math.max(0, FP_TIMES.indexOf(fpCfg.secs) - 1)]; fpSave(); fpRenderSetup(); };
+$('#fpSPlus').onclick = () => { fpCfg.secs = FP_TIMES[Math.min(FP_TIMES.length - 1, FP_TIMES.indexOf(fpCfg.secs) + 1)]; fpSave(); fpRenderSetup(); };
+$('#fpGMinus').onclick = () => { fpCfg.goal = FP_GOALS[Math.max(0, FP_GOALS.indexOf(fpCfg.goal) - 1)]; fpSave(); fpRenderSetup(); };
+$('#fpGPlus').onclick = () => { fpCfg.goal = FP_GOALS[Math.min(FP_GOALS.length - 1, FP_GOALS.indexOf(fpCfg.goal) + 1)]; fpSave(); fpRenderSetup(); };
+$('#fpSwDice').onclick = () => { fpCfg.dice = !fpCfg.dice; fpSave(); fpRenderSetup(); };
+$('#fpSwSound').onclick = () => { fpCfg.sound = !fpCfg.sound; fpSave(); fpRenderSetup(); };
+$('#fpSwVibe').onclick = () => { fpCfg.vibe = !fpCfg.vibe; fpSave(); fpRenderSetup(); if (fpCfg.vibe) buzz(30); };
+$('#fpResume').onclick = () => show('fpGame');
+$('#fpRulesClose').onclick = () => $('#fpRulesOv').classList.remove('on');
+$('#fpRulesOv').onclick = e => { if (e.target.id === 'fpRulesOv') e.currentTarget.classList.remove('on'); };
+$('#fpStart').onclick = () => {
+  ac();
+  fpStopClock();
+  fp.teams = fpCfg.teams.map(t => t.trim()).filter(Boolean).map(name => ({ name, score: 0 }));
+  Object.assign(fp, { turn: 0, round: 1, phase: 'ready', card: null, started: true, over: false });
+  show('fpGame');
+};
+
+/* ---------- Karten ---------- */
+function fpDraw() {
+  const k = pick(fpCfg.cats), all = FP_WORDS[k];
+  let used = Array.isArray(fpCfg.used[k]) ? fpCfg.used[k] : [];
+  let free = all.map((_, i) => i).filter(i => !used.includes(i));
+  if (free.length < 5) { used = []; free = all.map((_, i) => i); }
+  const idx = shuffle(free).slice(0, 5);
+  fpCfg.used[k] = used.concat(idx); fpSave();
+  fp.card = { k, words: idx.map(i => all[i]) };
+  fp.got = [false, false, false, false, false];
+}
+
+/* ---------- Ablauf ---------- */
+function fpStopClock() { if (fp.iv) { clearInterval(fp.iv); fp.iv = null; } }
+function fpRoll() {
+  ac(); fp.phase = 'roll'; fp.die = pick(FP_DIE);
+  let n = 0;
+  const step = () => {
+    if (!$('#fpGame').classList.contains('on') || fp.phase !== 'roll') return;
+    if (n < 9) { fp.rollFace = pick([0, 1, 2]); fpRender(); fpTone(500 + Math.random() * 500, .04, .1, 'triangle'); n++; setTimeout(step, 60 + n * 12); }
+    else { fp.phase = 'rolled'; fpTone(660, .1, .14); fpBuzz(40); fpRender(true); }
+  };
+  step();
+}
+function fpGo() {
+  ac(); fp.phase = 'count'; let c = 3;
+  const step = () => {
+    if (!$('#fpGame').classList.contains('on') || fp.phase !== 'count') return;
+    if (c > 0) { fp.countN = c; fpRender(true); fpTone(700, .07, .14); fpBuzz(20); c--; setTimeout(step, 700); }
+    else { fpTone(523, .12, .14); fpTone(784, .4, .14, 'triangle', .1); fpBuzz(80); fpDraw(); fpRun(fpCfg.secs * 1000, true); }
+  };
+  step();
+}
+function fpRun(ms, fresh) {
+  fp.phase = 'run'; fp.end = Date.now() + ms;
+  tjWake(true);
+  fpRender(fresh);
+  let lastSec = -1;
+  fpStopClock();
+  fp.iv = setInterval(() => {
+    const left = Math.max(0, fp.end - Date.now());
+    fpRing(left);
+    const sec = Math.ceil(left / 1000);
+    if (sec !== lastSec) { lastSec = sec; if (sec <= 5 && sec > 0) fpTone(sec === 1 ? 900 : 700, .06, .12); else if (sec > 0) fpTone(1400, .015, .05, 'square'); }
+    if (left <= 0) fpTimeUp(false);
+  }, 100);
+}
+function fpRing(left) {
+  const r = $('#fpRing'); if (!r) return;
+  r.querySelector('.fg').style.strokeDashoffset = (TJ_RC * (1 - left / (fpCfg.secs * 1000))).toFixed(1);
+  r.querySelector('b').textContent = Math.ceil(left / 1000);
+  r.classList.toggle('low', left < 6000);
+}
+function fpToggle(i) {
+  if (fp.phase !== 'run' && fp.phase !== 'sum') return;
+  fp.got[i] = !fp.got[i];
+  if (fp.got[i]) { fpTone(880, .08, .14); fpTone(1175 + fp.got.filter(Boolean).length * 120, .14, .12, 'sine', .07); fpBuzz(25); }
+  else fpTone(440, .08, .1);
+  if (fp.phase === 'run' && fp.got.every(Boolean)) { fpTimeUp(true); return; }
+  fpRender();
+}
+function fpTimeUp(all) {
+  fpStopClock();
+  fp.phase = 'sum'; fp.allFive = all; tjWake(false);
+  if (all) { fpTone(523, .1, .16); fpTone(659, .1, .16, 'sine', .1); fpTone(784, .1, .16, 'sine', .2); fpTone(1047, .35, .16, 'triangle', .3); fpBuzz([60, 40, 60, 40, 120]); }
+  else { fpTone(392, .3, .18, 'triangle'); fpTone(262, .5, .18, 'triangle', .25); fpBuzz([200, 80, 200]); }
+  fpRender(true);
+}
+const fpGain = () => Math.max(0, fp.got.filter(Boolean).length - (fpCfg.dice ? fp.die : 0));
+function fpBook() {
+  const cur = fp.teams[fp.turn];
+  fp.gain = fpGain(); cur.score += fp.gain;
+  fp.turn++;
+  if (fp.turn >= fp.teams.length) {
+    fp.turn = 0;
+    if (fp.teams.some(t => t.score >= fpCfg.goal)) { fpEnd(); return; }
+    fp.round++;
+  }
+  fp.phase = 'ready'; fp.card = null; fpRender(true);
+}
+function fpEnd() {
+  fp.over = true; fp.phase = 'over'; fpRender();
+  const r = [...fp.teams].sort((a, b) => b.score - a.score);
+  const tie = r.length > 1 && r[0].score === r[1].score;
+  setTimeout(() => showWin(tie ? 'Unentschieden!' : `${r[0].name} gewinnt!`, r.map(t => `${t.name} ${t.score}`).join(' · '), 'fpSetup', false), 300);
+}
+function fpHalt() {
+  if (fp.phase === 'run') { fp.rem = Math.max(0, fp.end - Date.now()); fpStopClock(); fp.phase = 'pause'; tjWake(false); }
+  else if (fp.phase === 'count') fp.phase = fpCfg.dice ? 'rolled' : 'ready';
+  else if (fp.phase === 'roll') fp.phase = 'rolled';
+}
+
+/* ---------- Anzeige ---------- */
+const FP_PIPS = { 0: [], 1: [4], 2: [0, 8] };
+const fpDieHtml = (v, cls = '') => `<div class="fpdie${cls}">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(p => `<i${FP_PIPS[v].includes(p) ? ' class="p"' : ''}></i>`).join('')}</div>`;
+function fpDieText(v) {
+  return v === 0 ? 'Glück gehabt: Alle Begriffe zählen.' : v === 1 ? 'Ein erratener Begriff wird abgezogen.' : 'Zwei erratene Begriffe werden abgezogen.';
+}
+function fpRender(animate) {
+  const st = $('#fpStage'), A = animate ? ' in' : '', T = fp.teams, cur = T[fp.turn];
+  const g = fpCfg.goal;
+  $('#fpScore').style.gridTemplateColumns = `repeat(${T.length > 3 ? 3 : T.length},1fr)`;
+  $('#fpScore').innerHTML = T.map((t, i) => `<div class="${i === fp.turn && fp.phase !== 'over' ? 'on' : ''}"><p><b>${esc(t.name)}</b><span>${t.score}</span></p><em><s style="width:${Math.min(100, t.score / g * 100).toFixed(1)}%"></s></em></div>`).join('');
+  const leader = T.find(t => t.score >= g);
+  const roundLbl = `Runde ${fp.round} · Ziel ${g} Punkte`;
+  if (fp.phase === 'ready' || fp.phase === 'over') {
+    const over = fp.phase === 'over';
+    const hint = over ? 'Neues Spiel mit denselben Teams?'
+      : leader ? `${esc(leader.name)} hat das Ziel erreicht. Die Runde wird noch zu Ende gespielt, damit alle gleich oft dran waren.`
+      : 'Wer erklärt diesmal? Nehmt am besten jemanden, der noch nicht dran war. Die anderen Teams schauen mit.';
+    st.innerHTML = `<div class="tjlbl">${over ? 'Spiel vorbei' : roundLbl}</div>
+      <div class="tjtxt${A}">${over ? 'Fertig!' : esc(cur.name) + ' ist dran'}</div>
+      <p class="tjsub">${hint}</p>
+      <button class="big" id="fpGo">${over ? 'Revanche' : fpCfg.dice ? 'Würfeln' : `Los – ${fpCfg.secs} Sekunden`}</button>`;
+    $('#fpGo').onclick = () => {
+      if (over) { fp.teams.forEach(t => t.score = 0); Object.assign(fp, { turn: 0, round: 1, over: false, phase: 'ready' }); fpRender(true); return; }
+      if (fpCfg.dice) fpRoll(); else { fp.die = 0; fpGo(); }
+    };
+  } else if (fp.phase === 'roll' || fp.phase === 'rolled') {
+    const done = fp.phase === 'rolled';
+    st.innerHTML = `<div class="tjlbl">${esc(cur.name)} · Würfel</div>
+      <div class="fpdiewrap">${fpDieHtml(done ? fp.die : fp.rollFace, done ? ' land' : ' shake')}</div>
+      <div class="fpdiev${done ? A : ''}">${done ? (fp.die ? '−' + fp.die : '0') : '&nbsp;'}</div>
+      <p class="tjsub">${done ? fpDieText(fp.die) : '&nbsp;'}</p>
+      <button class="big" id="fpGo"${done ? '' : ' disabled'}>Los – ${fpCfg.secs} Sekunden</button>`;
+    $('#fpGo').onclick = fpGo;
+  } else if (fp.phase === 'count') {
+    st.innerHTML = `<div class="tjlbl">${esc(cur.name)} · Erklärer bereit?</div><div class="tjtxt tjcount${A}">${fp.countN}</div>`;
+  } else if (fp.phase === 'pause') {
+    st.innerHTML = `<div class="tjlbl">${esc(cur.name)} · Pause</div>
+      <div class="tjtxt${A}">Pausiert</div>
+      <p class="tjsub">Noch ${Math.ceil(fp.rem / 1000)} Sekunden. Die Karte bleibt geheim, bis es weitergeht.</p>
+      <button class="big" id="fpResumeRun">Weiter</button>`;
+    $('#fpResumeRun').onclick = () => fpRun(fp.rem, true);
+  } else {
+    const c = fp.card, cat = fpCat(c.k), sum = fp.phase === 'sum';
+    const n = fp.got.filter(Boolean).length, d = fpCfg.dice ? fp.die : 0;
+    const words = c.words.map((w, i) => `<button class="fpw${fp.got[i] ? ' done' : ''}${A}" data-fpw="${i}" style="animation-delay:${animate ? i * 45 : 0}ms"><i>${fp.got[i] ? '✓' : i + 1}</i><span>${esc(w)}</span></button>`).join('');
+    const head = sum
+      ? `<div class="tjlbl">${esc(cur.name)} · ${fp.allFive ? 'Alle fünf!' : 'Zeit um!'}</div>`
+      : `<div class="tjhead"><span class="fpdmini">${d ? '−' + d : ''}</span><div class="tjlbl">${esc(cur.name)}</div><div class="tjring" id="fpRing"><svg viewBox="0 0 56 56"><circle class="bg" cx="28" cy="28" r="24"/><circle class="fg" cx="28" cy="28" r="24" stroke-dasharray="${TJ_RC}"/></svg><b></b></div></div>`;
+    st.innerHTML = `${head}
+      <div class="fpcard${A}"><div class="fpcath">${cat.ic} ${esc(cat.n)}</div>${words}</div>
+      ${sum ? `<p class="fpcalc">${n} erraten${d ? ` − ${d} Würfel` : ''} = <b>${fpGain()} ${fpGain() === 1 ? 'Punkt' : 'Punkte'}</b></p>
+      <p class="tjsub" style="margin:0 0 8px">Vertippt? Begriffe hier noch an- oder abhaken.</p>
+      <button class="big" id="fpBook">Eintragen</button>` : `<p class="espts">${n} von 5 · antippen, wenn erraten</p>`}`;
+    $$('#fpStage [data-fpw]').forEach(b => b.onclick = () => fpToggle(+b.dataset.fpw));
+    if (sum) $('#fpBook').onclick = fpBook;
+    else fpRing(Math.max(0, fp.end - Date.now()));
+  }
+  $('#fpHint').textContent = fp.phase === 'run' ? 'Begriff nicht nennen, auch keine Teile davon. Kein Zeigen, kein Buchstabieren.' : '';
+}
+
 /* ---------- Konfetti (für alle Siege) ---------- */
 function confetti() {
   const cv = document.createElement('canvas'), dpr = window.devicePixelRatio || 1;
@@ -2357,6 +2728,8 @@ show = id => {
   if (id === 'tjSetup') tjRenderSetup();
   if (id === 'esSetup') esRenderSetup();
   if (id === 'esGame') esRender(); else esHalt();
+  if (id === 'fpSetup') fpRenderSetup();
+  if (id === 'fpGame') fpRender(); else fpHalt();
   if (id === 'tjGame') { tjRender(); if (tj.phase === 'stop' || tj.phase === 'run') tjWake(true); }
   else tjHalt();
 };
