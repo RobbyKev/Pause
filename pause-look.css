@@ -87,6 +87,9 @@ input[type=text],input[type=number],input:not([type]),textarea,select{background
   .back-btn,.btn{transition:none;}
 }
 
+
+/* Nichts darf seitlich überstehen (iPhone: sonst lässt sich die Seite zur Seite ziehen) */
+html,body{overflow-x:hidden;max-width:100%;}
 /* ===== Startseite ===== */
 #startScreen{display:block!important;padding:0!important;background:var(--bg)!important;overflow-x:hidden!important;overscroll-behavior:none;touch-action:pan-y;}
 #startScreen.hidden{display:none!important;}
