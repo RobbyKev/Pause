@@ -321,7 +321,7 @@ async function getGeminiKeyFromFB(){
 
 console.log('Firebase Pause: verbunden ✓');
 </script>
-<link rel="stylesheet" href="pause-look.css">
+<link rel="stylesheet" href="pause-look.css?v=20261218">
 </head>
 <body>
 <!-- STARTSCREEN -->
@@ -812,7 +812,7 @@ console.log('Firebase Pause: verbunden ✓');
 <div class="overlay" id="ov-messenger"><div class="ov-hdr"><div class="ov-title">💬 Messenger</div><button class="ov-close" onclick="closeOv('messenger')">✕</button></div><div class="ov-body" style="padding:0;align-items:stretch;" id="ob-messenger"></div></div>
 
 <!-- Generic Sub-Frame Overlay -->
-<div id="subFrameWrap" style="display:none;position:fixed;inset:0;z-index:1000;background:var(--bg);flex-direction:column;">
+<div id="subFrameWrap" style="display:none;position:fixed;inset:0;overflow:hidden;z-index:1000;background:var(--bg);flex-direction:column;">
   <iframe id="subFrame" src="" style="border:none;width:100%;height:100%;flex:1;" allow="accelerometer; gyroscope; autoplay; screen-wake-lock" allowfullscreen></iframe>
   <button id="subFrameClose" onclick="closeSubFrame()" aria-label="Zurück zu Pause" style="display:none;position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:1001;padding:.55rem .9rem;border-radius:999px;border:1px solid var(--border);background:rgba(28,28,46,.88);color:var(--text);font:500 .8rem 'DM Sans',sans-serif;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)">← Pause</button>
 </div>
