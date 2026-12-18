@@ -478,6 +478,70 @@ body[data-scr=hub]::before{background:radial-gradient(40% 25% at 12% 6%,#ff7a2fa
 #party .boom{background:#f03e3e;color:#fff;border-radius:26px;padding:26px;text-align:center;box-shadow:0 14px 34px -14px #f03e3e}
 @media (prefers-reduced-motion:no-preference){#party .pbomb{animation:tick .7s ease-in-out infinite alternate}#party .pbomb .spark{animation:fl .3s ease-in-out infinite alternate;transform-origin:178px 36px}@keyframes tick{to{transform:scale(1.04) rotate(-2deg)}}@keyframes fl{to{opacity:.45;transform:scale(.8)}}}
 @media (prefers-reduced-transparency:reduce){.sec,.stage,.gt,.hero,#party .panel,#party .tap,#party .pcard{-webkit-backdrop-filter:none;backdrop-filter:none;background:#1f1d28}}
+/* ===== Hochstapler ===== */
+.hsboard{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.hspl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:9px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:border-color .2s,opacity .2s}
+.hspl.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--card))}
+.hspl.bust{opacity:.55}
+.hspl .nm{font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px;min-width:0}
+.hspl .nm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hspl .nm i{font-style:normal;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--card2);color:var(--mut);flex:none}
+.hspl .nm i.ok{background:color-mix(in srgb,#51cf66 25%,transparent);color:#8ce99a}
+.hspl .nm i.x{background:color-mix(in srgb,#ff6b6b 25%,transparent);color:#ffa8a8}
+.hspl .tot{font-family:Rubik,system-ui,sans-serif;font-weight:800;font-size:18px;text-align:right}
+.hspl .tot small{display:block;font-family:-apple-system,system-ui,sans-serif;font-weight:600;font-size:10.5px;color:var(--mut)}
+.hspl .mini{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:3px;min-height:4px}
+.hspl .bar{grid-column:1/-1;height:3px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
+.hspl .bar s{display:block;height:100%;background:var(--c)}
+.hscard{--k:#888;--kt:#fff;position:relative;flex:none;width:56px;height:80px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;color:var(--kt);
+ background:linear-gradient(155deg,color-mix(in srgb,var(--k) 82%,#fff),var(--k) 45%,color-mix(in srgb,var(--k) 72%,#000));
+ border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 16px -8px rgba(0,0,0,.7);
+ font-family:Rubik,system-ui,sans-serif;font-weight:800;font-size:30px;line-height:1}
+.hscard svg{position:absolute;width:13px;height:13px;top:6px;left:6px}
+.hscard svg+svg{top:auto;left:auto;bottom:6px;right:6px;transform:rotate(180deg)}
+.hscard.sp{--k:#2a2638;--kt:#ffd43b;border-color:#ffd43b80;background:radial-gradient(circle at 50% 35%,#3d3752,#1d1a27)}
+.hscard.sp svg{position:static;width:30px;height:30px}
+.hscard.sp b{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.04em;font-weight:700;color:#ffe066}
+.hscard.mini{width:22px;height:31px;border-radius:6px;font-size:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.hscard.mini svg{display:none}
+.hscard.mini.sp svg{display:block;width:14px;height:14px}
+.hscard.mini.sp b{display:none}
+.hscard.new{animation:hsIn .45s cubic-bezier(.2,.9,.3,1.25) both}
+.hscard.dup{animation:hsShake .5s;outline:3px solid #ff6b6b;outline-offset:2px}
+.hscard.gone{opacity:.25}
+@keyframes hsIn{from{transform:translateY(-36px) rotateY(90deg) scale(.7);opacity:0}}
+@keyframes hsShake{20%,60%{transform:translateX(-6px) rotate(-4deg)}40%,80%{transform:translateX(6px) rotate(4deg)}}
+.hsstage{padding:14px 12px 16px}
+.hswho{font-family:Rubik,system-ui,sans-serif;font-weight:800;font-size:22px;margin-bottom:2px}
+.hssub{color:var(--mut);font-size:13px;margin-bottom:12px}
+.hshand{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;min-height:84px;margin-bottom:12px;perspective:600px}
+.hshand.fall .hscard{animation:hsFall .7s ease-in both}
+.hshand.fall .hscard:nth-child(2n){animation-delay:.05s}
+@keyframes hsFall{30%{transform:rotate(-8deg)}to{transform:translateY(40px) rotate(25deg);opacity:.3}}
+.hsempty{color:var(--mut2);font-size:13px;align-self:center}
+.hsinfo{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:12px}
+.hsinfo span{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--card2)}
+.hsinfo span.b{background:color-mix(in srgb,var(--c) 30%,transparent)}
+.hsrisk{margin:0 auto 14px;max-width:320px;text-align:left}
+.hsrisk p{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-bottom:5px}
+.hsrisk p b{color:var(--txt)}
+.hsrisk em{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.hsrisk em s{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#51cf66,#ffd43b 45%,#ff6b6b);transition:width .4s}
+.hsbtns{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}
+.hsbtns button{padding:15px 8px;border-radius:20px;font-weight:700;font-size:16px;background:var(--card2);border:1px solid var(--line)}
+.hsbtns button.p{background:var(--c);color:#fff;border-color:color-mix(in srgb,#fff 25%,var(--c));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px -10px var(--c)}
+.hsbtns button:disabled{opacity:.4}
+.hsbtns.one{grid-template-columns:1fr}
+.hsmsg{font-size:15px;line-height:1.45;margin:0 0 14px}
+.hsmsg b{color:var(--c)}
+.hsmsg.bad{color:#ffa8a8}
+.hstargets{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.hstargets button{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:16px;background:var(--card2);border:1px solid var(--line);font-weight:700}
+.hssum{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:14px;text-align:left}
+.hssum td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.hssum td:last-child{text-align:right;font-weight:800;font-family:Rubik,system-ui,sans-serif;font-size:16px;white-space:nowrap}
+.hssum small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}
+.hsbot{font-size:11px;opacity:.7}
 </style>
 </head>
 <body>
@@ -491,7 +555,7 @@ body[data-scr=hub]::before{background:radial-gradient(40% 25% at 12% 6%,#ff7a2fa
   </div>
   <div class="hero" id="hero"></div>
   <div class="fchips" id="fchips">
-    <button class="on" data-f="">Alle</button><button data-f="erk">Erklären</button><button data-f="rei">Reihum</button><button data-f="blu">Bluffen</button><button data-f="ohne">Ohne Material</button>
+    <button class="on" data-f="">Alle</button><button data-f="erk">Erklären</button><button data-f="rei">Reihum</button><button data-f="blu">Zocken</button><button data-f="ohne">Ohne Material</button>
   </div>
   <div id="hubList"></div>
 </section>
@@ -936,6 +1000,87 @@ body[data-scr=hub]::before{background:radial-gradient(40% 25% at 12% 6%,#ff7a2fa
       <li>Wie oft das passiert, stellst du unter „Aktionen und Regeln“ ein.</li>
     </ul>
     <button class="big" style="margin-top:18px" id="tjRulesClose">Alles klar</button>
+  </div>
+</div>
+
+<!-- ============ HOCHSTAPLER: SETUP ============ -->
+<section class="screen" id="hsSetup">
+  <div class="top">
+    <button class="back" data-open="hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Spielrunde</button>
+    <h1>Hochstapler</h1>
+    <button class="iconbtn" data-hsrules aria-label="Regeln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg></button>
+  </div>
+  <button class="resume" id="hsResume">Zurück zum laufenden Spiel</button>
+  <div class="sec">
+    <h2>Mitspielende</h2>
+    <p class="intro" style="margin:-4px 0 12px">Das Handy liegt in der Mitte, alle sehen alles.</p>
+    <div class="players" id="hsPList"></div>
+    <button class="add" id="hsPAdd">+ Person hinzufügen</button>
+    <div class="row" style="margin-top:8px">
+      <div>Computer spielt mit<small>Zum Üben oder zu zweit</small></div>
+      <div class="step"><button id="hsBMinus">−</button><output id="hsBVal">0</output><button id="hsBPlus">+</button></div>
+    </div>
+  </div>
+  <div class="sec">
+    <h2>Spielweise</h2>
+    <div class="seg">
+      <button class="opt" data-hsmode="wechsel"><b>Abwechselnd</b><span>Eine Karte, dann ist der Nächste dran</span></button>
+      <button class="opt" data-hsmode="stueck"><b>Am Stück</b><span>Ziehen, bis du stoppst oder einstürzt</span></button>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="row">
+      <div>Ziel<small>Punkte zum Sieg</small></div>
+      <div class="step"><button id="hsGMinus">−</button><output id="hsGVal">150</output><button id="hsGPlus">+</button></div>
+    </div>
+    <div class="row"><div>Risiko-Anzeige<small>Wie wahrscheinlich die nächste Karte schadet</small></div><button class="sw" id="hsSwRisk" aria-label="Risiko-Anzeige"></button></div>
+    <div class="row"><div>Sonderkarten<small>Stern, Sturm und Dieb im Stapel</small></div><button class="sw" id="hsSwSpecial" aria-label="Sonderkarten"></button></div>
+    <div class="row"><div>Töne</div><button class="sw" id="hsSwSound" aria-label="Töne"></button></div>
+    <div class="row"><div>Vibration</div><button class="sw" id="hsSwVibe" aria-label="Vibration"></button></div>
+  </div>
+  <button class="big" id="hsStart">Los geht's</button>
+</section>
+
+<!-- ============ HOCHSTAPLER: SPIEL ============ -->
+<section class="screen" id="hsGame">
+  <div class="top">
+    <button class="back" data-open="hsSetup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Einstellungen</button>
+    <h1>Hochstapler</h1>
+    <button class="iconbtn" data-hsrules aria-label="Regeln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg></button>
+  </div>
+  <div class="stage hsstage" id="hsStage"></div>
+  <div class="hsboard" id="hsBoard"></div>
+  <p class="small" id="hsHint"></p>
+</section>
+
+<div class="ov" id="hsRulesOv">
+  <div class="sheet">
+    <h2>So geht Hochstapler</h2>
+    <p>Stapelt Zahlenkarten so hoch es geht. Aber Vorsicht: Kommt eine Zahl doppelt, stürzt dein Turm ein und die Runde bringt dir <b>0 Punkte</b>.</p>
+    <h3>Ablauf</h3>
+    <ul>
+      <li>Im Stapel sind die Zahlen 1 bis 10, jede in fünf Farben.</li>
+      <li>Wer dran ist, tippt <b>Karte ziehen</b> oder <b>Stopp</b>. Stopp sichert die Summe deiner Karten.</li>
+      <li>Ziehst du eine Zahl, die du in dieser Runde schon hast: eingestürzt.</li>
+      <li>Die Runde endet, wenn alle gestoppt haben oder eingestürzt sind.</li>
+    </ul>
+    <h3>Bonus</h3>
+    <ul>
+      <li><b>Treppe:</b> mindestens drei Zahlen in Folge, z. B. 4, 5, 6. Drei Stufen +5, jede weitere Stufe noch einmal +5.</li>
+      <li><b>Regenbogen:</b> alle fünf Farben im Turm: +10.</li>
+      <li><b>Mutigster Turm:</b> wer die höchste Rundensumme hat (ohne Einsturz): +5.</li>
+    </ul>
+    <h3>Sonderkarten</h3>
+    <ul>
+      <li><b>Stern:</b> Joker. Füllt eine Lücke in der Treppe oder zählt als fehlende Farbe. Bringt selbst 0 Punkte und ist nie doppelt.</li>
+      <li><b>Sturm:</b> Alle anderen, die noch im Spiel sind, müssen sofort eine Karte ziehen.</li>
+      <li><b>Dieb:</b> Klau die höchste Karte von jemand anderem, die du selbst noch nicht hast. Auch wer schon gestoppt hat, ist nicht sicher.</li>
+    </ul>
+    <h3>Ende</h3>
+    <p>Wer nach einer Runde das Ziel (Standard 150) erreicht hat, gewinnt. Erreichen es mehrere, gewinnt die höchste Punktzahl.</p>
+    <h3>Spielweise</h3>
+    <p><b>Abwechselnd:</b> Alle ziehen reihum je eine Karte, das ist spannender. <b>Am Stück:</b> Jede Person spielt ihren ganzen Zug, dann geht das Handy weiter.</p>
+    <button class="big" style="margin-top:18px" id="hsRulesClose">Alles klar</button>
   </div>
 </div>
 
@@ -2836,6 +2981,349 @@ show = id => {
 };
 
 /* ===================== Partyspiele (aus „Schaffst du's?“) ===================== */
+/* ===================== HOCHSTAPLER (eigenes Karten-Zockspiel) ===================== */
+(function () {
+  const HS_SUITS = [
+    { n: 'Sonne', k: '#fcc419', kt: '#3d2c00', ic: '<circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>' },
+    { n: 'Flamme', k: '#fa5252', kt: '#fff', ic: '<path fill="currentColor" d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 .5 2 1.5 3 3 3-.5-3-1-5 0-8z"/>' },
+    { n: 'Blatt', k: '#40c057', kt: '#fff', ic: '<path fill="currentColor" d="M4 20C4 10 10 4 21 3c-1 11-7 17-17 17z"/><path d="M4 20l9-9" stroke="#0004" stroke-width="2" stroke-linecap="round"/>' },
+    { n: 'Welle', k: '#339af0', kt: '#fff', ic: '<path d="M2 9c3.3-3 6.7-3 10 0s6.7 3 10 0M2 16c3.3-3 6.7-3 10 0s6.7 3 10 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>' },
+    { n: 'Mond', k: '#9775fa', kt: '#fff', ic: '<path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>' }
+  ];
+  const HS_SP = {
+    stern: { n: 'STERN', ic: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z"/></svg>' },
+    sturm: { n: 'STURM', ic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg>' },
+    dieb: { n: 'DIEB', ic: '<svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M1.5 9.5C4.5 7 9 7 12 9c3-2 7.5-2 10.5.5-.5 5-3.5 7-6 7-2 0-3-1.8-4.5-1.8S9.5 16.5 7.5 16.5c-2.5 0-5.5-2-6-7zm5 1.2a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 0 0-3.6 0zm7.4 0a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 0 0-3.6 0z"/></svg>' }
+  };
+  const HS_GOALS = [50, 100, 150, 200, 250, 300];
+  const HS_BOTS = ['Robo', 'Chip', 'Bit'];
+  const HSKEY = 'tischgames_hochstapler';
+  const H = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  let names = null;
+  try { names = JSON.parse(localStorage.getItem('spielrunde_namen')); } catch (e) {}
+  if (!Array.isArray(names) || !names.length) names = ['Uli', 'Kevin'];
+  let hsCfg = { names: names.slice(0, 8), bots: 0, mode: 'wechsel', goal: 150, risk: true, special: true, sound: true, vibe: true };
+  try { Object.assign(hsCfg, JSON.parse(localStorage.getItem(HSKEY) || '{}')); } catch (e) {}
+  if (!Array.isArray(hsCfg.names) || !hsCfg.names.length) hsCfg.names = ['Uli', 'Kevin'];
+  if (!HS_GOALS.includes(hsCfg.goal)) hsCfg.goal = 150;
+  hsCfg.bots = Math.max(0, Math.min(3, hsCfg.bots | 0));
+  if (hsCfg.mode !== 'stueck') hsCfg.mode = 'wechsel';
+  const hsSave = () => { try { localStorage.setItem(HSKEY, JSON.stringify(hsCfg)); } catch (e) {} };
+  const snd = (...a) => { if (hsCfg.sound) tone(...a); };
+  const vib = ms => { if (hsCfg.vibe) buzz(ms); };
+
+  let hs = { players: [], round: 1, cur: 0, draw: [], discard: [], phase: 'turn', msg: '', bad: false, newId: -1, dupId: -1, last: '', started: false, over: false, busy: false, botT: null, sum: [], auto: null, targets: [] };
+  const hsActive = () => hs.started && !hs.over;
+
+  /* ---------- Setup ---------- */
+  function hsRenderSetup() {
+    const list = $('#hsPList'); list.innerHTML = '';
+    hsCfg.names.forEach((n, i) => {
+      const r = document.createElement('div'); r.className = 'prow';
+      r.innerHTML = `<input maxlength="14" placeholder="Name ${i + 1}"><button class="x" aria-label="Entfernen">×</button>`;
+      const inp = r.querySelector('input'); inp.value = n;
+      inp.oninput = () => { hsCfg.names[i] = inp.value; hsSave(); hsCheck(); };
+      const x = r.querySelector('.x');
+      x.style.visibility = hsCfg.names.length > 1 ? 'visible' : 'hidden';
+      x.onclick = () => { hsCfg.names.splice(i, 1); hsSave(); hsRenderSetup(); };
+      list.appendChild(r);
+    });
+    $('#hsPAdd').style.display = hsCfg.names.length >= 8 ? 'none' : 'block';
+    $('#hsBVal').textContent = hsCfg.bots;
+    $('#hsGVal').textContent = hsCfg.goal;
+    $$('[data-hsmode]').forEach(b => b.classList.toggle('on', b.dataset.hsmode === hsCfg.mode));
+    $('#hsSwRisk').classList.toggle('on', hsCfg.risk);
+    $('#hsSwSpecial').classList.toggle('on', hsCfg.special);
+    $('#hsSwSound').classList.toggle('on', hsCfg.sound);
+    $('#hsSwVibe').classList.toggle('on', hsCfg.vibe);
+    $('#hsResume').style.display = hsActive() ? '' : 'none';
+    $('#hsStart').textContent = hsActive() ? 'Neues Spiel starten' : "Los geht's";
+    hsCheck();
+  }
+  function hsCheck() {
+    const h = hsCfg.names.filter(n => n.trim()).length;
+    $('#hsStart').disabled = h < 1 || h + hsCfg.bots < 2;
+  }
+  $('#hsPAdd').onclick = () => { if (hsCfg.names.length < 8) { hsCfg.names.push(''); hsSave(); hsRenderSetup(); $$('#hsPList input').pop().focus(); } };
+  $('#hsBMinus').onclick = () => { hsCfg.bots = Math.max(0, hsCfg.bots - 1); hsSave(); hsRenderSetup(); };
+  $('#hsBPlus').onclick = () => { hsCfg.bots = Math.min(3, hsCfg.bots + 1); hsSave(); hsRenderSetup(); };
+  $('#hsGMinus').onclick = () => { hsCfg.goal = HS_GOALS[Math.max(0, HS_GOALS.indexOf(hsCfg.goal) - 1)]; hsSave(); hsRenderSetup(); };
+  $('#hsGPlus').onclick = () => { hsCfg.goal = HS_GOALS[Math.min(HS_GOALS.length - 1, HS_GOALS.indexOf(hsCfg.goal) + 1)]; hsSave(); hsRenderSetup(); };
+  $$('[data-hsmode]').forEach(b => b.onclick = () => { hsCfg.mode = b.dataset.hsmode; hsSave(); hsRenderSetup(); });
+  $('#hsSwRisk').onclick = () => { hsCfg.risk = !hsCfg.risk; hsSave(); hsRenderSetup(); };
+  $('#hsSwSpecial').onclick = () => { hsCfg.special = !hsCfg.special; hsSave(); hsRenderSetup(); };
+  $('#hsSwSound').onclick = () => { hsCfg.sound = !hsCfg.sound; hsSave(); hsRenderSetup(); };
+  $('#hsSwVibe').onclick = () => { hsCfg.vibe = !hsCfg.vibe; hsSave(); hsRenderSetup(); if (hsCfg.vibe) buzz(30); };
+  $('#hsResume').onclick = () => show('hsGame');
+  $('#hsRulesClose').onclick = () => $('#hsRulesOv').classList.remove('on');
+  $('#hsRulesOv').onclick = e => { if (e.target.id === 'hsRulesOv') e.currentTarget.classList.remove('on'); };
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-hsrules]')) $('#hsRulesOv').classList.add('on');
+    if (e.target.closest('[data-sr="hs"],[data-open="hsSetup"]')) { hsStopBot(); hsRenderSetup(); }
+  });
+  $('#hsStart').onclick = () => {
+    ac(); hsStopBot();
+    const pl = hsCfg.names.map(n => n.trim()).filter(Boolean).map(name => ({ name, bot: false }));
+    for (let i = 0; i < hsCfg.bots; i++) pl.push({ name: HS_BOTS[i], bot: true });
+    hs.players = pl.map(p => Object.assign(p, { total: 0, cards: [], state: 'play' }));
+    Object.assign(hs, { round: 1, started: true, over: false, draw: hsDeck(), discard: [], sum: [] });
+    hsNewRound();
+    show('hsGame');
+  };
+
+  /* ---------- Karten ---------- */
+  function hsDeck() {
+    const d = []; let id = 0;
+    for (let n = 1; n <= 10; n++) for (let s = 0; s < 5; s++) d.push({ id: id++, t: 'n', n, s });
+    if (hsCfg.special) {
+      ['stern', 'stern', 'stern', 'sturm', 'sturm', 'sturm', 'dieb', 'dieb'].forEach(t => d.push({ id: id++, t }));
+    }
+    return mix(d);
+  }
+  function hsTake() {
+    if (!hs.draw.length) {
+      hs.draw = mix(hs.discard); hs.discard = [];
+      if (!hs.draw.length) hs.draw = hsDeck();
+      hs.last = 'Ablagestapel neu gemischt';
+    }
+    return hs.draw.pop();
+  }
+  const hsHas = (p, n) => p.cards.some(c => c.t === 'n' && c.n === n);
+  function hsEval(p) {
+    const nums = p.cards.filter(c => c.t === 'n'), J = p.cards.filter(c => c.t === 'stern').length;
+    const sum = nums.reduce((s, c) => s + c.n, 0);
+    const have = new Set(nums.map(c => c.n));
+    let stair = 0;
+    if (nums.length) {
+      for (let a = 1; a <= 10; a++) for (let b = a; b <= 10; b++) {
+        let miss = 0; for (let k = a; k <= b; k++) if (!have.has(k)) miss++;
+        if (miss <= J && miss < b - a + 1) stair = Math.max(stair, b - a + 1);
+      }
+    }
+    const stairB = stair >= 3 ? (stair - 2) * 5 : 0;
+    const cols = new Set(nums.map(c => c.s)).size;
+    const rainbow = nums.length && cols + J >= 5;
+    const score = sum + stairB + (rainbow ? 10 : 0);
+    return { sum, stair, stairB, rainbow, cols, score };
+  }
+  function hsRisk(p) {
+    const pile = hs.draw.length ? hs.draw : hs.discard;
+    if (!pile.length) return 0;
+    return pile.filter(c => c.t === 'n' && hsHas(p, c.n)).length / pile.length;
+  }
+  const hsDesc = c => c.t === 'n' ? `eine ${c.n}` : c.t === 'stern' ? 'einen Stern' : c.t === 'sturm' ? 'einen Sturm' : 'einen Dieb';
+  /* zieht eine Karte für p; Sonderkarten im Sturm verpuffen */
+  function hsDrawFor(p, storm) {
+    const c = hsTake();
+    if (c.t === 'n') {
+      const bust = hsHas(p, c.n);
+      p.cards.push(c);
+      if (bust) { p.state = 'bust'; hs.dupId = c.id; }
+      return { c, bust };
+    }
+    if (c.t === 'stern') { p.cards.push(c); return { c }; }
+    if (storm) { hs.discard.push(c); return { c, fizzle: true }; }
+    hs.discard.push(c);
+    return { c, special: c.t };
+  }
+
+  /* ---------- Ablauf ---------- */
+  function hsNewRound() {
+    hs.players.forEach(p => { hs.discard.push(...p.cards); p.cards = []; p.state = 'play'; });
+    hs.cur = (hs.round - 1) % hs.players.length;
+    Object.assign(hs, { phase: 'turn', msg: '', newId: -1, dupId: -1, last: '', busy: false });
+    hsRender();
+  }
+  function hsStopBot() { clearTimeout(hs.botT); clearTimeout(hs.auto); hs.botT = hs.auto = null; }
+  function hsAdvance(keep) {
+    hs.busy = false; hs.newId = -1;
+    const P = hs.players, me = P[hs.cur];
+    if (!P.some(p => p.state === 'play')) { hsRoundEnd(); return; }
+    if (!(keep && hsCfg.mode === 'stueck' && me.state === 'play')) {
+      let i = hs.cur;
+      do { i = (i + 1) % P.length; } while (P[i].state !== 'play');
+      hs.cur = i;
+    }
+    hs.phase = 'turn'; hs.msg = ''; hs.dupId = -1;
+    hsRender();
+  }
+  function hsMsg(text, bad) {
+    hs.phase = 'msg'; hs.msg = text; hs.bad = !!bad; hs.busy = false;
+    hsRender();
+    const p = hs.players[hs.cur];
+    if (p.bot) {
+      clearTimeout(hs.auto);
+      hs.auto = setTimeout(() => { if (hs.phase === 'msg' && $('#hsGame').classList.contains('on')) hsAdvance(true); }, 2200);
+    }
+  }
+  function hsDraw() {
+    if (hs.phase !== 'turn' || hs.busy) return;
+    ac();
+    const p = hs.players[hs.cur];
+    const r = hsDrawFor(p, false);
+    hs.newId = r.c.id;
+    if (r.bust) {
+      hs.last = `${p.name}: Einsturz bei ${r.c.n}`;
+      snd(330, .18, .2, 'triangle'); snd(220, .3, .2, 'triangle', .15); snd(140, .5, .2, 'sawtooth', .32); vib([120, 60, 220]);
+      hsMsg(`Eingestürzt! Die <b>${r.c.n}</b> lag schon in deinem Turm. Diese Runde gibt es 0 Punkte.`, true);
+      return;
+    }
+    if (r.special === 'sturm') { hsStorm(p); return; }
+    if (r.special === 'dieb') { hsThief(p); return; }
+    if (r.c.t === 'stern') {
+      hs.last = `${p.name} zieht einen Stern`;
+      [784, 988, 1175, 1568].forEach((f, k) => snd(f, .14, .12, 'triangle', k * .07)); vib(40);
+    } else {
+      hs.last = `${p.name} zieht ${r.c.n}`;
+      snd(520 + r.c.n * 45, .09, .15); snd(780 + r.c.n * 45, .12, .1, 'sine', .06); vib(20);
+    }
+    hs.busy = true; hsRender();
+    clearTimeout(hs.auto);
+    hs.auto = setTimeout(() => hsAdvance(true), hsCfg.mode === 'stueck' ? 450 : 900);
+  }
+  function hsStop() {
+    if (hs.phase !== 'turn' || hs.busy) return;
+    const p = hs.players[hs.cur];
+    if (!p.cards.length) return;
+    p.state = 'stop';
+    hs.last = `${p.name} stoppt bei ${hsEval(p).score}`;
+    snd(660, .1, .14); snd(990, .2, .12, 'sine', .1); vib(30);
+    hsAdvance(false);
+  }
+  function hsStorm(p) {
+    const others = [];
+    for (let k = 1; k < hs.players.length; k++) { const o = hs.players[(hs.cur + k) % hs.players.length]; if (o.state === 'play') others.push(o); }
+    for (let i = 0; i < 8; i++) snd(200 + Math.random() * 500, .08, .08, 'sawtooth', i * .05);
+    vib([40, 30, 40, 30, 80]);
+    hs.last = `${p.name} zieht einen Sturm`;
+    if (!others.length) { hsMsg('<b>Sturm!</b> Aber niemand sonst ist mehr im Spiel. Glück gehabt.'); return; }
+    const lines = others.map(o => {
+      const r = hsDrawFor(o, true);
+      if (r.bust) return `${H(o.name)} zieht ${r.c.n}: <b>eingestürzt!</b>`;
+      if (r.fizzle) return `${H(o.name)} zieht ${hsDesc(r.c)}, der verpufft`;
+      return `${H(o.name)} zieht ${hsDesc(r.c)}`;
+    });
+    hsMsg(`<b>Sturm!</b> Alle anderen müssen ziehen:<br>${lines.join('<br>')}`);
+  }
+  function hsThiefTargets(p) {
+    return hs.players.filter(o => o !== p && o.state !== 'bust').map(o => {
+      const c = o.cards.filter(c => c.t === 'n' && !hsHas(p, c.n)).sort((a, b) => b.n - a.n)[0];
+      return c ? { o, c } : null;
+    }).filter(Boolean);
+  }
+  function hsThief(p) {
+    hs.last = `${p.name} zieht einen Dieb`;
+    snd(900, .08, .12, 'square'); snd(600, .12, .1, 'square', .08); vib(40);
+    const t = hsThiefTargets(p);
+    if (!t.length) { hsMsg('<b>Dieb!</b> Aber es gibt nichts, was du klauen kannst.'); return; }
+    if (p.bot || t.length === 1) { hsSteal(p, t.sort((a, b) => b.c.n - a.c.n)[0]); return; }
+    hs.targets = t; hs.phase = 'thief'; hsRender();
+  }
+  function hsSteal(p, t) {
+    t.o.cards = t.o.cards.filter(c => c !== t.c);
+    p.cards.push(t.c); hs.newId = t.c.id;
+    hs.last = `${p.name} klaut ${t.c.n} von ${t.o.name}`;
+    snd(500, .08, .12); snd(1000, .14, .12, 'sine', .08);
+    hsMsg(`<b>Dieb!</b> ${H(p.name)} klaut die <b>${t.c.n}</b> von ${H(t.o.name)}.`);
+  }
+  function hsRoundEnd() {
+    hsStopBot();
+    const P = hs.players;
+    const res = P.map(p => { const e = hsEval(p); return { p, e, pts: p.state === 'bust' ? 0 : e.score, brave: 0 }; });
+    const best = Math.max(...res.map(r => r.pts));
+    if (P.length > 1 && best > 0) res.forEach(r => { if (r.pts === best) { r.brave = 5; r.pts += 5; } });
+    res.forEach(r => { r.p.total += r.pts; });
+    hs.sum = res;
+    hs.phase = 'sum'; hs.busy = false;
+    const max = Math.max(...P.map(p => p.total));
+    if (max >= hsCfg.goal) {
+      hs.over = true; hs.phase = 'over';
+      const r = [...P].sort((a, b) => b.total - a.total);
+      const tie = r.length > 1 && r[0].total === r[1].total;
+      setTimeout(() => showWin(tie ? 'Unentschieden!' : `${r[0].name} gewinnt!`, r.map(p => `${p.name} ${p.total}`).join(' · '), 'hsSetup', false), 400);
+    } else { [523, 659, 784].forEach((f, k) => snd(f, .14, .12, 'triangle', k * .1)); }
+    hsRender();
+  }
+  function hsBot() {
+    hs.botT = null;
+    if (hs.phase !== 'turn' || hs.busy || !$('#hsGame').classList.contains('on')) return;
+    const p = hs.players[hs.cur]; if (!p.bot) return;
+    const e = hsEval(p).score, risk = hsRisk(p);
+    const lead = Math.max(...hs.players.filter(o => o !== p).map(o => o.total));
+    let th = .34 - e / 140;
+    if (lead - p.total > 40) th += .08;
+    if (p.total + e >= hsCfg.goal && p.total + e > lead) th = -1;
+    if (!p.cards.length || risk < th) hsDraw(); else hsStop();
+  }
+
+  /* ---------- Anzeige ---------- */
+  function hsCard(c, cls = '') {
+    if (c.t !== 'n') return `<div class="hscard sp ${cls}">${HS_SP[c.t].ic}<b>${HS_SP[c.t].n}</b></div>`;
+    const s = HS_SUITS[c.s], ic = `<svg viewBox="0 0 24 24">${s.ic}</svg>`;
+    return `<div class="hscard ${cls}" style="--k:${s.k};--kt:${s.kt}" aria-label="${c.n} ${s.n}">${ic}${c.n}${ic}</div>`;
+  }
+  function hsChips(p) {
+    const e = hsEval(p), o = [`<span>Summe ${e.sum}</span>`];
+    if (e.stairB) o.push(`<span class="b">Treppe ${e.stair} +${e.stairB}</span>`);
+    if (e.rainbow) o.push('<span class="b">Regenbogen +10</span>');
+    else if (e.cols) o.push(`<span>${e.cols} von 5 Farben</span>`);
+    return `<div class="hsinfo">${o.join('')}</div>`;
+  }
+  function hsRender() {
+    const P = hs.players, st = $('#hsStage'), p = P[hs.cur];
+    if (!st || !p) return;
+    const stLbl = { play: 'im Spiel', stop: 'gestoppt', bust: 'eingestürzt' };
+    $('#hsBoard').innerHTML = P.map((o, i) => {
+      const on = i === hs.cur && (hs.phase === 'turn' || hs.phase === 'msg' || hs.phase === 'thief');
+      const e = hsEval(o);
+      const chip = on && o.state === 'play' ? '<i class="ok">dran</i>' : `<i class="${o.state === 'stop' ? 'ok' : o.state === 'bust' ? 'x' : ''}">${stLbl[o.state]}</i>`;
+      const rp = hs.phase === 'sum' || hs.phase === 'over' ? '' : o.state === 'bust' ? '<small>+0</small>' : o.cards.length ? `<small>+${e.score}</small>` : '<small>&nbsp;</small>';
+      return `<div class="hspl${on ? ' on' : ''}${o.state === 'bust' && hs.phase !== 'sum' && hs.phase !== 'over' ? ' bust' : ''}"><div class="nm"><span>${H(o.name)}${o.bot ? ' <em class="hsbot">(Computer)</em>' : ''}</span>${hs.phase === 'sum' || hs.phase === 'over' ? '' : chip}</div><div class="tot">${o.total}${rp}</div><div class="mini">${o.cards.map(c => hsCard(c, 'mini' + (c.id === hs.dupId ? ' dup' : ''))).join('')}</div><div class="bar"><s style="width:${Math.min(100, o.total / hsCfg.goal * 100).toFixed(1)}%"></s></div></div>`;
+    }).join('');
+    $('#hsHint').textContent = `Runde ${hs.round} · Ziel ${hsCfg.goal} Punkte` + (hs.last ? ` · ${hs.last}` : '');
+
+    if (hs.phase === 'sum' || hs.phase === 'over') {
+      const rows = hs.sum.map(r => {
+        const parts = r.p.state === 'bust' ? ['eingestürzt'] : [`Summe ${r.e.sum}`].concat(r.e.stairB ? [`Treppe +${r.e.stairB}`] : [], r.e.rainbow ? ['Regenbogen +10'] : [], r.brave ? ['mutigster Turm +5'] : []);
+        return `<tr><td><b>${H(r.p.name)}</b><small>${parts.join(' · ')}</small></td><td>+${r.pts}<small>${r.p.total} gesamt</small></td></tr>`;
+      }).join('');
+      const over = hs.phase === 'over';
+      st.innerHTML = `<div class="hswho">${over ? 'Spiel vorbei' : `Runde ${hs.round} vorbei`}</div><div class="hssub">${over ? 'Das Ziel ist erreicht.' : 'So viel hat jede Person gestapelt:'}</div><table class="hssum">${rows}</table><div class="hsbtns one"><button class="p" id="hsNext">${over ? 'Nochmal mit allen' : 'Nächste Runde'}</button></div>`;
+      $('#hsNext').onclick = () => { if (over) $('#hsStart').click(); else { hs.round++; hsNewRound(); } };
+      return;
+    }
+    const hand = p.cards.length ? p.cards.map(c => hsCard(c, (c.id === hs.newId ? 'new' : '') + (c.id === hs.dupId ? ' dup' : ''))).join('') : '<span class="hsempty">Noch keine Karte. Zieh die erste!</span>';
+    const fall = hs.phase === 'msg' && p.state === 'bust';
+    let body = `<div class="hswho">${H(p.name)}${p.bot ? ' <span class="hsbot">(Computer)</span>' : ''}</div>`;
+    if (hs.phase === 'turn') {
+      const e = hsEval(p), risk = hsRisk(p);
+      body += `<div class="hssub">${p.bot ? 'Der Computer überlegt …' : hsCfg.mode === 'stueck' ? 'Ziehen oder stoppen?' : 'Eine Karte ziehen oder stoppen?'}</div><div class="hshand">${hand}</div>`;
+      if (p.cards.length) body += hsChips(p);
+      if (hsCfg.risk && p.cards.length) body += `<div class="hsrisk"><p>Risiko für die nächste Karte<b>${Math.round(risk * 100)} %</b></p><em><s style="width:${(risk * 100).toFixed(1)}%"></s></em></div>`;
+      const dis = hs.busy || p.bot ? ' disabled' : '';
+      body += `<div class="hsbtns"><button class="p" id="hsDrawB"${dis}>Karte ziehen</button><button id="hsStopB"${dis || (p.cards.length ? '' : ' disabled')}>Stopp${p.cards.length ? ' · ' + e.score : ''}</button></div>`;
+    } else if (hs.phase === 'msg') {
+      body += `<div class="hshand${fall ? ' fall' : ''}" style="margin-top:10px">${hand}</div><p class="hsmsg${hs.bad ? ' bad' : ''}">${hs.msg}</p><div class="hsbtns one"><button class="p" id="hsOk">Weiter</button></div>`;
+    } else if (hs.phase === 'thief') {
+      body += `<div class="hshand" style="margin-top:10px">${hand}</div><p class="hsmsg"><b>Dieb!</b> Bei wem klaust du?</p><div class="hstargets">${hs.targets.map((t, i) => `<button data-hst="${i}"><span>${H(t.o.name)}</span>${hsCard(t.c, 'mini')}</button>`).join('')}</div>`;
+    }
+    st.innerHTML = body;
+    const d = $('#hsDrawB'), s = $('#hsStopB'), ok = $('#hsOk');
+    if (d) d.onclick = hsDraw;
+    if (s) s.onclick = hsStop;
+    if (ok) ok.onclick = () => { clearTimeout(hs.auto); hsAdvance(true); };
+    $$('[data-hst]').forEach(b => b.onclick = () => { const t = hs.targets[+b.dataset.hst]; if (t) hsSteal(p, t); });
+    if (hs.phase === 'turn' && p.bot && !hs.busy && !hs.botT) hs.botT = setTimeout(hsBot, 1000);
+  }
+  // Bot weiterlaufen lassen, wenn das Spiel wieder geöffnet wird
+  new MutationObserver(() => { if ($('#hsGame').classList.contains('on') && hsActive()) { hsStopBot(); if (hs.phase === 'msg' || hs.busy) hsAdvance(true); else hsRender(); } })
+    .observe($('#hsGame'), { attributes: true, attributeFilter: ['class'] });
+  hsRenderSetup();
+  window.hsDebug = () => hs;
+})();
+
 (function(){
 const $pApp=document.getElementById('pApp');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3380,6 +3868,7 @@ const SR_IC={
  dial:'<path d="M4 17a8 8 0 0 1 16 0"/><path d="M12 17l4-5"/>',
  moon:'<path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/>',
  hash:'<path d="M9 4L7 20M17 4l-2 16M4 9h16M3 15h16"/>',
+ stack:'<rect x="4" y="6" width="11" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12"/>',
  cup:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>'
 };
 const srIc=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SR_IC[k]}</svg>`;
@@ -3394,9 +3883,10 @@ const SR_GAMES=[
  ['skala','Skala','Zahl erraten mit einem Hinweis','#12b886','dial','party','rei','rei ohne',3,'Ein Hinweis, alle schätzen'],
  ['zahl','Zahlenraten','Alle sehen deine Zahl, nur du nicht','#1c9bef','hash','party','rei','rei ohne',3,'Tipps geben ohne Zahlen'],
  ['wolf','Werwolf','Das Handy erzählt die Nacht','#845ef7','moon','party','rei','rei ohne blu',5,'Rollen ziehen, Nächte spielen'],
- ['mx','Mäxchen','Würfeln, lügen, aufdecken','#9775fa','dice','mxSetup','blu','blu ohne',2,'Würfeln und bluffen']
+ ['mx','Mäxchen','Würfeln, lügen, aufdecken','#9775fa','dice','mxSetup','blu','blu ohne',2,'Würfeln und bluffen'],
+ ['hs','Hochstapler','Karten stapeln, bevor der Turm kippt','#f08c00','stack','hsSetup','blu','blu ohne',2,'Zahlenkarten ziehen, keine doppelt']
 ];
-const SR_SEC=[['erk','Erklären und raten','am Tisch'],['rei','Handy geht reihum',''],['blu','Bluffen und würfeln','']];
+const SR_SEC=[['erk','Erklären und raten','am Tisch'],['rei','Handy geht reihum',''],['blu','Zocken und bluffen','']];
 const SR_EXT='https://robbykev.github.io/RobbyKev-schaffst-dus/';
 let srFilter='';
 const SR_COL={};SR_GAMES.forEach(g=>{SR_COL[g[5]==='party'?g[0]:g[5].replace(/Setup$/,'')]=g[3]});
