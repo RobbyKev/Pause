@@ -542,6 +542,38 @@ body[data-scr=hub]::before{background:radial-gradient(40% 25% at 12% 6%,#ff7a2fa
 .hssum td:last-child{text-align:right;font-weight:800;font-family:Rubik,system-ui,sans-serif;font-size:16px;white-space:nowrap}
 .hssum small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}
 .hsbot{font-size:11px;opacity:.7}
+/* ===== Verdreht (Gegenteil-Spiel) ===== */
+.vdtypes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vdtypes button{display:flex;align-items:center;gap:9px;text-align:left;padding:10px 11px;border-radius:14px;background:var(--card2);border:1px solid var(--line);opacity:.55;transition:opacity .2s,border-color .2s}
+.vdtypes button.on{opacity:1;border-color:var(--k)}
+.vdtypes button i{flex:none;width:30px;height:30px;border-radius:9px;background:var(--k);display:grid;place-items:center;font-style:normal;font-size:16px;color:#fff}
+.vdtypes b{display:block;font-size:13.5px}
+.vdtypes span{display:block;font-size:11px;color:var(--mut);line-height:1.25}
+.vdstage{padding:14px 12px 16px}
+.vdcard{--k:#ae3ec9;position:relative;border-radius:26px;padding:16px 16px 22px;margin:4px 0 14px;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;overflow:hidden;
+ background:radial-gradient(circle at 30% 18%,color-mix(in srgb,var(--k) 85%,#fff 15%),color-mix(in srgb,var(--k) 70%,#14121c) 75%);
+ border:1px solid color-mix(in srgb,#fff 25%,var(--k));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 34px -16px var(--k)}
+.vdcard.new{animation:vdIn .5s cubic-bezier(.2,.9,.3,1.2) both}
+.vdcard.back{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 40%,#1a1824) 0 14px,color-mix(in srgb,var(--c) 28%,#1a1824) 14px 28px)}
+.vdcard.back .vdbig{font-size:64px;line-height:1}
+.vdtag{position:absolute;top:12px;left:12px;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.22)}
+.vdtask{font-size:14px;font-weight:700;opacity:.9;margin-top:22px}
+.vdbig{font-family:Rubik,system-ui,sans-serif;font-weight:800;font-size:clamp(28px,10vw,46px);line-height:1.1;text-align:center;word-break:break-word;max-width:100%}
+.vdbig.m{font-size:clamp(21px,6.4vw,28px);line-height:1.2}
+.vdsol{font-size:13px;font-weight:600;padding:7px 12px;border-radius:12px;background:rgba(0,0,0,.24);max-width:100%;text-align:center}
+.vdsol.hid{opacity:.8}
+.vdbar{position:absolute;left:0;right:0;bottom:0;height:7px;background:rgba(0,0,0,.25)}
+.vdbar s{display:block;height:100%;background:#fff;width:100%;transform-origin:left}
+.vdcard.out{animation:vdShake .45s}
+.vdcard.out .vdbar s{background:#ff8787}
+.vdout{position:absolute;top:12px;right:12px;font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px;background:#ff6b6b;color:#fff}
+.vdlast{font-size:13px;color:var(--mut);margin:-2px 0 12px;line-height:1.4}
+.vdlast b{color:var(--txt)}
+.vdduel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vdduel button{padding:14px 8px;border-radius:20px;font-weight:700;font-size:15px;background:var(--card2);border:1px solid var(--line)}
+.vdduel button.wide{grid-column:1/-1;padding:10px;font-size:14px;color:var(--mut)}
+@keyframes vdIn{from{transform:rotateY(90deg) scale(.85);opacity:0}}
+@keyframes vdShake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 /* ===== Schätzspiele (Preis & Treffer) ===== */
 .rgboard{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
 .rgboard .rd{font-size:12.5px;font-weight:700;color:var(--mut);margin-right:4px}
@@ -1150,6 +1182,76 @@ body[data-scr=hub]::before{background:radial-gradient(40% 25% at 12% 6%,#ff7a2fa
     <h3>Spielweise</h3>
     <p><b>Abwechselnd:</b> Alle ziehen reihum je eine Karte, das ist spannender. <b>Am Stück:</b> Jede Person spielt ihren ganzen Zug, dann geht das Handy weiter.</p>
     <button class="big" style="margin-top:18px" id="hsRulesClose">Alles klar</button>
+  </div>
+</div>
+
+<!-- ============ VERDREHT: SETUP ============ -->
+<section class="screen" id="vdSetup">
+  <div class="top">
+    <button class="back" data-open="hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Spielrunde</button>
+    <h1>Verdreht</h1>
+    <button class="iconbtn" data-vdrules aria-label="Regeln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg></button>
+  </div>
+  <button class="resume" id="vdResume">Zurück zum laufenden Spiel</button>
+  <p class="intro">Hier ist alles verkehrt herum: Sag und tu immer das Gegenteil, und zwar schneller, als dein Kopf nachdenken kann. Das Handy geht reihum, die anderen entscheiden, ob es geklappt hat.</p>
+  <div class="sec">
+    <h2>Mitspielende</h2>
+    <div class="players" id="vdPList"></div>
+    <button class="add" id="vdPAdd">+ Person hinzufügen</button>
+  </div>
+  <div class="sec">
+    <h2>Karten im Stapel</h2>
+    <div class="vdtypes" id="vdTypes"></div>
+  </div>
+  <div class="sec">
+    <div class="row">
+      <div>Bedenkzeit<small>Sekunden pro Karte, Satz und Rückwärts doppelt</small></div>
+      <div class="step"><button id="vdTMinus">−</button><output id="vdTVal">5</output><button id="vdTPlus">+</button></div>
+    </div>
+    <div class="row">
+      <div>Ziel<small>Punkte zum Sieg</small></div>
+      <div class="step"><button id="vdGMinus">−</button><output id="vdGVal">10</output><button id="vdGPlus">+</button></div>
+    </div>
+    <div class="row"><div>Töne</div><button class="sw" id="vdSwSound" aria-label="Töne"></button></div>
+    <div class="row"><div>Vibration</div><button class="sw" id="vdSwVibe" aria-label="Vibration"></button></div>
+  </div>
+  <button class="big" id="vdStart">Los geht's</button>
+</section>
+
+<!-- ============ VERDREHT: SPIEL ============ -->
+<section class="screen" id="vdGame">
+  <div class="top">
+    <button class="back" data-open="vdSetup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Einstellungen</button>
+    <h1>Verdreht</h1>
+    <button class="iconbtn" data-vdrules aria-label="Regeln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg></button>
+  </div>
+  <div class="stage vdstage" id="vdStage"></div>
+  <div class="hsboard" id="vdBoard"></div>
+</section>
+
+<div class="ov" id="vdRulesOv">
+  <div class="sheet">
+    <h2>So geht Verdreht</h2>
+    <p>Wer dran ist, deckt eine Karte auf und muss sofort das <b>Gegenteil</b> sagen oder tun, bevor die Zeit abläuft. Die anderen passen auf und tippen danach <b>Geschafft</b> oder <b>Daneben</b>. Geschafft gibt einen Punkt.</p>
+    <h3>Die Karten</h3>
+    <ul>
+      <li><b>Gegenwort:</b> Sag das Gegenteil. Auf „heiß“ kommt „kalt“.</li>
+      <li><b>Lügenfrage:</b> Antworte falsch. „Ist Schnee weiß?“ – „Nein!“</li>
+      <li><b>Ehrlich!:</b> Die Falle. Sieht aus wie eine Frage, aber diesmal musst du die <b>Wahrheit</b> sagen.</li>
+      <li><b>Verkehrt tun:</b> Mach das Gegenteil der Anweisung. „Steh auf!“ heißt: sitzen bleiben.</li>
+      <li><b>Rückwärts:</b> Buchstabiere das Wort von hinten nach vorn.</li>
+      <li><b>Satzdreher:</b> Verdreh so viele Wörter im Satz wie möglich. Die Runde entscheidet, ob es reicht.</li>
+      <li><b>Duell:</b> Zwei Leute gegen einander. Wer zuerst das richtige Gegenteil ruft, bekommt den Punkt.</li>
+    </ul>
+    <h3>Tipps</h3>
+    <ul>
+      <li>Zögern, „äh“ oder erst das Richtige sagen und dann verbessern zählt als Daneben. Streng sein macht mehr Spaß.</li>
+      <li>Bei Gegenwörtern gibt es oft mehrere Lösungen. Unter „Lösung“ steht ein Vorschlag, gelten lassen dürft ihr alles, was passt.</li>
+      <li>Karten-Arten könnt ihr in den Einstellungen an- und ausschalten.</li>
+    </ul>
+    <h3>Ende</h3>
+    <p>Wer zuerst das Ziel (Standard 10 Punkte) erreicht, gewinnt.</p>
+    <button class="big" style="margin-top:18px" id="vdRulesClose">Alles klar</button>
   </div>
 </div>
 
@@ -3131,6 +3233,487 @@ show = id => {
   else tjHalt();
 };
 
+/* ===================== VERDREHT (eigenes Gegenteil-Spiel) ===================== */
+(function () {
+  // Wort|Gegenteil (Vorschlag, mehrere mit /)
+  const VD_WORT = `heiß|kalt
+groß|klein
+hell|dunkel
+laut|leise
+schnell|langsam
+alt|jung/neu
+dick|dünn
+nass|trocken
+hart|weich
+schwer|leicht
+voll|leer
+oben|unten
+links|rechts
+vorne|hinten
+innen|außen
+Tag|Nacht
+Sommer|Winter
+Anfang|Ende
+Freund|Feind
+Krieg|Frieden
+lachen|weinen
+kommen|gehen
+kaufen|verkaufen
+geben|nehmen
+öffnen|schließen
+gewinnen|verlieren
+Frage|Antwort
+süß|sauer/bitter
+reich|arm
+stark|schwach
+mutig|feige
+fleißig|faul
+sauber|schmutzig
+lang|kurz
+breit|schmal
+hoch|tief/niedrig
+früh|spät
+viel|wenig
+immer|nie
+alles|nichts
+ja|nein
+Mann|Frau
+Himmel|Hölle/Erde
+schwarz|weiß
+plus|minus
+Start|Ziel
+Eingang|Ausgang
+einschalten|ausschalten
+lieben|hassen
+Glück|Pech
+gesund|krank
+wach|müde
+hungrig|satt
+eckig|rund
+gerade|krumm
+glatt|rau
+scharf|stumpf/mild
+teuer|billig
+richtig|falsch
+wahr|gelogen
+Ebbe|Flut
+Norden|Süden
+Osten|Westen
+Berg|Tal
+Feuer|Wasser
+Engel|Teufel
+Held|Schurke
+Sieger|Verlierer
+Lehrer|Schüler
+Arbeit|Freizeit
+Morgen|Abend
+gestern|morgen
+vorher|nachher
+zuerst|zuletzt
+drinnen|draußen
+nah|fern
+hier|dort
+ziehen|drücken
+werfen|fangen
+flüstern|schreien
+sitzen|stehen
+einatmen|ausatmen
+anfangen|aufhören
+bauen|abreißen
+erinnern|vergessen
+finden|verlieren
+loben|schimpfen
+erlauben|verbieten
+senden|empfangen
+steigen|fallen
+roh|gekocht
+zahm|wild
+ordentlich|chaotisch
+fröhlich|traurig
+ernst|lustig
+klug|dumm
+höflich|frech
+geizig|großzügig
+pünktlich|zu spät
+warm|kalt
+flüssig|fest
+offen|geschlossen
+an|aus
+auf|zu
+mit|ohne
+für|gegen
+vor|nach
+über|unter
+Gewinn|Verlust
+Vorteil|Nachteil
+Lob|Kritik
+Gast|Gastgeber
+Anfänger|Profi
+Kind|Erwachsener
+Riese|Zwerg
+Original|Fälschung
+Stadt|Land
+Licht|Schatten
+Lärm|Stille
+Ordnung|Chaos
+Ankunft|Abfahrt
+Hinweg|Rückweg
+bergauf|bergab
+vorwärts|rückwärts
+sichtbar|unsichtbar
+privat|öffentlich
+modern|altmodisch
+einfach|schwierig
+gefährlich|sicher
+schön|hässlich
+lecker|eklig
+weit|eng
+locker|fest
+positiv|negativ
+maximal|minimal
+Optimist|Pessimist
+Hochzeit|Scheidung
+anziehen|ausziehen
+Hitze|Kälte
+Frühling|Herbst
+Sieg|Niederlage
+Mehrheit|Minderheit
+Import|Export
+Angriff|Verteidigung
+einschlafen|aufwachen
+einsteigen|aussteigen
+leise|laut
+Ja-Sager|Nein-Sager
+Frühstück|Abendessen
+Sonnenaufgang|Sonnenuntergang
+Schnecke|Rakete
+Löwe|Maus
+Nordpol|Südpol`.split('\n').map(l => l.split('|'));
+
+  // Frage|wahre Antwort (~ = nur die Runde weiß es)
+  const VD_FRAGE = `Ist Schnee weiß?|Ja
+Hat ein Hund vier Beine?|Ja
+Können Kühe fliegen?|Nein
+Ist die Sonne kalt?|Nein
+Wie viele Beine hat eine Spinne?|Acht
+Welche Farbe hat Gras?|Grün
+Wie heißt du?|~dein Name
+Wie alt bist du?|~dein Alter
+Welcher Wochentag ist heute?|~der heutige Tag
+Wie viel ist 2 plus 2?|Vier
+In welchem Land sind wir gerade?|~das echte Land
+Ist Wasser nass?|Ja
+Bist du ein Mensch?|Ja
+Sitzt du gerade?|~die Wahrheit
+Hast du Schuhe an?|~die Wahrheit
+Ist es draußen gerade dunkel?|~die Wahrheit
+Welche Farbe hat eine Banane?|Gelb
+Wie viele Tage hat eine Woche?|Sieben
+Was ist die Hauptstadt von Frankreich?|Paris
+Was sagt die Kuh?|Muh
+Hat ein Jahr zwölf Monate?|Ja
+Ist Zucker süß?|Ja
+Was ist größer, ein Elefant oder eine Maus?|Der Elefant
+Was kommt nach Montag?|Dienstag
+Wie viele Finger hat eine Hand?|Fünf
+Womit sieht man?|Mit den Augen
+Wo wachsen Äpfel?|Am Baum
+Wie viele Räder hat ein Fahrrad?|Zwei
+Ist Feuer heiß?|Ja
+Kann ein Pinguin fliegen?|Nein
+Wie viele Augen hat ein Würfel auf der Seite gegenüber der Eins?|Sechs
+Welche Farbe hat der Himmel bei schönem Wetter?|Blau
+Was frisst ein Hase gern?|Möhren
+Wie heißt die Person links von dir?|~ihr Name
+Welche Farbe hat dein Oberteil?|~die echte Farbe
+Magst du Schokolade?|~die Wahrheit
+Lebt ein Fisch im Wasser?|Ja
+Wie viel ist 10 minus 3?|Sieben
+Wie viele Ecken hat ein Dreieck?|Drei
+Ist eine Zitrone sauer?|Ja
+Was ist das Gegenteil von groß?|Klein
+Ist ein Kilo Federn leichter als ein Kilo Steine?|Nein
+Hast du Geschwister?|~die Wahrheit
+In welchem Monat ist Weihnachten?|Dezember
+Wie viele Minuten hat eine Stunde?|Sechzig
+Welches Tier macht „Miau“?|Die Katze
+Was ist rund und rollt?|Ein Ball
+Hast du heute schon gegessen?|~die Wahrheit
+Kannst du schwimmen?|~die Wahrheit
+Spielen wir gerade ein Spiel?|Ja
+Was ist 3 mal 3?|Neun
+Woraus besteht Eis?|Aus Wasser
+Wie viele Beine hat ein Vogel?|Zwei
+Ist der Mond aus Käse?|Nein
+In welcher Stadt steht das Brandenburger Tor?|Berlin
+Was legt ein Huhn?|Eier
+Welche Farbe hat ein Feuerwehrauto?|Rot
+Hat ein Auto Flügel?|Nein
+Bist du gerade müde?|~die Wahrheit
+Trägst du eine Brille?|~die Wahrheit
+Ist heute Wochenende?|~die Wahrheit
+Wie viele Leute spielen gerade mit?|~die echte Zahl
+Bellt ein Hund?|Ja
+Ist das Meer salzig?|Ja`.split('\n').map(l => l.split('|'));
+
+  // Anweisung|Gegenteil (Vorschlag)
+  const VD_TUN = `Steh auf!|Sitzen bleiben
+Mach die Augen zu!|Augen weit aufreißen
+Lach laut!|Todernst gucken
+Heb beide Arme hoch!|Arme nach unten
+Schau nach oben!|Nach unten schauen
+Flüstere deinen Namen!|Namen laut rufen
+Sei ganz still!|Laut etwas sagen
+Dreh dich nach links!|Nach rechts drehen
+Nick mit dem Kopf!|Kopf schütteln
+Klatsch schnell in die Hände!|Ganz langsam klatschen
+Mach dich ganz groß!|Ganz klein machen
+Zeig an die Decke!|Auf den Boden zeigen
+Mach ein trauriges Gesicht!|Fröhlich grinsen
+Sag „Ja“!|„Nein“ sagen
+Leg die Hände auf den Kopf!|Hände an die Füße
+Sag ganz langsam „Guten Morgen“!|Schnell „Gute Nacht“
+Atme tief ein!|Ausatmen
+Zähl von 1 bis 5!|Von 5 bis 1 zählen
+Gib der Person rechts die Hand!|Der Person links die Hand geben
+Heb das linke Bein!|Das rechte Bein heben
+Sag „Hallo“!|„Tschüss“ sagen
+Ball die Faust!|Hand weit öffnen
+Schau die Person links an!|Die Person rechts anschauen
+Sing ganz laut „Alle meine Entchen“!|Ganz leise summen
+Lehn dich zurück!|Nach vorn beugen
+Wink mit der rechten Hand!|Mit der linken winken
+Sag „Ich bin müde“!|„Ich bin hellwach“
+Zeig mit dem Daumen nach oben!|Daumen nach unten
+Mach dich ganz breit!|Ganz schmal machen
+Sprich wie ein Roboter: „Ich bin ein Mensch“!|Locker: „Ich bin ein Roboter“
+Tipp dreimal auf den Tisch!|Gar nicht tippen
+Schließ den Mund!|Mund weit auf
+Steh still wie eine Statue!|Wild herumzappeln
+Sag laut „Ich habe gewonnen“!|„Ich habe verloren“`.split('\n').map(l => l.split('|'));
+
+  const VD_RUECK = 'Nase Auto Hund Kuchen Banane Pizza Regen Tomate Katze Sonne Blume Gabel Handy Lampe Wolke Apfel Tisch Mantel Garten Butter Zebra Kerze Pinsel Socke Schokolade Kartoffel Ananas Brille Tiger Insel Zucker Teller Fenster Nudel Otto Anna Rentner Lagerregal Reittier Drache Karte Pause Spiel Gurke Tasse'.split(' ');
+
+  // Satz|Beispiel
+  const VD_SATZ = `Der große Hund bellt laut.|Die kleine Katze schweigt leise.
+Im Sommer ist es draußen heiß.|Im Winter ist es drinnen kalt.
+Ich stehe morgens früh auf.|Du legst dich abends spät hin.
+Der alte Mann kauft ein teures Auto.|Die junge Frau verkauft ein billiges Auto.
+Oben auf dem Berg ist es hell.|Unten im Tal ist es dunkel.
+Mein Glas ist voll.|Dein Glas ist leer.
+Die Tür ist offen und das Licht ist an.|Die Tür ist zu und das Licht ist aus.
+Ich gewinne immer beim Kartenspielen.|Du verlierst nie beim Kartenspielen.
+Der schnelle Zug kommt pünktlich an.|Der langsame Zug fährt verspätet ab.
+Viele fröhliche Kinder lachen laut.|Wenige traurige Erwachsene weinen leise.
+Heute ist das Wetter schön und warm.|Gestern war das Wetter schlecht und kalt.
+Ich mag süßen Kuchen sehr.|Du hasst sauren Kuchen total.
+Der kleine Junge ist hungrig und müde.|Das große Mädchen ist satt und wach.
+Wir fahren schnell in die Stadt.|Ihr fahrt langsam aufs Land.
+Der Kaffee ist heiß und süß.|Der Tee ist kalt und bitter.
+Am Anfang war alles leicht.|Am Ende war nichts schwer.
+Mein Zimmer ist sauber und ordentlich.|Dein Zimmer ist schmutzig und chaotisch.
+Der reiche König wohnt in einem großen Schloss.|Die arme Königin wohnt in einer kleinen Hütte.
+Ich schalte das Licht ein.|Du schaltest das Licht aus.
+Der Lehrer stellt eine leichte Frage.|Die Schülerin gibt eine schwere Antwort.
+Der dicke Kater schläft den ganzen Tag.|Die dünne Katze wacht die ganze Nacht.
+Wir kommen heute früh nach Hause.|Ihr geht morgen spät von zu Hause weg.`.split('\n').map(l => l.split('|'));
+
+  // Karten-Arten: key, Name, Kurzinfo, Farbe, Symbol, Gewicht, Aufgabe
+  const VD_T = [
+    ['wort', 'Gegenwort', 'Sag das Gegenteil', '#2f9e44', '⇄', 30, 'Sag das Gegenteil!'],
+    ['frage', 'Lügenfrage', 'Antworte falsch', '#1c7ed6', '?', 20, 'Antworte falsch!'],
+    ['ehrlich', 'Ehrlich!', 'Die Falle: Wahrheit sagen', '#7048e8', '!', 8, 'Diesmal ehrlich antworten!'],
+    ['tun', 'Verkehrt tun', 'Mach das Gegenteil', '#e03131', '↺', 16, 'Tu das Gegenteil!'],
+    ['rueck', 'Rückwärts', 'Wort von hinten buchstabieren', '#f08c00', '⇠', 10, 'Buchstabier es rückwärts!'],
+    ['satz', 'Satzdreher', 'Ganzen Satz verdrehen', '#d6336c', '≈', 7, 'Verdreh den ganzen Satz!'],
+    ['duell', 'Duell', 'Zwei gegeneinander', '#0ca678', '⚡', 9, 'Wer ruft zuerst das Gegenteil?']
+  ];
+  const VD_TIMES = [3, 4, 5, 6, 8, 10, 15];
+  const VD_GOALS = [5, 8, 10, 15, 20, 30];
+  const VDKEY = 'tischgames_verdreht';
+  const H = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  let names = null;
+  try { names = JSON.parse(localStorage.getItem('spielrunde_namen')); } catch (e) {}
+  if (!Array.isArray(names) || names.length < 2) names = ['Uli', 'Kevin'];
+  let cfg = { names: names.slice(0, 10), types: VD_T.map(t => t[0]), time: 5, goal: 10, sound: true, vibe: true };
+  try { Object.assign(cfg, JSON.parse(localStorage.getItem(VDKEY) || '{}')); } catch (e) {}
+  if (!Array.isArray(cfg.names) || cfg.names.length < 1) cfg.names = ['Uli', 'Kevin'];
+  if (!Array.isArray(cfg.types)) cfg.types = VD_T.map(t => t[0]);
+  cfg.types = cfg.types.filter(k => VD_T.some(t => t[0] === k));
+  if (!cfg.types.length) cfg.types = ['wort'];
+  if (!VD_TIMES.includes(cfg.time)) cfg.time = 5;
+  if (!VD_GOALS.includes(cfg.goal)) cfg.goal = 10;
+  const save = () => { try { localStorage.setItem(VDKEY, JSON.stringify(cfg)); } catch (e) {} };
+  const snd = (...a) => { if (cfg.sound) tone(...a); };
+  const vib = ms => { if (cfg.vibe) buzz(ms); };
+
+  let g = { players: [], cur: 0, phase: 'ready', card: null, pools: {}, started: false, over: false, t0: 0, dur: 0, raf: 0, out: false, sol: false, last: '' };
+  const active = () => g.started && !g.over;
+
+  /* ---------- Setup ---------- */
+  function renderSetup() {
+    const list = $('#vdPList'); list.innerHTML = '';
+    cfg.names.forEach((n, i) => {
+      const r = document.createElement('div'); r.className = 'prow';
+      r.innerHTML = `<input maxlength="14" placeholder="Name ${i + 1}"><button class="x" aria-label="Entfernen">×</button>`;
+      const inp = r.querySelector('input'); inp.value = n;
+      inp.oninput = () => { cfg.names[i] = inp.value; save(); check(); };
+      const x = r.querySelector('.x');
+      x.style.visibility = cfg.names.length > 2 ? 'visible' : 'hidden';
+      x.onclick = () => { cfg.names.splice(i, 1); save(); renderSetup(); };
+      list.appendChild(r);
+    });
+    $('#vdPAdd').style.display = cfg.names.length >= 10 ? 'none' : 'block';
+    $('#vdTypes').innerHTML = VD_T.map(t => `<button style="--k:${t[3]}" class="${cfg.types.includes(t[0]) ? 'on' : ''}" data-vdt="${t[0]}"><i>${t[4]}</i><div><b>${t[1]}</b><span>${t[2]}</span></div></button>`).join('');
+    $('#vdTVal').textContent = cfg.time;
+    $('#vdGVal').textContent = cfg.goal;
+    $('#vdSwSound').classList.toggle('on', cfg.sound);
+    $('#vdSwVibe').classList.toggle('on', cfg.vibe);
+    $('#vdResume').style.display = active() ? '' : 'none';
+    $('#vdStart').textContent = active() ? 'Neues Spiel starten' : "Los geht's";
+    check();
+  }
+  function check() { $('#vdStart').disabled = cfg.names.filter(n => n.trim()).length < 2 || !cfg.types.length; }
+  $('#vdPAdd').onclick = () => { if (cfg.names.length < 10) { cfg.names.push(''); save(); renderSetup(); $$('#vdPList input').pop().focus(); } };
+  $('#vdTypes').onclick = e => {
+    const b = e.target.closest('[data-vdt]'); if (!b) return;
+    const k = b.dataset.vdt, i = cfg.types.indexOf(k);
+    if (i >= 0) { if (cfg.types.length > 1) cfg.types.splice(i, 1); } else cfg.types.push(k);
+    save(); renderSetup();
+  };
+  const stepIn = (arr, v, d) => arr[Math.max(0, Math.min(arr.length - 1, arr.indexOf(v) + d))];
+  $('#vdTMinus').onclick = () => { cfg.time = stepIn(VD_TIMES, cfg.time, -1); save(); renderSetup(); };
+  $('#vdTPlus').onclick = () => { cfg.time = stepIn(VD_TIMES, cfg.time, 1); save(); renderSetup(); };
+  $('#vdGMinus').onclick = () => { cfg.goal = stepIn(VD_GOALS, cfg.goal, -1); save(); renderSetup(); };
+  $('#vdGPlus').onclick = () => { cfg.goal = stepIn(VD_GOALS, cfg.goal, 1); save(); renderSetup(); };
+  $('#vdSwSound').onclick = () => { cfg.sound = !cfg.sound; save(); renderSetup(); };
+  $('#vdSwVibe').onclick = () => { cfg.vibe = !cfg.vibe; save(); renderSetup(); if (cfg.vibe) buzz(30); };
+  $('#vdResume').onclick = () => { show('vdGame'); render(); };
+  $('#vdRulesClose').onclick = () => $('#vdRulesOv').classList.remove('on');
+  $('#vdRulesOv').onclick = e => { if (e.target.id === 'vdRulesOv') e.currentTarget.classList.remove('on'); };
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-vdrules]')) $('#vdRulesOv').classList.add('on');
+    if (e.target.closest('[data-sr="vd"],[data-open="vdSetup"]')) { stopTimer(); if (g.phase === 'card') g.phase = 'ready'; renderSetup(); }
+  });
+  $('#vdStart').onclick = () => {
+    ac();
+    g.players = cfg.names.map(n => n.trim()).filter(Boolean).map(name => ({ name, score: 0 }));
+    Object.assign(g, { cur: 0, phase: 'ready', card: null, pools: {}, started: true, over: false, last: '' });
+    show('vdGame'); render();
+  };
+
+  /* ---------- Karten ---------- */
+  const SRC = { wort: VD_WORT, frage: VD_FRAGE, ehrlich: VD_FRAGE, tun: VD_TUN, rueck: VD_RUECK, satz: VD_SATZ, duell: VD_WORT };
+  function pick(k) {
+    const src = k === 'ehrlich' ? 'frage' : k === 'duell' ? 'wort' : k;
+    if (!g.pools[src] || !g.pools[src].length) g.pools[src] = mix(SRC[k].slice());
+    return g.pools[src].pop();
+  }
+  function drawCard() {
+    const ts = VD_T.filter(t => cfg.types.includes(t[0]) && !(t[0] === 'duell' && g.players.length < 2));
+    let r = Math.random() * ts.reduce((s, t) => s + t[5], 0), t = ts[0];
+    for (const x of ts) { r -= x[5]; if (r < 0) { t = x; break; } }
+    const k = t[0], it = pick(k);
+    const c = { k, t, opp: -1 };
+    if (k === 'wort' || k === 'duell') { c.text = it[0]; c.sol = 'z. B. ' + it[1].split('/').join(' oder '); }
+    else if (k === 'frage') { c.text = it[0]; c.sol = it[1][0] === '~' ? 'Richtig wäre ' + it[1].slice(1) + ', also alles andere' : 'Richtig wäre „' + it[1] + '“, also alles andere'; }
+    else if (k === 'ehrlich') { c.text = it[0]; c.sol = it[1][0] === '~' ? 'Gefragt ist ' + it[1].slice(1) : 'Richtig: ' + it[1]; }
+    else if (k === 'tun') { c.text = it[0]; c.sol = 'z. B. ' + it[1]; }
+    else if (k === 'rueck') { c.text = it.toUpperCase(); c.sol = [...it.toUpperCase()].reverse().join(' '); }
+    else if (k === 'satz') { c.text = it[0]; c.sol = 'z. B. „' + it[1] + '“'; }
+    if (k === 'duell') {
+      const others = g.players.map((p, i) => i).filter(i => i !== g.cur);
+      c.opp = others[Math.floor(Math.random() * others.length)];
+    }
+    c.secs = cfg.time * (k === 'satz' || k === 'rueck' ? 2 : 1);
+    return c;
+  }
+
+  /* ---------- Zeit ---------- */
+  function stopTimer() { cancelAnimationFrame(g.raf); g.raf = 0; }
+  function tick() {
+    const el = $('#vdBar'); if (!el || g.phase !== 'card') { g.raf = 0; return; }
+    const left = Math.max(0, 1 - (performance.now() - g.t0) / g.dur);
+    el.style.transform = `scaleX(${left})`;
+    if (left <= 0) { timeUp(); return; }
+    const sec = Math.ceil(left * g.dur / 1000);
+    if (sec !== g.lastSec) { g.lastSec = sec; if (sec <= 3) snd(660, .06, .08, 'square'); }
+    g.raf = requestAnimationFrame(tick);
+  }
+  function timeUp() {
+    g.raf = 0; g.out = true;
+    snd(220, .35, .16, 'sawtooth'); vib([80, 40, 80]);
+    const c = $('#vdCard'); if (c) { c.classList.remove('new'); c.classList.add('out'); c.insertAdjacentHTML('beforeend', '<span class="vdout">Zeit um!</span>'); }
+  }
+
+  /* ---------- Ablauf ---------- */
+  function flip() {
+    ac();
+    g.card = drawCard(); g.phase = 'card'; g.out = false; g.sol = false; g.lastSec = 0;
+    g.dur = g.card.secs * 1000; g.t0 = performance.now();
+    snd(520, .08, .12, 'triangle'); snd(780, .1, .1, 'triangle', .07); vib(20);
+    render(true);
+    stopTimer(); g.raf = requestAnimationFrame(tick);
+  }
+  function result(win) {
+    stopTimer();
+    const c = g.card, me = g.players[g.cur];
+    const short = c.k === 'satz' ? c.t[1] : `${c.t[1]} „${c.text}“`;
+    if (win >= 0) {
+      const p = g.players[win]; p.score++;
+      snd(880, .08, .14); snd(1320, .12, .1, 'sine', .06); vib(25);
+      g.last = c.k === 'duell' ? `<b>${H(p.name)}</b> gewinnt das Duell um „${H(c.text)}“. +1` : `<b>${H(me.name)}</b> hat ${H(short)} geschafft. +1`;
+      g.lastWin = win;
+    } else {
+      snd(260, .18, .14, 'triangle'); vib(60);
+      g.last = c.k === 'duell' ? `Duell um „${H(c.text)}“: niemand war richtig.` : `<b>${H(me.name)}</b> ist bei ${H(short)} reingefallen.`;
+      g.lastWin = -1;
+    }
+    g.last += ` <span style="opacity:.75">(${H(c.sol)})</span>`;
+    g.phase = 'ready'; g.card = null;
+    const winner = win >= 0 && g.players[win].score >= cfg.goal ? g.players[win] : null;
+    g.cur = (g.cur + 1) % g.players.length;
+    render();
+    if (winner) {
+      g.over = true;
+      const r = [...g.players].sort((a, b) => b.score - a.score);
+      setTimeout(() => showWin(`${winner.name} gewinnt!`, r.map(p => `${p.name} ${p.score}`).join(' · '), 'vdSetup', false), 350);
+    }
+  }
+
+  function render(fresh) {
+    const P = g.players, me = P[g.cur], st = $('#vdStage');
+    if (!me) { st.innerHTML = ''; return; }
+    if (g.phase === 'ready') {
+      st.innerHTML = `<div class="hswho">${H(me.name)} ist dran</div><div class="hssub">Karte aufdecken und sofort verdreht reagieren</div>
+        ${g.last ? `<p class="vdlast">${g.last}</p>` : ''}
+        <button class="vdcard back" id="vdFlip" style="width:100%"><span class="vdbig">↻</span><span class="vdtask">Tippen zum Aufdecken</span></button>`;
+      $('#vdFlip').onclick = flip;
+    } else {
+      const c = g.card, t = c.t, opp = c.opp >= 0 ? P[c.opp] : null;
+      const longT = c.text.length > 16 || c.k === 'satz' || c.k === 'tun';
+      st.innerHTML = `<div class="hswho">${c.k === 'duell' ? `${H(me.name)} gegen ${H(opp.name)}` : H(me.name)}</div>
+        <div class="vdcard${fresh ? ' new' : ''}${g.out ? ' out' : ''}" id="vdCard" style="--k:${t[3]}">
+          <span class="vdtag">${t[4]} ${t[1]}</span>
+          <div class="vdtask">${t[6]}</div>
+          <div class="vdbig${longT ? ' m' : ''}">${H(c.text)}</div>
+          <button class="vdsol hid" id="vdSol">${g.sol ? H(c.sol) : 'Lösung zeigen'}</button>
+          <div class="vdbar"><s id="vdBar"${g.out ? ' style="transform:scaleX(0)"' : ''}></s></div>
+          ${g.out ? '<span class="vdout">Zeit um!</span>' : ''}
+        </div>
+        ${c.k === 'duell'
+          ? `<div class="vdduel"><button class="p" data-vdw="${g.cur}">${H(me.name)}</button><button class="p" data-vdw="${c.opp}">${H(opp.name)}</button><button class="wide" data-vdw="-1">Keiner war richtig</button></div>`
+          : `<div class="hsbtns" style="grid-template-columns:1fr 1fr"><button data-vdw="-1">✗ Daneben</button><button class="p" data-vdw="${g.cur}">✓ Geschafft</button></div>`}`;
+      $('#vdSol').onclick = () => { g.sol = !g.sol; $('#vdSol').textContent = g.sol ? c.sol : 'Lösung zeigen'; };
+      $$('[data-vdw]').forEach(b => b.onclick = () => result(+b.dataset.vdw));
+      $$('.vdduel button.p').forEach(b => { b.style.background = 'var(--c)'; b.style.color = '#fff'; });
+    }
+    $('#vdBoard').innerHTML = P.map((p, i) => `<div class="hspl${i === g.cur ? ' on' : ''}"><div class="nm"><span>${H(p.name)}</span></div><div class="tot">${p.score}<small>von ${cfg.goal}</small></div><div class="bar"><s style="width:${Math.min(100, p.score / cfg.goal * 100)}%"></s></div></div>`).join('');
+  }
+})();
+
 /* ===================== Partyspiele (aus „Schaffst du's?“) ===================== */
 /* ===================== HOCHSTAPLER (eigenes Karten-Zockspiel) ===================== */
 (function () {
@@ -4648,6 +5231,7 @@ const SR_IC={
  moon:'<path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/>',
  hash:'<path d="M9 4L7 20M17 4l-2 16M4 9h16M3 15h16"/>',
  stack:'<rect x="4" y="6" width="11" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12"/>',
+ flip:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
  fish:'<path d="M3 12c3-5 9-6 13-3l5-3-1.5 6L21 18l-5-3c-4 3-10 2-13-3z"/><circle cx="8" cy="11" r=".9" fill="currentColor"/>',
  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
  cup:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>'
@@ -4666,6 +5250,7 @@ const SR_GAMES=[
  ['wolf','Werwolf','Das Handy erzählt die Nacht','#845ef7','moon','party','rei','rei ohne blu',5,'Rollen ziehen, Nächte spielen'],
  ['mx','Mäxchen','Würfeln, lügen, aufdecken','#9775fa','dice','mxSetup','blu','blu ohne',2,'Würfeln und bluffen'],
  ['hs','Hochstapler','Karten stapeln, bevor der Turm kippt','#f08c00','stack','hsSetup','blu','blu ohne',2,'Zahlenkarten ziehen, keine doppelt'],
+ ['vd','Verdreht','Immer das Gegenteil sagen und tun','#ae3ec9','flip','vdSetup','rei','rei ohne',2,'Gegenteil sagen, schneller als der Kopf'],
  ['pr','How much is the 🐟','Preise raten, wer näher dran ist','#2b8a9e','fish','prSetup','sch','sch ohne',1,'Produkt sehen, Preis schätzen'],
  ['st','Suchtreffer','Wie oft steht das in der Wikipedia?','#3b5bdb','search','stSetup','sch','sch ohne',1,'Begriff sehen, Trefferzahl schätzen']
 ];
