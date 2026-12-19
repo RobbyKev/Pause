@@ -643,6 +643,19 @@ body[data-scr=hub]::before{background:radial-gradient(40% 25% at 12% 6%,#ff7a2fa
 .rgsrc{font-size:11.5px;color:var(--mut2);margin-top:8px}
 .rgsrc a{color:var(--mut)}
 @media (prefers-reduced-motion:reduce){.rgpic,.rgline .g,.rgres div{animation:none}}
+.rgpic{position:relative}
+.rgpic.ph{background:#fff;padding:0;overflow:visible}
+.rgpic.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.rgpic .em{position:absolute;right:-8px;bottom:-8px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--c) 70%,#14121c);border:2px solid rgba(255,255,255,.5);box-shadow:0 6px 14px -6px #000}
+.rgduel .rgpic .em{width:32px;height:32px;font-size:18px;right:-6px;bottom:-6px}
+.rgspruch{font-size:15px;font-weight:600;font-style:italic;color:var(--txt);margin:4px auto 0;max-width:30ch;animation:rgDrop .5s 1s both}
+.rginfo{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:12px;border-radius:16px;background:var(--card2);border:1px solid var(--line);margin-bottom:10px;animation:rgDrop .4s both}
+.rginfo.empty{display:none}
+.rginfo img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;background:#fff}
+.rginfo b{display:block;font-size:13.5px;margin-bottom:3px}
+.rginfo p{font-size:13px;line-height:1.45;color:var(--mut)}
+.rginfo a{display:inline-block;margin-top:5px;font-size:12.5px;font-weight:600;color:var(--c);filter:brightness(1.4)}
+.rgtag.fish{background:#4dabf7;color:#04111c}
 </style>
 </head>
 <body>
@@ -1307,7 +1320,10 @@ body[data-scr=hub]::before{background:radial-gradient(40% 25% at 12% 6%,#ff7a2fa
       <li><b>Volltreffer</b> (höchstens 3 % daneben): +2 extra.</li>
       <li><b>Hinweise</b> kosten: Jeder aufgedeckte Hinweis macht die Runde 1 Punkt billiger (mindestens 1).</li>
       <li><b>Nicht drüber</b> (Schalter): Wer über dem Preis liegt, ist raus, wie in der bekannten Fernsehshow.</li>
+      <li>Wer am weitesten daneben liegt, wird <b>🐟 Fisch des Tages</b> und bekommt einen frechen Spruch.</li>
     </ul>
+    <h3>Echte Fotos</h3>
+    <p>Mit dem Schalter „Echte Fotos“ holt das Spiel ein passendes Bild aus der Wikipedia und zeigt nach dem Auflösen eine kurze Info zum Produkt. Ohne Internet erscheint das Bildchen.</p>
     <h3>Teurer oder billiger?</h3>
     <p>Zwei Produkte, alle tippen auf das teurere. Jede richtige Wahl bringt 1 Punkt.</p>
     <p class="small" style="text-align:left">Die Preise sind gerundete Richtwerte für Deutschland, Stand Ende 2026. Im Laden kann es abweichen.</p>
@@ -1330,7 +1346,9 @@ body[data-scr=hub]::before{background:radial-gradient(40% 25% at 12% 6%,#ff7a2fa
       <li>Gewertet wird, um welchen Faktor du daneben liegst. 2.000 statt 1.000 ist genauso weit weg wie 500.</li>
       <li>Am nächsten dran: <b>3 Punkte</b>, Platz zwei 1 Punkt (ab drei Leuten).</li>
       <li><b>Volltreffer</b> (höchstens 10 % daneben): +2 extra. Hinweise kosten je 1 Punkt.</li>
+      <li>Wer am weitesten daneben liegt, ist der <b>🙈 Blindfisch</b>.</li>
     </ul>
+    <p>Nach dem Auflösen seht ihr den <b>ersten Treffer</b> der Suche, oft überraschend.</p>
     <h3>Mehr oder weniger?</h3>
     <p>Zwei Begriffe, alle tippen, welcher öfter vorkommt. Richtig = 1 Punkt.</p>
     <button class="big" style="margin-top:18px" data-rgclose>Alles klar</button>
@@ -4593,146 +4611,168 @@ updateHubCount();
 /* ===================== Spielrunde: Startseite ===================== */
 /* ===================== Schätzspiele: Daten ===================== */
 // Kategorie|Bild|Produkt|Detail|Preis in Euro (gerundete Richtwerte Deutschland, Ende 2026)
-const PR_CATS = [['sup', 'Supermarkt'], ['dro', 'Drogerie'], ['tec', 'Technik'], ['hau', 'Haushalt'], ['fre', 'Freizeit'], ['mob', 'Unterwegs'], ['ess', 'Essen gehen'], ['lux', 'Kurios & Luxus']];
-const PR_ITEMS = `sup|🧈|Butter|250 g, Markenbutter|2.49
-sup|🥛|Frische Vollmilch|1 Liter|1.29
-sup|🥚|Eier|10 Stück, Freilandhaltung|3.29
-sup|🍌|Bananen|1 kg|1.69
-sup|🍫|Tafel Vollmilchschokolade|100 g, Markenware|1.79
-sup|☕|Kaffee, gemahlen|500 g, Markenkaffee|7.99
-sup|🍝|Spaghetti|500 g, italienische Marke|1.99
-sup|🍞|Toastbrot|500 g|1.49
-sup|🥒|Salatgurke|1 Stück|0.79
-sup|🧀|Gouda in Scheiben|400 g|3.49
-sup|🍕|Tiefkühlpizza|Markenpizza, 1 Stück|3.29
-sup|🥤|Cola|1,5 Liter, Markenware, ohne Pfand|2.19
-sup|🍺|Kasten Bier|20 × 0,5 Liter, ohne Pfand|17.99
-sup|🍯|Honig|500 g im Glas|5.49
-sup|🥑|Avocado|1 Stück|1.29
-sup|🍓|Erdbeeren|500 g Schale, im Winter|4.99
-sup|🍋|Zitronen|500 g im Netz|1.49
-sup|🥜|Erdnussbutter|350 g Glas|3.29
-sup|🍪|Butterkekse|200 g Packung|1.49
-sup|🍿|Mikrowellen-Popcorn|3er-Pack|2.29
-sup|🧃|Orangensaft|1 Liter, 100 % Saft|2.49
-sup|🍷|Rotwein|0,75 Liter, Supermarkt-Mittelklasse|6.99
-sup|🥂|Sekt|0,75 Liter, Markensekt|4.99
-sup|🍾|Champagner|0,75 Liter, bekannte Marke|49.99
-sup|🥓|Frühstücksspeck|100 g|1.69
-sup|🐟|Lachsfilet|250 g, tiefgekühlt|5.99
-sup|🍟|Pommes|1 kg, tiefgekühlt|2.49
-sup|🍦|Eis|900 ml Packung, Markeneis|3.99
-sup|🧂|Speisesalz|500 g|0.65
-sup|🐻|Gummibärchen|175 g Tüte, Markenware|1.39
-sup|🥫|Gehackte Tomaten|400 g Dose|0.89
-sup|🫒|Olivenöl|0,5 Liter, nativ extra|7.99
-sup|🍚|Reis|1 kg|1.99
-sup|🥕|Karotten|1 kg|1.29
-sup|🍎|Äpfel|1 kg|2.99
-sup|🥩|Rinderfilet|1 kg beim Metzger|69.00
-sup|🍣|Sushi-Box|Supermarkt, 8 Stück|6.99
-sup|🌶️|Ketchup|500 ml, Markenware|2.79
-dro|🪥|Zahnbürste|Handzahnbürste, Markenware|2.95
-dro|🧴|Duschgel|250 ml|1.45
-dro|🧻|Toilettenpapier|8 Rollen, 3-lagig|4.25
-dro|🧼|Seife|100 g Stück|1.25
-dro|💄|Lippenstift|Drogerie-Marke|4.95
-dro|🪒|Rasierklingen|4er-Pack, Markenware|14.95
-dro|🧽|Spülschwämme|10 Stück|1.45
-dro|👶|Windeln|Großpackung, etwa 40 Stück|11.95
-dro|☀️|Sonnencreme|200 ml, LSF 50|6.95
-dro|💊|Kopfschmerztabletten|20 Stück, Markenware aus der Apotheke|8.95
-dro|🩹|Pflaster|20 Strips|2.45
-dro|🫧|Waschmittel|20 Waschladungen, Markenware|6.95
-dro|🦷|Zahnpasta|75 ml Tube|1.95
-dro|🌸|Parfum|50 ml Eau de Parfum, Designermarke|89.00
-dro|💅|Nagellack|Drogerie-Marke|2.95
-tec|📱|Top-Smartphone|neuestes Modell, 256 GB|1199
-tec|🎧|Kopfhörer|kabellos mit Noise-Cancelling, Over-Ear|349
-tec|💻|Laptop|Mittelklasse, 15 Zoll|699
-tec|🎮|Spielkonsole|aktuelle Generation|499
-tec|📺|Fernseher|55 Zoll, 4K|549
-tec|🔌|Ladekabel|USB-C, 1 m, Markenware|19.99
-tec|🖱️|Computermaus|kabellos, einfach|14.99
-tec|⌚|Smartwatch|Markenware, neueste Generation|449
-tec|📷|Systemkamera|Einsteigerset mit Objektiv|699
-tec|🔋|Batterien|AA, 8er-Pack, Markenware|7.99
-tec|🖨️|Druckerpatrone|Original, schwarz|29.99
-tec|🕹️|Controller|Original-Controller für die Konsole|69.99
-tec|💾|USB-Stick|64 GB|9.99
-tec|🔊|Bluetooth-Lautsprecher|klein, Markenware|49.99
-tec|🚁|Drohne|Einsteiger mit Kamera|299
-tec|🧮|Grafiktaschenrechner|für die Oberstufe|119
-hau|🛋️|Sofa|3-Sitzer, Möbelhaus-Mittelklasse|899
-hau|🛏️|Matratze|90 × 200 cm, Mittelklasse|299
-hau|🪑|Klappstuhl|Holz, einfach|24.99
-hau|🧹|Besen|mit Stiel|9.99
-hau|🪴|Monstera|Zimmerpflanze, etwa 60 cm|19.99
-hau|🕯️|Teelichter|100 Stück|5.49
-hau|🫖|Wasserkocher|1,7 Liter|29.99
-hau|☕|Kaffeevollautomat|Mittelklasse|549
-hau|🍳|Bratpfanne|28 cm, beschichtet|34.99
-hau|🧊|Kühlschrank|Kühl-Gefrier-Kombi|599
-hau|🤖|Saugroboter|mit Wischfunktion, Mittelklasse|349
-hau|💡|LED-Glühbirne|E27, 1 Stück|3.99
-hau|🔨|Akkuschrauber|Markenware mit Akku|99
-hau|🪜|Trittleiter|Alu, 3 Stufen|39.99
-hau|🎄|Weihnachtsbaum|Nordmanntanne, 1,75 m|45.00
-hau|🚿|Handbrause|Duschkopf|19.99
-fre|⚽|Fußball|Spielball, Markenware|29.99
-fre|🎲|Brettspiel|Familienspiel-Klassiker|29.99
-fre|🧩|Puzzle|1000 Teile|14.99
-fre|🎟️|Kinokarte|Abendvorstellung, normaler Saal|12.50
-fre|🎢|Freizeitpark|Tageskarte im größten Park Deutschlands, Erwachsene|72.00
-fre|🎳|Bowlingbahn|1 Stunde am Samstagabend|39.00
-fre|🚲|Fahrrad|Trekkingrad aus dem Fachhandel|899
-fre|🛴|E-Scooter|Mittelklasse|499
-fre|🎸|Akustikgitarre|für Einsteiger|129
-fre|🏓|Tischtennis-Set|2 Schläger mit Bällen|19.99
-fre|🎫|Deutschlandticket|1 Monat|63.00
-fre|📚|Taschenbuch|Bestseller-Roman|14.00
-fre|🎤|Konzertkarte|Stadionkonzert, großer Popstar, mittlere Kategorie|129
-fre|🧸|Teddybär|kleiner Markenteddy|39.99
-fre|⛺|Zelt|2 Personen, Einsteiger|59.99
-fre|🎿|Skipass|Tageskarte, großes Skigebiet in den Alpen|72.00
-fre|🏋️|Fitnessstudio|1 Monat bei einer Kette|29.99
-fre|🎆|Feuerwerksbatterie|100 Schuss|39.99
-mob|⛽|Ein Liter Super E10|an der Tankstelle|1.75
-mob|🚗|Neuer Kleinwagen|Grundausstattung|17990
-mob|🧽|Autowäsche|Waschstraße, Premium-Programm|15.00
-mob|🛞|Winterreifen|1 Stück, Mittelklasse|99
-mob|✈️|Flug nach Mallorca|hin und zurück, Billigflieger, Sommerferien|199
-mob|🚆|ICE Hamburg–München|Flexpreis, 2. Klasse, einfache Fahrt|159.90
-mob|🅿️|Parkhaus|1 Stunde in der Innenstadt einer Großstadt|3.50
-mob|🚕|Taxifahrt|5 km in der Stadt|17.00
-mob|🪪|Führerschein Klasse B|Gesamtkosten im Schnitt|3400
-mob|✉️|Briefmarke|Standardbrief Inland|0.95
-ess|🥙|Döner|im Fladenbrot, Großstadt|8.00
-ess|🍔|Burger-Menü|bei einer Fast-Food-Kette, mittel|9.99
-ess|🍺|Eine Maß Bier|auf dem Oktoberfest|16.00
-ess|🍕|Pizza Margherita|beim Italiener|10.50
-ess|☕|Cappuccino|im Café|3.90
-ess|🧇|Waffel|auf dem Weihnachtsmarkt|4.50
-ess|🍷|Glühwein|auf dem Weihnachtsmarkt, ohne Pfand|4.50
-ess|🐟|Fischbrötchen|mit Matjes, am Hafen|4.50
-ess|🥨|Brezel|vom Bäcker|1.10
-ess|🥐|Croissant|vom Bäcker|1.40
-ess|🍗|Grillhähnchen|ganzes Hähnchen vom Wagen|9.99
-ess|🍦|Eiskugel|eine Kugel in der Eisdiele|1.90
-lux|👜|Designer-Handtasche|Luxusmarke, berühmter Klassiker|10500
-lux|💍|Verlobungsring|Gold mit Diamant, Juwelier-Mittelklasse|2500
-lux|🏠|Einfamilienhaus|Neubau im Speckgürtel, Durchschnitt|550000
-lux|🐶|Rassehund-Welpe|vom Züchter|1800
-lux|🪥|Zahnreinigung|professionell beim Zahnarzt|110
-lux|💇|Herrenhaarschnitt|beim Friseur|28.00
-lux|💇‍♀️|Waschen, Schneiden, Föhnen|Damen, Friseur in einer mittleren Stadt|65.00
-lux|🎂|Hochzeitstorte|3 Etagen aus der Konditorei|450
-lux|🐠|Goldfisch|im Zoohandel|3.99
-lux|🦜|Wellensittich|im Zoohandel|25.00
-lux|🦞|Hummer|1 Stück, etwa 500 g, Feinkost|45.00
-lux|🗞️|Tageszeitung|Wochentagsausgabe am Kiosk|3.20
-lux|⌚|Luxusuhr|Edelstahl, Schweizer Traditionsmarke, Einstiegsmodell|7900
-lux|🛥️|Motorboot|kleines Sportboot, gebraucht|25000`.split('\n').map(l => { const [k, e, n, d, p] = l.split('|'); return { k, e, n, d, v: parseFloat(p) }; });
+const PR_CATS = [['sup', 'Supermarkt'], ['dro', 'Drogerie'], ['tec', 'Technik'], ['hau', 'Haushalt'], ['fre', 'Freizeit'], ['mob', 'Unterwegs'], ['ess', 'Essen gehen'], ['lux', 'Luxus'], ['kur', 'Kurioses']];
+const PR_ITEMS = `sup|🧈|Butter|250 g, Markenbutter|2.49|Butter
+sup|🥛|Frische Vollmilch|1 Liter|1.29|Milch
+sup|🥚|Eier|10 Stück, Freilandhaltung|3.29|Hühnerei
+sup|🍌|Bananen|1 kg|1.69|Bananen
+sup|🍫|Tafel Vollmilchschokolade|100 g, Markenware|1.79|Schokolade
+sup|☕|Kaffee, gemahlen|500 g, Markenkaffee|7.99|Kaffee
+sup|🍝|Spaghetti|500 g, italienische Marke|1.99|Spaghetti
+sup|🍞|Toastbrot|500 g|1.49|Toastbrot
+sup|🥒|Salatgurke|1 Stück|0.79|Salatgurke
+sup|🧀|Gouda in Scheiben|400 g|3.49|Gouda (Käse)
+sup|🍕|Tiefkühlpizza|Markenpizza, 1 Stück|3.29|Tiefkühlpizza
+sup|🥤|Cola|1,5 Liter, Markenware, ohne Pfand|2.19|Cola
+sup|🍺|Kasten Bier|20 × 0,5 Liter, ohne Pfand|17.99|Bierkasten
+sup|🍯|Honig|500 g im Glas|5.49|Honig
+sup|🥑|Avocado|1 Stück|1.29|Avocado
+sup|🍓|Erdbeeren|500 g Schale, im Winter|4.99|Gartenerdbeere
+sup|🍋|Zitronen|500 g im Netz|1.49|Zitrone
+sup|🥜|Erdnussbutter|350 g Glas|3.29|Erdnussbutter
+sup|🍪|Butterkekse|200 g Packung|1.49|Butterkeks
+sup|🍿|Mikrowellen-Popcorn|3er-Pack|2.29|Popcorn
+sup|🧃|Orangensaft|1 Liter, 100 % Saft|2.49|Orangensaft
+sup|🍷|Rotwein|0,75 Liter, Supermarkt-Mittelklasse|6.99|Rotwein
+sup|🥂|Sekt|0,75 Liter, Markensekt|4.99|Sekt
+sup|🍾|Champagner|0,75 Liter, bekannte Marke|49.99|Champagner (Wein)
+sup|🥓|Frühstücksspeck|100 g|1.69|Bacon
+sup|🐟|Lachsfilet|250 g, tiefgekühlt|5.99|Atlantischer Lachs
+sup|🍟|Pommes|1 kg, tiefgekühlt|2.49|Pommes frites
+sup|🍦|Eis|900 ml Packung, Markeneis|3.99|Speiseeis
+sup|🧂|Speisesalz|500 g|0.65|Speisesalz
+sup|🐻|Gummibärchen|175 g Tüte, Markenware|1.39|Gummibärchen
+sup|🥫|Gehackte Tomaten|400 g Dose|0.89|Tomate
+sup|🫒|Olivenöl|0,5 Liter, nativ extra|7.99|Olivenöl
+sup|🍚|Reis|1 kg|1.99|Reis
+sup|🥕|Karotten|1 kg|1.29|Karotte
+sup|🍎|Äpfel|1 kg|2.99|Kulturapfel
+sup|🥩|Rinderfilet|1 kg beim Metzger|69.00|Rinderfilet
+sup|🍣|Sushi-Box|Supermarkt, 8 Stück|6.99|Sushi
+sup|🌶️|Ketchup|500 ml, Markenware|2.79|Ketchup
+dro|🪥|Zahnbürste|Handzahnbürste, Markenware|2.95|Zahnbürste
+dro|🧴|Duschgel|250 ml|1.45|Duschgel
+dro|🧻|Toilettenpapier|8 Rollen, 3-lagig|4.25|Toilettenpapier
+dro|🧼|Seife|100 g Stück|1.25|Seife
+dro|💄|Lippenstift|Drogerie-Marke|4.95|Lippenstift
+dro|🪒|Rasierklingen|4er-Pack, Markenware|14.95|Rasierklinge
+dro|🧽|Spülschwämme|10 Stück|1.45|Schwamm (Reinigung)
+dro|👶|Windeln|Großpackung, etwa 40 Stück|11.95|Windel
+dro|☀️|Sonnencreme|200 ml, LSF 50|6.95|Sonnenschutzmittel
+dro|💊|Kopfschmerztabletten|20 Stück, Markenware aus der Apotheke|8.95|Acetylsalicylsäure
+dro|🩹|Pflaster|20 Strips|2.45|Heftpflaster
+dro|🫧|Waschmittel|20 Waschladungen, Markenware|6.95|Waschmittel
+dro|🦷|Zahnpasta|75 ml Tube|1.95|Zahnpasta
+dro|🌸|Parfum|50 ml Eau de Parfum, Designermarke|89.00|Parfum
+dro|💅|Nagellack|Drogerie-Marke|2.95|Nagellack
+tec|📱|Top-Smartphone|neuestes Modell, 256 GB|1199|Smartphone
+tec|🎧|Kopfhörer|kabellos mit Noise-Cancelling, Over-Ear|349|Kopfhörer
+tec|💻|Laptop|Mittelklasse, 15 Zoll|699|Notebook
+tec|🎮|Spielkonsole|aktuelle Generation|499|Spielkonsole
+tec|📺|Fernseher|55 Zoll, 4K|549|Fernsehgerät
+tec|🔌|Ladekabel|USB-C, 1 m, Markenware|19.99|USB-C
+tec|🖱️|Computermaus|kabellos, einfach|14.99|Maus (Computer)
+tec|⌚|Smartwatch|Markenware, neueste Generation|449|Smartwatch
+tec|📷|Systemkamera|Einsteigerset mit Objektiv|699|Spiegellose Systemkamera
+tec|🔋|Batterien|AA, 8er-Pack, Markenware|7.99|Mignon (Batterie)
+tec|🖨️|Druckerpatrone|Original, schwarz|29.99|Tintenpatrone
+tec|🕹️|Controller|Original-Controller für die Konsole|69.99|Gamepad
+tec|💾|USB-Stick|64 GB|9.99|USB-Speicherstick
+tec|🔊|Bluetooth-Lautsprecher|klein, Markenware|49.99|Bluetooth-Lautsprecher
+tec|🚁|Drohne|Einsteiger mit Kamera|299|Multicopter
+tec|🧮|Grafiktaschenrechner|für die Oberstufe|119|Grafikfähiger Taschenrechner
+hau|🛋️|Sofa|3-Sitzer, Möbelhaus-Mittelklasse|899|Sofa
+hau|🛏️|Matratze|90 × 200 cm, Mittelklasse|299|Matratze
+hau|🪑|Klappstuhl|Holz, einfach|24.99|Klappstuhl
+hau|🧹|Besen|mit Stiel|9.99|Besen
+hau|🪴|Monstera|Zimmerpflanze, etwa 60 cm|19.99|Fensterblatt
+hau|🕯️|Teelichter|100 Stück|5.49|Teelicht
+hau|🫖|Wasserkocher|1,7 Liter|29.99|Wasserkocher
+hau|☕|Kaffeevollautomat|Mittelklasse|549|Kaffeevollautomat
+hau|🍳|Bratpfanne|28 cm, beschichtet|34.99|Bratpfanne
+hau|🧊|Kühlschrank|Kühl-Gefrier-Kombi|599|Kühlschrank
+hau|🤖|Saugroboter|mit Wischfunktion, Mittelklasse|349|Staubsaugerroboter
+hau|💡|LED-Glühbirne|E27, 1 Stück|3.99|LED-Lampe
+hau|🔨|Akkuschrauber|Markenware mit Akku|99|Akkuschrauber
+hau|🪜|Trittleiter|Alu, 3 Stufen|39.99|Leiter (Gerät)
+hau|🎄|Weihnachtsbaum|Nordmanntanne, 1,75 m|45.00|Weihnachtsbaum
+hau|🚿|Handbrause|Duschkopf|19.99|Dusche
+fre|⚽|Fußball|Spielball, Markenware|29.99|Fußball (Sportgerät)
+fre|🎲|Brettspiel|Familienspiel-Klassiker|29.99|Brettspiel
+fre|🧩|Puzzle|1000 Teile|14.99|Puzzle
+fre|🎟️|Kinokarte|Abendvorstellung, normaler Saal|12.50|Kino
+fre|🎢|Freizeitpark|Tageskarte im größten Park Deutschlands, Erwachsene|72.00|Europa-Park
+fre|🎳|Bowlingbahn|1 Stunde am Samstagabend|39.00|Bowling
+fre|🚲|Fahrrad|Trekkingrad aus dem Fachhandel|899|Fahrrad
+fre|🛴|E-Scooter|Mittelklasse|499|Elektrotretroller
+fre|🎸|Akustikgitarre|für Einsteiger|129|Westerngitarre
+fre|🏓|Tischtennis-Set|2 Schläger mit Bällen|19.99|Tischtennis
+fre|🎫|Deutschlandticket|1 Monat|63.00|Deutschlandticket
+fre|📚|Taschenbuch|Bestseller-Roman|14.00|Taschenbuch
+fre|🎤|Konzertkarte|Stadionkonzert, großer Popstar, mittlere Kategorie|129|Konzert
+fre|🧸|Teddybär|kleiner Markenteddy|39.99|Teddybär
+fre|⛺|Zelt|2 Personen, Einsteiger|59.99|Zelt
+fre|🎿|Skipass|Tageskarte, großes Skigebiet in den Alpen|72.00|Skipass
+fre|🏋️|Fitnessstudio|1 Monat bei einer Kette|29.99|Fitnessstudio
+fre|🎆|Feuerwerksbatterie|100 Schuss|39.99|Feuerwerk
+mob|⛽|Ein Liter Super E10|an der Tankstelle|1.75|E10 (Kraftstoff)
+mob|🚗|Neuer Kleinwagen|Grundausstattung|17990|Kleinwagen
+mob|🧽|Autowäsche|Waschstraße, Premium-Programm|15.00|Autowaschanlage
+mob|🛞|Winterreifen|1 Stück, Mittelklasse|99|Winterreifen
+mob|✈️|Flug nach Mallorca|hin und zurück, Billigflieger, Sommerferien|199|Mallorca
+mob|🚆|ICE Hamburg–München|Flexpreis, 2. Klasse, einfache Fahrt|159.90|Intercity-Express
+mob|🅿️|Parkhaus|1 Stunde in der Innenstadt einer Großstadt|3.50|Parkhaus
+mob|🚕|Taxifahrt|5 km in der Stadt|17.00|Taxi
+mob|🪪|Führerschein Klasse B|Gesamtkosten im Schnitt|3400|Führerschein (Deutschland)
+mob|✉️|Briefmarke|Standardbrief Inland|0.95|Briefmarke
+ess|🥙|Döner|im Fladenbrot, Großstadt|8.00|Döner Kebab
+ess|🍔|Burger-Menü|bei einer Fast-Food-Kette, mittel|9.99|Hamburger
+ess|🍺|Eine Maß Bier|auf dem Oktoberfest|16.00|Oktoberfest
+ess|🍕|Pizza Margherita|beim Italiener|10.50|Pizza Margherita
+ess|☕|Cappuccino|im Café|3.90|Cappuccino
+ess|🧇|Waffel|auf dem Weihnachtsmarkt|4.50|Waffel
+ess|🍷|Glühwein|auf dem Weihnachtsmarkt, ohne Pfand|4.50|Glühwein
+ess|🐟|Fischbrötchen|mit Matjes, am Hafen|4.50|Fischbrötchen
+ess|🥨|Brezel|vom Bäcker|1.10|Brezel
+ess|🥐|Croissant|vom Bäcker|1.40|Croissant
+ess|🍗|Grillhähnchen|ganzes Hähnchen vom Wagen|9.99|Brathähnchen
+ess|🍦|Eiskugel|eine Kugel in der Eisdiele|1.90|Eisdiele
+lux|👜|Designer-Handtasche|Luxusmarke, berühmter Klassiker|10500|Handtasche
+lux|💍|Verlobungsring|Gold mit Diamant, Juwelier-Mittelklasse|2500|Verlobungsring
+lux|🏠|Einfamilienhaus|Neubau im Speckgürtel, Durchschnitt|550000|Einfamilienhaus
+lux|🐶|Rassehund-Welpe|vom Züchter|1800|Welpe
+lux|🪥|Zahnreinigung|professionell beim Zahnarzt|110|Professionelle Zahnreinigung
+lux|💇|Herrenhaarschnitt|beim Friseur|28.00|Friseur
+lux|💇‍♀️|Waschen, Schneiden, Föhnen|Damen, Friseur in einer mittleren Stadt|65.00|Friseur
+lux|🎂|Hochzeitstorte|3 Etagen aus der Konditorei|450|Hochzeitstorte
+lux|🐠|Goldfisch|im Zoohandel|3.99|Goldfisch
+lux|🦜|Wellensittich|im Zoohandel|25.00|Wellensittich
+lux|🦞|Hummer|1 Stück, etwa 500 g, Feinkost|45.00|Hummer
+lux|🗞️|Tageszeitung|Wochentagsausgabe am Kiosk|3.20|Tageszeitung
+lux|⌚|Luxusuhr|Edelstahl, Schweizer Traditionsmarke, Einstiegsmodell|7900|Armbanduhr
+lux|🛥️|Motorboot|kleines Sportboot, gebraucht|25000|Motorboot
+kur|💨|Furzkissen|Scherzartikel aus Gummi|2.99|Furzkissen
+kur|🍌|Bananenschneider|aus Plastik, für die perfekte Scheibe|5.99|-
+kur|⭐|Einen Stern taufen|mit Urkunde, Online-Anbieter|39.00|Sterntaufe
+kur|🌕|Grundstück auf dem Mond|„1 Acre“ mit Urkunde|29.99|Mond
+kur|🧻|Klopapier mit Sudoku|1 Rolle|4.99|Sudoku
+kur|🐄|Eine Milchkuh|vom Bauern|2200|Hausrind
+kur|🦙|Lama-Wanderung|1 Stunde mit Lama, pro Person|39.00|Lama (Tier)
+kur|🪖|Panzer fahren|15 Minuten auf dem Übungsgelände|249|Kampfpanzer
+kur|🎅|Weihnachtsmann mieten|30 Minuten Hausbesuch an Heiligabend|89.00|Weihnachtsmann
+kur|🦷|Goldzahn|Krone aus Gold beim Zahnarzt|900|Zahnkrone
+kur|🧦|Socken mit Gesicht drauf|1 Paar aus dem Geschenkladen|9.99|Socke
+kur|🥫|Dose frische Alpenluft|Souvenir|9.99|Luft
+kur|🐌|Weinbergschnecken|12 Stück in der Dose, Feinkost|6.99|Weinbergschnecke
+kur|🦆|Gummiente|klassisch gelb|2.99|Quietscheente
+kur|🏆|Pokal mit Gravur|„Bester Papa der Welt“|24.99|Pokal
+kur|🎤|Karaoke-Mikrofon|Bluetooth, mit eingebautem Lautsprecher|24.99|Karaoke
+kur|👽|Aufblasbares Alien-Kostüm|lebensgroß|49.99|-
+kur|🪦|Grabstein|einfach, Granit, mit Inschrift|2500|Grabstein
+kur|🐍|Kornnatter|Schlange aus dem Zoohandel|89.00|Kornnatter
+kur|🧀|Käsefondue-Set|für 6 Personen|39.99|Fondue
+kur|🪑|Massagesessel|mit allem Schnickschnack|1299|Massagesessel
+kur|🚽|Dusch-WC|Toilette mit Po-Dusche|899|Dusch-WC`.split('\n').map(l => { const [k, e, n, d, p, w] = l.split('|'); return { k, e, n, d, v: parseFloat(p), w: w === '-' ? '' : w }; });
 
 // Suchbegriffe für Suchtreffer (gezählt wird live in der deutschen Wikipedia)
 const ST_TERMS = `Pizza|Schnitzel|Currywurst|Sauerkraut|Gummibärchen|Spätzle|Döner|Leberkäse|Rotkohl|Marzipan|Lebkuchen|Christstollen|Weißwurst|Brezel|Nutella|Kartoffelsalat|Fischbrötchen|Spaghetti|Sushi|Käsefondue
@@ -4743,8 +4783,12 @@ Berlin|Hamburg|Castrop-Rauxel|Bielefeld|Wanne-Eickel|Buxtehude|Helgoland|Sylt|Ma
 Goethe|Schiller|Mozart|Beethoven|Einstein|Napoleon|Kleopatra|Elvis Presley|Michael Jackson|Helene Fischer|Dieter Bohlen|Heidi Klum|Thomas Gottschalk|Angela Merkel|Taylor Swift|Harry Potter|Pumuckl|Biene Maja|Sandmännchen|Tatort
 Wikipedia|Internet|Smartphone|Roboter|Künstliche Intelligenz|Bitcoin|Dampfmaschine|Glühbirne|Faxgerät|Kassette|Walkman|Schallplatte|Tamagotchi|Zauberwürfel
 Liebe|Freundschaft|Langeweile|Schluckauf|Gänsehaut|Mittagsschlaf|Muskelkater|Heimweh|Fernweh|Schadenfreude|Gemütlichkeit|Feierabend|Stau|Baustelle|Bürokratie|Steuererklärung|Mittwoch|Freitag der 13.
+Unterhose|Furz|Schnabeltier|Kartoffelpuffer|Nacktschnecke|Wackelpudding|Kaffeefahrt|Bierbauch|Klobürste|Quietscheente|Schlafanzug|Jogginghose|Pantoffel|Spießer|Kaffeeklatsch|Dorfdisco|Pommesbude|Schrebergarten|Gartenzaun|Hausschuh|Ohrwurm|Mundgeruch|Warmduscher|Weichei|Tofu|Brokkoli|Rosenkohl|Leberwurst|Schweinshaxe|Mett
 Vampir|Zombie|Hexe|Pirat|Ritter|Ninja|Astronaut|Feuerwehr|Polizei|Bäcker|Schornsteinfeger|Hausmeister|Zahnarzt|Bundeskanzler|Papst|König|Prinzessin
 Mond|Mars|Sonnenfinsternis|Vulkan|Tornado|Regenbogen|Polarlicht|Gletscher|Wüste|Urwald|Atlantis|Bermudadreieck|Loch Ness|Ufo|Yeti`.split(/[|\n]/).map(s => s.trim()).filter(Boolean);
+
+// Lustige Paare für „Mehr oder weniger?“
+const ST_PAIRS = [['Bier', 'Wasser'], ['Katze', 'Hund'], ['Goethe', 'Helene Fischer'], ['Schnitzel', 'Salat'], ['Montag', 'Freitag'], ['Ufo', 'Einhorn'], ['Bielefeld', 'Atlantis'], ['Pizza', 'Brokkoli'], ['Kaffee', 'Tee'], ['Vampir', 'Zombie'], ['Ritter', 'Pirat'], ['Mallorca', 'Sylt'], ['Napoleon', 'Pumuckl'], ['Socke', 'Unterhose'], ['Weihnachtsmann', 'Osterhase'], ['Dackel', 'Pinguin'], ['Berlin', 'Buxtehude'], ['Bratwurst', 'Tofu'], ['Mond', 'Mars'], ['Lederhose', 'Jogginghose'], ['Einstein', 'Dieter Bohlen'], ['Schlager', 'Heavy Metal'], ['Gartenzwerg', 'Statue'], ['Schnabeltier', 'Känguru'], ['Faultier', 'Bundestag'], ['Bierbauch', 'Sixpack'], ['Rosenkohl', 'Schokolade'], ['Yeti', 'Loch Ness'], ['Schwiegermutter', 'Drache'], ['Mittagsschlaf', 'Frühsport']];
 /* ===================== Schätzspiele: How much is the 🐟 + Suchtreffer ===================== */
 (function () {
   const H = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -4781,7 +4825,7 @@ Mond|Mars|Sonnenfinsternis|Vulkan|Tornado|Regenbogen|Polarlicht|Gletscher|Wüste
   try { wcache = JSON.parse(localStorage.getItem(WKEY) || '{}') || {}; } catch (e) {}
   async function wikiCount(term) {
     const k = term.toLowerCase(), c = wcache[k];
-    if (c && Date.now() - c[1] < 30 * 864e5) return c[0];
+    if (c && c[2] !== undefined && Date.now() - c[1] < 30 * 864e5) return { n: c[0], hit: c[2] };
     const url = 'https://de.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=1&srprop=&srinfo=totalhits&srsearch=' + encodeURIComponent('"' + term + '"');
     const ctl = window.AbortController ? new AbortController() : null;
     const to = setTimeout(() => ctl && ctl.abort(), 9000);
@@ -4791,13 +4835,45 @@ Mond|Mars|Sonnenfinsternis|Vulkan|Tornado|Regenbogen|Polarlicht|Gletscher|Wüste
       const j = await r.json();
       const n = j && j.query && j.query.searchinfo ? j.query.searchinfo.totalhits : null;
       if (typeof n !== 'number') throw new Error('format');
-      wcache[k] = [n, Date.now()];
+      const hit = j.query.search && j.query.search[0] ? j.query.search[0].title : '';
+      wcache[k] = [n, Date.now(), hit];
       const keys = Object.keys(wcache);
       if (keys.length > 400) keys.slice(0, keys.length - 400).forEach(x => delete wcache[x]);
       try { localStorage.setItem(WKEY, JSON.stringify(wcache)); } catch (e) {}
-      return n;
+      return { n, hit };
     } finally { clearTimeout(to); }
   }
+  // Kurzinfo + Foto zu einem Artikel (REST-Zusammenfassung)
+  const wsum = {};
+  function wikiSummary(title) {
+    if (!wsum[title]) {
+      wsum[title] = fetch('https://de.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(title.replace(/ /g, '_')))
+        .then(r => r.ok ? r.json() : null)
+        .then(j => j && j.title ? { title: j.title, img: j.type === 'disambiguation' ? '' : (j.thumbnail || {}).source || '', text: j.type === 'disambiguation' ? '' : j.extract || '', url: (j.content_urls && j.content_urls.mobile && j.content_urls.mobile.page) || '' } : null)
+        .catch(() => { delete wsum[title]; return null; });
+    }
+    return wsum[title];
+  }
+  function shortText(t) {
+    t = (t || '').replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+    if (t.length <= 230) return t;
+    return t.slice(0, 225).replace(/\s\S*$/, '') + ' …';
+  }
+  // Sprüche beim Auflösen
+  const SPR = {
+    pr: {
+      hi: ['Hast du das im Flughafen-Shop gekauft?', 'Da hat dich jemand ganz schön abgezockt.', 'Mit dir gehe ich nie wieder einkaufen.', 'Das war wohl die Version mit Goldrand.', 'Inflation ist schlimm, aber SO schlimm?', 'Du zahlst bestimmt auch für Tüten extra.', 'Der Verkäufer hätte dich geliebt.'],
+      lo: ['Gibt es das bei dir noch zu Preisen von 1995?', 'So viel kostet das vielleicht auf dem Flohmarkt.', 'Schnäppchenjäger-Alarm!', 'So billig? Da wäre bestimmt was faul.', 'Früher war alles billiger, gell?', 'In D-Mark wäre das vielleicht richtig.', 'Du warst schon lange nicht mehr einkaufen, oder?'],
+      bull: ['Bist du heimlich Kassierer?', 'Du hast wohl den Kassenzettel im Kopf.', 'Preisgedächtnis wie ein Elefant!', 'Volltreffer! Das riecht nach Insiderwissen.', 'Sparfuchs-Level: Profi.'],
+      tag: '🐟 Fisch des Tages'
+    },
+    st: {
+      hi: ['So berühmt ist das nun auch wieder nicht.', 'Du glaubst, die Wikipedia handelt nur davon?', 'Hast du das Internet zweimal gezählt?', 'Übertreiben ist auch eine Kunst.', 'Ganz knapp daneben ist auch vorbei. Sehr weit daneben auch.'],
+      lo: ['Unterschätzt! Das Ding ist ein Star.', 'Hast du im Lexikon von Oma nachgeschaut?', 'Die Wikipedia weiß mehr, als du denkst.', 'Da hast du die Rechnung ohne die Nerds gemacht.', 'Bescheidenheit ist eine Zier, aber hier falsch.'],
+      bull: ['Bist du die Wikipedia?', 'Suchmaschine auf zwei Beinen!', 'Unheimlich genau. Arbeitest du heimlich im Internet?', 'Wikipedia-Orakel!'],
+      tag: '🙈 Blindfisch'
+    }
+  };
   const wikiLink = t => 'https://de.wikipedia.org/w/index.php?fulltext=1&search=' + encodeURIComponent('"' + t + '"');
 
   /* ---------- Die beiden Spiele ---------- */
@@ -4805,7 +4881,7 @@ Mond|Mars|Sonnenfinsternis|Vulkan|Tornado|Regenbogen|Polarlicht|Gletscher|Wüste
     pr: {
       key: 'tischgames_preis', title: 'How much is the 🐟',
       modes: [['schaetzen', 'Preis schätzen', 'Wer am nächsten dran ist, punktet'], ['duell', 'Teurer oder billiger?', 'Zwei Produkte, welches kostet mehr?']],
-      cfg: { mode: 'schaetzen', rounds: 8, hints: true, hidden: false, over: false, cats: PR_CATS.map(c => c[0]), sound: true, vibe: true },
+      cfg: { mode: 'schaetzen', rounds: 8, hints: true, hidden: false, over: false, photos: true, cats: PR_CATS.map(c => c[0]), sound: true, vibe: true },
       ask: 'Was kostet das?', duelAsk: 'Was ist teurer?', valLbl: 'Der Preis',
       fmt: eur, parse: parsePrice, im: 'decimal', ph: '0,00 €',
       dist: (g, v) => Math.abs(g - v),
@@ -4859,7 +4935,7 @@ Mond|Mars|Sonnenfinsternis|Vulkan|Tornado|Regenbogen|Polarlicht|Gletscher|Wüste
       <div class="row"><div>Runden</div><div class="step"><button data-step="-1">−</button><output data-rg="rounds"></output><button data-step="1">+</button></div></div>
       ${sw('hidden', 'Verdeckt tippen', 'Handy geht reihum, keiner sieht die anderen Tipps')}
       ${sw('hints', 'Hinweise', 'Bis zu drei, jeder kostet 1 Punkt')}
-      ${g.id === 'pr' ? sw('over', 'Nicht drüber', 'Wer über dem Preis liegt, ist raus') : ''}
+      ${g.id === 'pr' ? sw('over', 'Nicht drüber', 'Wer über dem Preis liegt, ist raus') + sw('photos', 'Echte Fotos', 'Bilder und Infos aus der Wikipedia, braucht Internet') : ''}
       ${sw('sound', 'Töne')}${sw('vibe', 'Vibration')}
     </div>
     <button class="big" data-rg="start">Los geht's</button>`;
@@ -4940,6 +5016,18 @@ Mond|Mars|Sonnenfinsternis|Vulkan|Tornado|Regenbogen|Polarlicht|Gletscher|Wüste
     S.used.add(key(it));
     return Object.assign({}, it);
   }
+  function loadInfo(g, it, slot, title) {
+    if (!title) return;
+    const S = g.S, rd = S.round, tok = S.token;
+    wikiSummary(title).then(s => {
+      if (!s || S.round !== rd || S.token !== tok) return;
+      it.info = s;
+      const st = el(g, 'stage');
+      if (g.id === 'pr') st.querySelectorAll(`[data-pic="${slot}"]`).forEach(b => { if (s.img) { b.classList.add('ph'); b.innerHTML = picInner(it); } });
+      const ib = st.querySelector(`[data-info="${slot}"]`);
+      if (ib) ib.outerHTML = infoHTML(g, it, slot);
+    });
+  }
   function newRound(g) {
     const S = g.S;
     S.round++;
@@ -4949,14 +5037,25 @@ Mond|Mars|Sonnenfinsternis|Vulkan|Tornado|Regenbogen|Polarlicht|Gletscher|Wüste
     if (g.id === 'pr') {
       S.a = drawItem(g); S.b = duel ? drawItem(g, S.a) : null;
       S.phase = 'guess';
+      if (g.cfg.photos) { loadInfo(g, S.a, 'a', S.a.w); if (S.b) loadInfo(g, S.b, 'b', S.b.w); }
     } else if (!duel && g.cfg.src === 'eigene') {
       S.author = (S.round - 1) % S.players.length;
       S.a = null; S.b = null; S.phase = 'term';
     } else {
-      S.a = drawItem(g); S.b = duel ? drawItem(g, S.a) : null;
+      drawPair(g, duel);
       fetchCounts(g);
     }
     render(g);
+  }
+  function drawPair(g, duel) {
+    const S = g.S;
+    S.usedPairs = S.usedPairs || new Set();
+    const free = ST_PAIRS.filter(p => !S.usedPairs.has(p.join('|')));
+    if (duel && free.length && Math.random() < .6) {
+      const p = pick(free); S.usedPairs.add(p.join('|'));
+      const sw = Math.random() < .5;
+      S.a = { t: p[sw ? 1 : 0] }; S.b = { t: p[sw ? 0 : 1] };
+    } else { S.a = drawItem(g); S.b = duel ? drawItem(g, S.a) : null; }
   }
   function fetchCounts(g) {
     const S = g.S, tok = S.token, rd = S.round;
@@ -4964,9 +5063,10 @@ Mond|Mars|Sonnenfinsternis|Vulkan|Tornado|Regenbogen|Polarlicht|Gletscher|Wüste
     const items = [S.a, S.b].filter(Boolean);
     Promise.all(items.map(it => wikiCount(it.t))).then(ns => {
       if (S.token !== tok || S.round !== rd) return;
-      ns.forEach((n, i) => { items[i].v = n; });
+      ns.forEach((r, i) => { items[i].v = r.n; items[i].hit = r.hit; });
       if (S.b && S.a.v === S.b.v) { S.b = drawItem(g, S.a); fetchCounts(g); return; }
       S.phase = 'guess'; render(g);
+      items.forEach((it, i) => loadInfo(g, it, i ? 'b' : 'a', it.hit));
     }).catch(() => {
       if (S.token !== tok || S.round !== rd) return;
       S.phase = 'err'; render(g);
@@ -4987,9 +5087,20 @@ Mond|Mars|Sonnenfinsternis|Vulkan|Tornado|Regenbogen|Polarlicht|Gletscher|Wüste
     const s = pr && v < 1 ? String(Math.round(v * 100)) : String(Math.floor(v));
     return pr && v < 1 ? `Die Cent beginnen mit einer ${s[0]}.` : `Die erste Ziffer ist eine ${s[0]}.`;
   }
+  function picInner(it) {
+    return it.info && it.info.img ? `<img src="${H(it.info.img)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('ph');this.parentNode.textContent=this.nextElementSibling.textContent"><span class="em">${it.e}</span>` : it.e;
+  }
+  function infoHTML(g, it, slot) {
+    if (!it.info) return `<div class="rginfo empty" data-info="${slot}"></div>`;
+    const s = it.info, txt = shortText(s.text);
+    const link = s.url ? `<a href="${H(s.url)}" target="_blank" rel="noopener">Mehr in der Wikipedia</a>` : '';
+    if (g.id === 'pr') return txt ? `<div class="rginfo" data-info="${slot}"><div><b>Schon gewusst?</b><p>${H(txt)}</p>${link}</div></div>` : `<div class="rginfo empty" data-info="${slot}"></div>`;
+    const pre = g.S.mode === 'duell' ? slot.toUpperCase() + ': ' : '';
+    return `<div class="rginfo" data-info="${slot}">${s.img ? `<img src="${H(s.img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}<div><b>${pre}Erster Treffer: ${H(s.title)}</b>${txt ? `<p>${H(txt)}</p>` : ''}${link}</div></div>`;
+  }
   function itemHTML(g, it, letter) {
     const inner = g.id === 'pr'
-      ? `<div class="rgpic">${it.e}</div><div class="rgname">${H(it.n)}</div><div class="rgdet">${H(it.d)}</div>`
+      ? `<div class="rgpic${it.info && it.info.img ? ' ph' : ''}" data-pic="${letter || 'a'}">${picInner(it)}</div><div class="rgname">${H(it.n)}</div><div class="rgdet">${H(it.d)}</div>`
       : `<div class="rgpic term">„${H(it.t)}“</div>`;
     return letter ? `<div data-pick="${letter}"><i>${letter.toUpperCase()}</i>${inner}</div>` : `<div class="rgitem">${inner}</div>`;
   }
@@ -5062,12 +5173,13 @@ Mond|Mars|Sonnenfinsternis|Vulkan|Tornado|Regenbogen|Polarlicht|Gletscher|Wüste
       const w = S.res.win;
       const card = (it, k) => itemHTML(g, it, k).replace(`data-pick="${k}"`, `data-pick="${k}" class="${w === k || w === 'ab' ? 'win' : ''}"`).replace(/<\/div>$/, `<div class="pv" data-rgcount="${it.v}">${d.fmt(it.v)}</div></div>`);
       return `<div class="rgq">${d.duelAsk}</div><div class="rgduel">${card(S.a, 'a')}${card(S.b, 'b')}</div>
-        <div class="rgres">${S.res.rows.map((r, k) => `<div class="${r.pts ? 'top1' : ''}" style="animation-delay:${.9 + k * .08}s"><b>${H(r.name)}<small>tippt ${r.vote ? r.vote.toUpperCase() : '–'}</small></b><span>${r.pts ? 'richtig' : 'leider nein'}</span><em class="${r.pts ? '' : 'z'}">+${r.pts}</em></div>`).join('')}</div>${src}${next}`;
+        ${S.res.spruch ? `<p class="rgspruch">${H(S.res.spruch)}</p>` : ''}
+        <div class="rgres">${S.res.rows.map((r, k) => `<div class="${r.pts ? 'top1' : ''}" style="animation-delay:${.9 + k * .08}s"><b>${H(r.name)}<small>tippt ${r.vote ? r.vote.toUpperCase() : '–'}</small></b><span>${r.pts ? 'richtig' : 'leider nein'}</span><em class="${r.pts ? '' : 'z'}">+${r.pts}</em></div>`).join('')}</div>${g.id === 'st' ? infoHTML(g, S.a, 'a') + infoHTML(g, S.b, 'b') : ''}${src}${next}`;
     }
     const v = S.a.v;
     const head = g.id === 'pr' ? `<div class="rgname" style="margin:0">${S.a.e} ${H(S.a.n)}</div><div class="rgdet">${H(S.a.d)}</div>` : `<div class="rgname" style="margin:0">„${H(S.a.t)}“</div>`;
-    return `<div class="rgq">${d.valLbl}</div>${head}<div class="rgbig" data-rgcount="${v}">${d.fmt(v)}</div>${lineHTML(g)}
-      <div class="rgres">${S.res.rows.map((r, k) => `<div class="${r.place === 1 ? 'top1' : ''}" style="animation-delay:${1 + k * .08}s"><b>${H(r.name)}${r.bull ? '<i class="rgtag">Volltreffer</i>' : ''}<small>${r.g === null ? 'kein Tipp' : d.fmt(r.g)}</small></b><span>${r.g === null ? '' : r.out ? 'drüber, raus' : d.diff(r.g, v)}</span><em class="${r.pts ? '' : 'z'}">+${r.pts}</em></div>`).join('')}</div>${src}${next}`;
+    return `<div class="rgq">${d.valLbl}</div>${head}<div class="rgbig" data-rgcount="${v}">${d.fmt(v)}</div>${S.res.spruch ? `<p class="rgspruch">${H(S.res.spruch)}</p>` : ''}${lineHTML(g)}
+      <div class="rgres">${S.res.rows.map((r, k) => `<div class="${r.place === 1 ? 'top1' : ''}" style="animation-delay:${1 + k * .08}s"><b>${H(r.name)}${r.bull ? '<i class="rgtag">Volltreffer</i>' : ''}${r.fish ? `<i class="rgtag fish">${SPR[g.id].tag}</i>` : ''}<small>${r.g === null ? 'kein Tipp' : d.fmt(r.g)}</small></b><span>${r.g === null ? '' : r.out ? 'drüber, raus' : d.diff(r.g, v)}</span><em class="${r.pts ? '' : 'z'}">+${r.pts}</em></div>`).join('')}</div>${infoHTML(g, S.a, 'a')}${src}${next}`;
   }
   function lineHTML(g) {
     const S = g.S, v = S.a.v, gs = S.res.rows.filter(r => r.g !== null);
@@ -5109,8 +5221,10 @@ Mond|Mars|Sonnenfinsternis|Vulkan|Tornado|Regenbogen|Polarlicht|Gletscher|Wüste
     if (S.mode === 'duell') {
       const win = S.a.v === S.b.v ? 'ab' : S.a.v > S.b.v ? 'a' : 'b';
       const rows = S.players.map((p, i) => { const pts = S.votes[i] && win.includes(S.votes[i]) ? 1 : 0; p.total += pts; return { name: p.name, vote: S.votes[i], pts }; });
-      S.res = { win, rows };
-      return rows.some(r => r.pts);
+      const right = rows.filter(r => r.pts).length;
+      const spruch = right === 0 ? pick(['Alle daneben! Das hat wohl keiner kommen sehen.', 'Null Treffer. Respekt, das muss man erst mal schaffen.', 'Kollektiver Irrtum!']) : right === rows.length && rows.length > 1 ? pick(['Zu leicht? Nächstes Mal wird es gemeiner.', 'Alle richtig! Langweilig.', 'Einstimmig. Seid ihr abgesprochen?']) : '';
+      S.res = { win, rows, spruch };
+      return { bull: rows.some(r => r.pts), fish: false };
     }
     const v = S.a.v, b = base(g);
     const rows = S.players.map((p, i) => {
@@ -5128,17 +5242,27 @@ Mond|Mars|Sonnenfinsternis|Vulkan|Tornado|Regenbogen|Polarlicht|Gletscher|Wüste
       if (d.bull(r.g, v)) { r.bull = true; r.pts += 2; }
       S.players[r.i].total += r.pts;
     });
+    // Fisch des Tages: am weitesten daneben (nur mit mindestens zwei Tipps)
+    const tipped = rows.filter(r => r.g !== null);
+    let worst = null;
+    if (tipped.length) worst = tipped.reduce((a, b) => d.dist(b.g, v) > d.dist(a.g, v) ? b : a);
+    if (worst && tipped.length >= 2 && !worst.bull && d.dist(worst.g, v) > d.dist(tipped.reduce((a, b) => d.dist(b.g, v) < d.dist(a.g, v) ? b : a).g, v)) worst.fish = true;
+    const bullRow = rows.find(r => r.bull), sp = SPR[g.id];
+    let spruch = '';
+    if (bullRow) spruch = `${bullRow.name}: ${pick(sp.bull)}`;
+    else if (worst && !d.bull(worst.g, v)) spruch = `${worst.name}: ${pick(worst.g > v ? sp.hi : sp.lo)}`;
     rows.sort((a, b) => a.dist - b.dist || (a.g === null) - (b.g === null));
-    S.res = { rows };
-    return rows.some(r => r.bull);
+    S.res = { rows, spruch };
+    return { bull: !!bullRow, fish: rows.some(r => r.fish) };
   }
 
   function reveal(g) {
     const S = g.S;
     if (S.mode === 'duell' ? !S.votes.every(Boolean) : !S.guesses.some(x => x !== null)) { vib(g, 40); return; }
-    const bull = score(g);
+    const { bull, fish } = score(g);
     S.phase = 'reveal'; S.anim = true;
     render(g);
+    if (fish) setTimeout(() => [0, .09, .2].forEach((w, k) => snd(g, 380 + k * 130, .09, .12, 'sine', w)), 1500);
     setTimeout(() => {
       if (bull) { [523, 659, 784, 1047].forEach((f, k) => snd(g, f, .2, .14, 'triangle', k * .1)); vib(g, [40, 40, 90]); }
       else { snd(g, 880, .1, .12); snd(g, 1320, .14, .1, 'sine', .07); vib(g, 25); }
@@ -5203,7 +5327,7 @@ Mond|Mars|Sonnenfinsternis|Vulkan|Tornado|Regenbogen|Polarlicht|Gletscher|Wüste
     else if (a === 'retry') fetchCounts(g);
     else if (a === 'skip') {
       if (g.cfg.src === 'eigene' && S.mode !== 'duell') { S.phase = 'term'; render(g); }
-      else { S.a = drawItem(g); S.b = S.mode === 'duell' ? drawItem(g, S.a) : null; fetchCounts(g); }
+      else { drawPair(g, S.mode === 'duell'); fetchCounts(g); }
     }
   }
 
