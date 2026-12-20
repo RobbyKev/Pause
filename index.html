@@ -78,16 +78,37 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;dis
 .a-title{font-size:0.78rem;font-weight:500;color:var(--text);}
 .a-sub{font-size:0.66rem;color:var(--muted);margin-top:0.07rem;}
 .a-stop{font-size:0.63rem;color:var(--accent);font-weight:500;margin-left:auto;flex-shrink:0;}
-.atem-wrap{display:flex;flex-direction:column;align-items:center;gap:1.1rem;padding:1rem 0;}
-.atem-c{width:130px;height:130px;border-radius:50%;background:rgba(var(--aRGB),0.12);border:2px solid rgba(var(--aRGB),0.25);display:flex;align-items:center;justify-content:center;font-size:0.82rem;color:var(--accent);font-weight:500;transition:transform 4s ease-in-out,background 1s,border-color 1s;}
-.atem-c.expand{transform:scale(1.4);background:rgba(var(--aRGB),0.22);border-color:rgba(var(--aRGB),0.6);}
-.atem-c.hold{transform:scale(1.4);border-color:rgba(var(--aRGB),0.8);}
-.atem-c.shrink{transform:scale(1);background:rgba(var(--aRGB),0.08);border-color:rgba(var(--aRGB),0.2);}
-.atem-lbl{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--text);text-align:center;}
-.atem-sub2{font-size:0.72rem;color:var(--muted);text-align:center;}
-.atem-methods{display:flex;gap:0.4rem;flex-wrap:wrap;justify-content:center;}
-.atem-method{padding:0.28em 0.75em;border-radius:100px;font-size:0.68rem;font-weight:500;background:transparent;border:1px solid rgba(255,255,255,0.1);color:var(--muted2);cursor:pointer;transition:all 0.15s;width:auto;}
+/* ATEM (Dez 2026 überarbeitet) */
+#screen-atem{gap:0.7rem;}
+.atem-methods{display:flex;gap:0.4rem;flex-wrap:wrap;}
+.atem-methods::-webkit-scrollbar{display:none}
+.atem-method{flex:none;padding:0.28em 0.75em;border-radius:100px;font-size:0.68rem;font-weight:500;background:transparent;border:1px solid rgba(255,255,255,0.1);color:var(--muted2);cursor:pointer;transition:all 0.15s;width:auto;}
 .atem-method.active{background:rgba(var(--aRGB),0.12);border-color:var(--accent);color:var(--accent);}
+.atem-info{font-size:0.8rem;color:var(--muted2);line-height:1.45;min-height:2.3em;}
+.atem-info b{color:var(--text);font-weight:600;}
+.atem-stage{flex:none;position:relative;width:220px;height:220px;margin:0.2rem auto 0;display:flex;align-items:center;justify-content:center;}
+.atem-ring{position:absolute;inset:0;transform:rotate(-90deg);}
+.atem-ring circle{fill:none;stroke-width:3;}
+.atem-ring .tr{stroke:rgba(255,255,255,0.07);}
+.atem-ring .pr{stroke:var(--accent);stroke-linecap:round;opacity:.85;}
+.atem-orb{position:absolute;width:104px;height:104px;left:58px;top:58px;transform:scale(.72);transition-property:transform;transition-timing-function:cubic-bezier(.45,.05,.55,.95);}
+.atem-orb i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--accent) 45%,#fff),var(--accent) 65%,color-mix(in srgb,var(--accent) 70%,#000));}
+.atem-orb i:nth-child(2){inset:-14px;opacity:.16}
+.atem-orb i:nth-child(3){inset:-30px;opacity:.07}
+.atem-orb.idle{animation:atemIdle 7s ease-in-out infinite;}
+@keyframes atemIdle{0%,100%{transform:scale(.72)}50%{transform:scale(.8)}}
+.atem-num{position:relative;font-size:2.4rem;font-weight:700;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35);font-variant-numeric:tabular-nums;letter-spacing:-0.03em;}
+.atem-wrap{flex:none;display:flex;flex-direction:column;align-items:center;gap:0.35rem;padding:0.2rem 0 0;}
+.atem-lbl{font-size:1.5rem;color:var(--text);text-align:center;}
+.atem-sub2{font-size:0.82rem;color:var(--muted);text-align:center;min-height:1.2em;}
+.atem-opts{display:flex;flex-direction:column;gap:0.55rem;align-items:center;}
+.atem-row{display:flex;gap:0.35rem;justify-content:center;flex-wrap:wrap;}
+.atem-btns{display:flex;gap:0.5rem;justify-content:center;margin-top:0.2rem;}
+.atem-btns .btn-sm{min-width:120px;}
+.atem-left{font-size:0.75rem;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums;min-height:1.1em;}
+#screen-atem.running .atem-opts,#screen-atem.running .atem-methods,#screen-atem.running .atem-info{opacity:.0;pointer-events:none;}
+#screen-atem .atem-opts,#screen-atem .atem-methods,#screen-atem .atem-info{transition:opacity .5s;}
+@media (prefers-reduced-motion:reduce){.atem-orb.idle{animation:none}}
 .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;}
 .tc{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:0.95rem 0.7rem;display:flex;flex-direction:column;align-items:center;gap:0.4rem;cursor:pointer;transition:border-color 0.15s,transform 0.12s;}
 .tc:active{border-color:var(--accent);transform:scale(0.97);}
@@ -479,16 +500,25 @@ console.log('Firebase Pause: verbunden ✓');
 </div>
 <div class="screen" id="screen-atem">
   <button class="back-btn" onclick="showStart()"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Start</button>
-    <div class="section-title">Atemübung wählen</div>
+  <div class="section-title">Atmen</div>
   <div class="atem-methods" id="atemMethods"></div>
+  <div class="atem-info" id="atemInfo"></div>
+  <div class="atem-stage">
+    <svg class="atem-ring" viewBox="0 0 250 250"><circle class="tr" cx="125" cy="125" r="121"/><circle class="pr" id="atemRing" cx="125" cy="125" r="121"/></svg>
+    <div class="atem-orb idle" id="atemC"><i></i><i></i><i></i></div>
+    <div class="atem-num" id="atemNum"></div>
+  </div>
   <div class="atem-wrap">
-    <div class="atem-c" id="atemC">bereit</div>
     <div class="atem-lbl" id="atemLbl">Bereit?</div>
-    <div class="atem-sub2" id="atemSub">Wähle eine Methode und starte</div>
-    <div style="display:flex;gap:0.42rem;">
-      <button class="btn-sm sm-s" id="btnAS">Start</button>
-      <button class="btn-sm sm-r" id="btnAStop" style="display:none">Stop</button>
-    </div>
+    <div class="atem-sub2" id="atemSub">Such dir eine bequeme Haltung</div>
+    <div class="atem-left" id="atemLeft"></div>
+  </div>
+  <div class="atem-opts">
+    <div class="atem-row"><span class="atem-row" id="atemDur"></span><button class="pill" id="atemTon">Ton aus</button></div>
+  </div>
+  <div class="atem-btns">
+    <button class="btn-sm sm-s" id="btnAS">Start</button>
+    <button class="btn-sm sm-r" id="btnAStop" style="display:none">Stop</button>
   </div>
 </div>
 <div class="screen" id="screen-audio">
@@ -974,9 +1004,9 @@ function kats(){return[...new Set(UB.map(u=>u.k))];}
 let activeSoundId=localStorage.getItem(LSS)||'chime';
 
 /* STARTSCREEN */
-function goTab(name){hideStart();document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const tab=document.querySelector(`[data-tab="${name}"]`);if(tab)tab.classList.add('active');const screen=document.getElementById('screen-'+name);if(screen)screen.classList.add('active');if(name==='uebung')uebungGoStep(1);if(name==='alle'){rFA();rL();}if(name==='editor'){rEL();pKS();}if(name==='einst'){rEinst();setTimeout(rEmbedList,100);}if(name==='inspo')rInspo();if(name==='audio'){rAudio();setTimeout(rAudioEmbeds,100);}if(name==='messenger')initMsgTab();if(name==='inspo-edit')rInspoEdit();if(name==='horoskop')rHoroskop();}
+function goTab(name){hideStart();if(name!=='atem')atemStop();document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const tab=document.querySelector(`[data-tab="${name}"]`);if(tab)tab.classList.add('active');const screen=document.getElementById('screen-'+name);if(screen)screen.classList.add('active');if(name==='uebung')uebungGoStep(1);if(name==='alle'){rFA();rL();}if(name==='editor'){rEL();pKS();}if(name==='einst'){rEinst();setTimeout(rEmbedList,100);}if(name==='inspo')rInspo();if(name==='audio'){rAudio();setTimeout(rAudioEmbeds,100);}if(name==='messenger')initMsgTab();if(name==='inspo-edit')rInspoEdit();if(name==='horoskop')rHoroskop();}
 function hideStart(){document.getElementById('startScreen').classList.add('hidden');}
-function showStart(){document.getElementById('startScreen').classList.remove('hidden');resetStartScroll();}
+function showStart(){atemStop();document.getElementById('startScreen').classList.remove('hidden');resetStartScroll();}
 window.goTab=goTab;window.hideStart=hideStart;window.showStart=showStart;
 
 /* TABS */
@@ -1132,13 +1162,68 @@ function rAudio(){const con=document.getElementById('audioBtns');con.innerHTML='
 rAudio();
 
 /* ATEM */
-const AM=[{id:'478',label:'4-7-8',steps:[{l:'Einatmen',s:'4 Sek',d:4000,c:'expand'},{l:'Halten',s:'7 Sek',d:7000,c:'hold'},{l:'Ausatmen',s:'8 Sek',d:8000,c:'shrink'}]},{id:'box',label:'Box',steps:[{l:'Einatmen',s:'4 Sek',d:4000,c:'expand'},{l:'Halten',s:'4 Sek',d:4000,c:'hold'},{l:'Ausatmen',s:'4 Sek',d:4000,c:'shrink'},{l:'Halten',s:'4 Sek',d:4000,c:'hold'}]},{id:'calm',label:'Sanft',steps:[{l:'Einatmen',s:'3 Sek',d:3000,c:'expand'},{l:'Ausatmen',s:'5 Sek',d:5000,c:'shrink'}]},{id:'long',label:'Lang',steps:[{l:'Einatmen',s:'4 Sek',d:4000,c:'expand'},{l:'Ausatmen',s:'8 Sek',d:8000,c:'shrink'}]}];
-let atemRun=false,atemIv=null,atemMethod=AM[0];
-function rAtemMethods(){const con=document.getElementById('atemMethods');con.innerHTML='';AM.forEach(m=>{const b=document.createElement('button');b.className='atem-method'+(m.id===atemMethod.id?' active':'');b.textContent=m.label;b.onclick=()=>{if(atemRun)return;atemMethod=m;rAtemMethods();document.getElementById('atemSub').textContent=m.steps.map(s=>s.s).join(' – ');};con.appendChild(b);});}
-rAtemMethods();
-function atemStep(i){if(!atemRun)return;const s=atemMethod.steps[i%atemMethod.steps.length];const c=document.getElementById('atemC');c.className='atem-c '+s.c;c.textContent=s.l.toLowerCase();document.getElementById('atemLbl').textContent=s.l;document.getElementById('atemSub').textContent=s.s;atemIv=setTimeout(()=>atemStep(i+1),s.d);}
-document.getElementById('btnAS').onclick=()=>{if(atemRun)return;atemRun=true;document.getElementById('btnAStop').style.display='';document.getElementById('btnAS').style.display='none';atemStep(0);};
-document.getElementById('btnAStop').onclick=()=>{atemRun=false;clearTimeout(atemIv);document.getElementById('atemC').className='atem-c';document.getElementById('atemC').textContent='bereit';document.getElementById('atemLbl').textContent='Bereit?';document.getElementById('atemSub').textContent='Wähle eine Methode und starte';document.getElementById('btnAStop').style.display='none';document.getElementById('btnAS').style.display='';};
+// c: 'in' = Kreis wächst, 'out' = schrumpft, 'hold' = bleibt
+const AM=[
+ {id:'calm',label:'Sanft',info:'<b>Zum Ankommen.</b> Ruhiger Rhythmus, der immer passt.',steps:[{l:'Einatmen',s:'durch die Nase',d:4000,c:'in'},{l:'Ausatmen',s:'locker lassen',d:6000,c:'out'}]},
+ {id:'long',label:'Lang',info:'<b>Beruhigt den Puls.</b> Das lange Ausatmen bremst den Körper.',steps:[{l:'Einatmen',s:'durch die Nase',d:4000,c:'in'},{l:'Ausatmen',s:'langsam durch den Mund',d:8000,c:'out'}]},
+ {id:'sigh',label:'Seufzer',info:'<b>Schnelle Hilfe bei Stress.</b> Zweimal einatmen, einmal lang ausatmen.',steps:[{l:'Einatmen',s:'tief durch die Nase',d:3000,c:'in'},{l:'Nochmal kurz',s:'noch ein kleiner Zug',d:1200,c:'in2'},{l:'Ausatmen',s:'lang durch den Mund',d:7000,c:'out'}]},
+ {id:'box',label:'Box',info:'<b>Für einen klaren Kopf.</b> Vier gleich lange Takte.',steps:[{l:'Einatmen',s:'durch die Nase',d:4000,c:'in'},{l:'Halten',s:'ganz entspannt',d:4000,c:'hold'},{l:'Ausatmen',s:'langsam',d:4000,c:'out'},{l:'Halten',s:'ganz entspannt',d:4000,c:'hold'}]},
+ {id:'478',label:'4-7-8',info:'<b>Zum Runterkommen und Einschlafen.</b> Halten ist kein Muss, sanft bleiben.',steps:[{l:'Einatmen',s:'durch die Nase',d:4000,c:'in'},{l:'Halten',s:'ganz entspannt',d:7000,c:'hold'},{l:'Ausatmen',s:'hörbar durch den Mund',d:8000,c:'out'}]}
+];
+const ATEM_DUR=[{m:1,l:'1 Min'},{m:3,l:'3 Min'},{m:5,l:'5 Min'},{m:0,l:'Offen'}];
+function atemLS(k,d){try{const v=localStorage.getItem('atem_'+k);return v===null?d:v;}catch(e){return d;}}
+function atemSet(k,v){try{localStorage.setItem('atem_'+k,v);}catch(e){}}
+let atemF=196,atemRun=false,atemIv=null,atemTick=null,atemWL=null,atemEnd=0,atemStepEnd=0,atemI=0;
+let atemMethod=AM.find(m=>m.id===atemLS('m','calm'))||AM[0];
+let atemMin=+atemLS('dur','3');let atemTon=atemLS('ton','0')==='1';
+const ATEM_R=2*Math.PI*121;
+const atemRingEl=document.getElementById('atemRing');atemRingEl.style.strokeDasharray=ATEM_R;atemRingEl.style.strokeDashoffset=ATEM_R;
+function rAtemMethods(){const con=document.getElementById('atemMethods');con.innerHTML='';AM.forEach(m=>{const b=document.createElement('button');b.className='atem-method'+(m.id===atemMethod.id?' active':'');b.textContent=m.label;b.onclick=()=>{if(atemRun)return;atemMethod=m;atemSet('m',m.id);rAtemMethods();};con.appendChild(b);});
+ const takt=atemMethod.steps.map(s=>Math.round(s.d/1000)).join(' · ');
+ document.getElementById('atemInfo').innerHTML=atemMethod.info+' <span style="color:var(--muted)">Takt '+takt+' Sek.</span>';}
+function rAtemDur(){const con=document.getElementById('atemDur');con.innerHTML='';ATEM_DUR.forEach(o=>{const b=document.createElement('button');b.className='pill'+(o.m===atemMin?' active':'');b.textContent=o.l;b.onclick=()=>{atemMin=o.m;atemSet('dur',o.m);rAtemDur();};con.appendChild(b);});}
+function rAtemTon(){const b=document.getElementById('atemTon');b.textContent=atemTon?'♪ Ton an':'Ton aus';b.classList.toggle('active',atemTon);}
+document.getElementById('atemTon').onclick=()=>{atemTon=!atemTon;atemSet('ton',atemTon?'1':'0');rAtemTon();if(atemTon)warmAudioCtx&&warmAudioCtx();};
+rAtemMethods();rAtemDur();rAtemTon();
+// leiser Gleit-Ton: steigt beim Einatmen, sinkt beim Ausatmen
+function atemSound(c,d){if(!atemTon)return;try{const ctx=gCtx();const t=ctx.currentTime;const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';
+ const lo=196,hi=294;const f0=atemF;const f1=c==='in'?hi:c==='in2'?hi*1.12:c==='out'?lo:atemF;atemF=f1;
+ const sec=d/1000;o.frequency.setValueAtTime(f0,t);o.frequency.linearRampToValueAtTime(f1,t+sec);
+ const vol=c==='hold'?0.018:0.05;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+Math.min(0.8,sec/3));g.gain.setValueAtTime(vol,t+Math.max(0.9,sec-0.9));g.gain.exponentialRampToValueAtTime(0.0001,t+sec);
+ o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+sec+0.05);}catch(e){}}
+function atemScale(c){return c==='in'?1.25:c==='in2'?1.4:c==='out'?0.72:null;}
+function atemFmt(ms){const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function atemStep(){if(!atemRun)return;
+ const n=atemMethod.steps.length;const s=atemMethod.steps[atemI%n];
+ // Ende nur nach einem vollen Ausatmen
+ if(atemMin&&Date.now()>=atemEnd&&atemI%n===0){atemFinish();return;}
+ const orb=document.getElementById('atemC');const sc=atemScale(s.c);
+ orb.style.transitionDuration=s.d+'ms';if(sc!==null)orb.style.transform='scale('+sc+')';
+ document.getElementById('atemLbl').textContent=s.l;document.getElementById('atemSub').textContent=s.s;
+ atemRingEl.style.transition='none';atemRingEl.style.strokeDashoffset=ATEM_R;atemRingEl.getBoundingClientRect();
+ atemRingEl.style.transition='stroke-dashoffset '+s.d+'ms linear';atemRingEl.style.strokeDashoffset=0;
+ atemSound(s.c,s.d);vib(s.c==='hold'?10:25);
+ atemStepEnd=Date.now()+s.d;atemTickFn();
+ atemIv=setTimeout(()=>{atemI++;atemStep();},s.d);}
+function atemTickFn(){document.getElementById('atemNum').textContent=Math.max(1,Math.ceil((atemStepEnd-Date.now())/1000));
+ document.getElementById('atemLeft').textContent=atemMin?('noch '+atemFmt(atemEnd-Date.now())):'';}
+async function atemLock(on){try{if(on&&'wakeLock' in navigator){atemWL=await navigator.wakeLock.request('screen');}else if(!on&&atemWL){await atemWL.release();atemWL=null;}}catch(e){}}
+function atemUI(run){const sc=document.getElementById('screen-atem');sc.classList.toggle('running',run);
+ document.getElementById('btnAStop').style.display=run?'':'none';document.getElementById('btnAS').style.display=run?'none':'';}
+function atemStart(){if(atemRun)return;if(atemTon&&typeof warmAudioCtx==='function')warmAudioCtx();atemRun=true;atemI=0;atemF=196;atemEnd=Date.now()+atemMin*60000;
+ const orb=document.getElementById('atemC');orb.classList.remove('idle');atemUI(true);atemLock(true);
+ document.getElementById('btnAS').textContent='Start';
+ atemTick=setInterval(atemTickFn,250);atemStep();}
+function atemReset(lbl,sub){atemRun=false;clearTimeout(atemIv);clearInterval(atemTick);atemLock(false);
+ const orb=document.getElementById('atemC');orb.style.transitionDuration='1500ms';orb.style.transform='';orb.classList.add('idle');
+ atemRingEl.style.transition='stroke-dashoffset .8s ease';atemRingEl.style.strokeDashoffset=ATEM_R;
+ document.getElementById('atemNum').textContent='';document.getElementById('atemLeft').textContent='';
+ document.getElementById('atemLbl').textContent=lbl;document.getElementById('atemSub').textContent=sub;atemUI(false);}
+function atemFinish(){atemReset('Gut gemacht','Bleib noch einen Moment und spür nach.');document.getElementById('btnAS').textContent='Nochmal';vib([40,80,40]);}
+function atemStop(){if(atemRun)atemReset('Bereit?','Such dir eine bequeme Haltung');document.getElementById('btnAS').textContent='Start';}
+document.getElementById('btnAS').onclick=atemStart;
+document.getElementById('btnAStop').onclick=atemStop;
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&atemRun&&!atemWL)atemLock(true);});
 
 /* INSPO - aufgeteilt */
 const INSPO_PROFILES=[{name:'Shelby Photography',desc:'Wunderschöne Naturfotografie',icon:'📸',url:'https://www.instagram.com/shelby.photography__'},{name:'Stiann Orum',desc:'Stille Naturaufnahmen – Wälder, Wasser, Weite',icon:'🌲',url:'https://www.instagram.com/stiannorum'}];
